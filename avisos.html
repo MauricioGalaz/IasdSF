@@ -11,7 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Tipografía -->
+    <!-- Tipografía Moderna -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -31,7 +31,7 @@
                     },
                     colors: {
                         base: '#020617',
-                        surface: 'rgba(15, 23, 42, 0.4)',
+                        surface: 'rgba(15, 23, 42, 0.45)',
                         accent: {
                             gold: '#f59e0b', blue: '#3b82f6', red: '#ef4444', emerald: '#10b981', pink: '#ec4899'
                         }
@@ -55,7 +55,7 @@
 
     <style>
         :root {
-            --safe-bottom: env(safe-area-inset-bottom, 10px);
+            --safe-bottom: env(safe-area-inset-bottom, 15px);
             --safe-top: env(safe-area-inset-top, 0px);
             --app-height: 100vh;
         }
@@ -65,53 +65,66 @@
             background-color: #020617;
             color: #f8fafc;
             overflow: hidden;
-            /* BLOQUEA CUALQUIER SCROLL EXTERNO */
+            /* BLOQUEA CUALQUIER SCROLL EXTERNO PARA SENTIMIENTO DE APP/PRESENTACIÓN */
             background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.02"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
         }
 
         .ambient-orb {
             position: absolute;
-            filter: blur(120px);
+            filter: blur(100px);
             z-index: 0;
-            opacity: 0.4;
+            opacity: 0.5;
             transition: all 1s ease-out;
         }
 
-        /* ===== TIPOGRAFÍA FLUIDA DEPENDIENTE DEL ALTO Y ANCHO (Previene Desbordes) ===== */
+        /* ===== TIPOGRAFÍA FLUIDA OPTIMIZADA PARA MAYORES (Fuentes Base Más Grandes) ===== */
         .t-hero {
-            font-size: clamp(1.5rem, min(6vw, 6vh), 5.5rem);
+            font-size: clamp(2rem, 5vw + 2vh, 6rem);
             line-height: 1.05;
             letter-spacing: -0.03em;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
         .t-h1 {
-            font-size: clamp(1.3rem, min(4.5vw, 4.5vh), 4rem);
+            font-size: clamp(1.8rem, 4vw + 1.5vh, 4.5rem);
             line-height: 1.1;
             letter-spacing: -0.02em;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
         }
 
         .t-h2 {
-            font-size: clamp(1rem, min(2.5vw, 3vh), 2.2rem);
+            font-size: clamp(1.4rem, 3vw + 1vh, 3rem);
             line-height: 1.2;
             letter-spacing: -0.01em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
         }
 
         .t-body {
-            font-size: clamp(0.75rem, min(1.2vw, 1.5vh), 1.15rem);
-            line-height: 1.4;
+            font-size: clamp(1rem, 1.5vw + 1vh, 1.4rem);
+            line-height: 1.5;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
         }
 
         .t-badge {
-            font-size: clamp(0.55rem, min(0.9vw, 1vh), 0.8rem);
+            font-size: clamp(0.75rem, 1vw + 0.5vh, 1rem);
             text-transform: uppercase;
             letter-spacing: 0.15em;
             font-weight: 800;
         }
 
         .t-money {
-            font-size: clamp(1.8rem, min(8vw, 8vh), 6rem);
+            font-size: clamp(2.5rem, 6vw + 4vh, 7rem);
             line-height: 1;
             letter-spacing: -0.05em;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .t-money-md {
+            font-size: clamp(1.6rem, 3.5vw + 2vh, 3.8rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
         }
 
         .text-wrap-balance {
@@ -131,9 +144,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Padding exterior ultra reducido para maximizar espacio interior */
-            padding: clamp(0.25rem, 1vh, 2rem) clamp(0.5rem, 2vw, 2rem);
-            padding-bottom: calc(clamp(0.25rem, 1vh, 2rem) + 3.5rem + var(--safe-bottom));
+            padding: clamp(0.5rem, 2vh, 2rem) clamp(0.5rem, 2vw, 2rem);
+            padding-bottom: calc(clamp(0.5rem, 2vh, 2rem) + 4rem + var(--safe-bottom));
             box-sizing: border-box;
             overflow: hidden;
         }
@@ -144,24 +156,34 @@
             }
         }
 
-        /* ===== CRISTAL BENTO (GLASSMORPHISM) STRICT NO-SCROLL ===== */
+        /* ===== CRISTAL BENTO (GLASSMORPHISM LUMINOSO) ===== */
         .glass-panel {
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(30px) saturate(150%);
-            -webkit-backdrop-filter: blur(30px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: clamp(1rem, 2vh, 2.5rem);
-            box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.02);
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(35px) saturate(180%);
+            -webkit-backdrop-filter: blur(35px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            /* Luz superior más marcada */
+            border-radius: clamp(1.2rem, 3vh, 2.5rem);
+            box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(255, 255, 255, 0.05);
             width: 100%;
             max-width: 1500px;
             height: 100%;
             position: relative;
             z-index: 2;
-            overflow: hidden;
-            /* CERO SCROLL INTERNO */
+
+            /* SCROLL SEGURO: Previene recortes en pantallas minúsculas */
+            overflow-y: auto;
+            overflow-x: hidden;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            overscroll-behavior-y: contain;
             display: flex;
             flex-direction: column;
+        }
+
+        .glass-panel::-webkit-scrollbar {
+            display: none;
         }
 
         .bento-grid {
@@ -169,10 +191,9 @@
             flex-direction: column;
             flex-grow: 1;
             justify-content: center;
-            gap: clamp(0.5rem, 1.5vh, 2rem);
-            padding: clamp(0.75rem, 2vh, 3rem) clamp(0.75rem, 2vw, 3rem);
-            height: 100%;
-            /* Forzar ocupación total */
+            gap: clamp(0.75rem, 1.5vh, 2.5rem);
+            padding: clamp(1.25rem, 3vh, 4rem) clamp(1rem, 3vw, 4rem);
+            min-height: max-content;
         }
 
         @media (min-width: 1024px) {
@@ -183,34 +204,33 @@
             }
         }
 
-        /* ===== COMPONENTES UI ===== */
+        /* ===== COMPONENTES UI DE ALTO IMPACTO ===== */
         .pill-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
             justify-content: center;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.25rem 0.75rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.35rem 1rem;
             border-radius: 999px;
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
             text-align: center;
             word-break: break-word;
         }
 
-        /* IMÁGENES FLUIDAS: La magia para que no se corte nada */
         .img-mask-modern {
-            border-radius: clamp(0.75rem, 2vh, 2rem);
+            border-radius: clamp(1rem, 2vh, 2rem);
             overflow: hidden;
             position: relative;
             background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             flex-direction: column;
             flex: 1 1 0%;
             min-height: 0;
-            /* SE ENCOGEN SI FALTA ESPACIO */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
         }
 
         .img-mask-modern img {
@@ -224,19 +244,19 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.2) 50%, transparent 100%);
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.3) 50%, transparent 100%);
         }
 
-        /* ===== FINTECH CARD ===== */
+        /* ===== FINTECH CARD (MÁS VIVA) ===== */
         .card-holographic {
-            background: linear-gradient(120deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 1.25rem;
-            padding: clamp(1rem, 2vh, 2.5rem);
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 1.5rem;
+            padding: clamp(1.25rem, 3vh, 2.5rem);
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(25px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.4);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -247,17 +267,18 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.05) 60%, transparent 80%);
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0.05) 60%, transparent 80%);
         }
 
         /* ===== PROGRESS BAR NEÓN ===== */
         .progress-neo-track {
             width: 100%;
-            height: clamp(0.75rem, 1.5vh, 1.5rem);
-            background: rgba(0, 0, 0, 0.6);
+            height: clamp(0.85rem, 2vh, 1.5rem);
+            background: rgba(0, 0, 0, 0.7);
             border-radius: 999px;
-            padding: 2px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.8);
         }
 
         .progress-neo-fill {
@@ -266,26 +287,27 @@
             position: relative;
             overflow: hidden;
             background: linear-gradient(90deg, #f59e0b, #fbbf24);
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
         }
 
         /* ===== CONTROLES SWIPER MODERNOS ===== */
         .swiper-button-next,
         .swiper-button-prev {
             color: white !important;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            width: 3.5rem !important;
-            height: 3.5rem !important;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 4rem !important;
+            height: 4rem !important;
             border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
         }
 
         .swiper-button-next::after,
         .swiper-button-prev::after {
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
-            font-size: 1.2rem !important;
+            font-size: 1.5rem !important;
         }
 
         .swiper-button-next::after {
@@ -297,24 +319,26 @@
         }
 
         .swiper-pagination-bullets-dynamic {
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.9);
             backdrop-filter: blur(20px);
-            padding: 4px 10px !important;
+            padding: 6px 14px !important;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             bottom: calc(0.5rem + var(--safe-bottom)) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
         .swiper-pagination-bullet {
-            background: rgba(255, 255, 255, 0.4) !important;
-            width: 5px;
-            height: 5px;
+            background: rgba(255, 255, 255, 0.5) !important;
+            width: 6px;
+            height: 6px;
         }
 
         .swiper-pagination-bullet-active {
             background: #fff !important;
-            width: 16px !important;
+            width: 20px !important;
             border-radius: 999px !important;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
         }
 
         @media (max-width: 1023px) {
@@ -325,24 +349,24 @@
             }
 
             .swiper-pagination {
-                bottom: calc(4rem + var(--safe-bottom)) !important;
+                bottom: calc(4.5rem + var(--safe-bottom)) !important;
             }
         }
 
-        /* ===== NAV MÓVIL (FLOATING PILL) ===== */
+        /* ===== NAV MÓVIL (FLOATING PILL DE ALTA VISIBILIDAD) ===== */
         .mobile-pill-nav {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 999px;
-            padding: 0.25rem 0.5rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            padding: 0.35rem 0.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.2);
             left: 50%;
             transform: translateX(-50%);
-            bottom: calc(0.25rem + var(--safe-bottom));
+            bottom: calc(0.5rem + var(--safe-bottom));
             width: 96%;
-            max-width: 400px;
+            max-width: 420px;
             z-index: 100;
         }
 
@@ -352,40 +376,43 @@
             align-items: center;
             justify-content: center;
             color: #94a3b8;
-            font-weight: 700;
-            font-size: 0.55rem;
+            font-weight: 800;
+            font-size: 0.65rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             transition: all 0.3s;
-            padding: 0.3rem 0;
+            padding: 0.4rem 0;
             flex: 1;
             border-radius: 999px;
             text-align: center;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
         }
 
         .nav-item.active {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.15);
             color: #fff;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
 
         .nav-item i {
-            font-size: 1rem;
-            margin-bottom: 0.1rem;
+            font-size: 1.25rem;
+            margin-bottom: 0.15rem;
         }
 
         .nav-item.active i {
-            transform: translateY(-1px);
+            transform: translateY(-2px);
             color: #f59e0b;
+            text-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
         }
 
-        /* Cajas de Info Generales - Reducidas en altura */
+        /* Cajas de Info Más Claras */
         .info-box {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 1rem;
-            padding: clamp(0.75rem, 1.5vh, 1.25rem);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+            padding: clamp(1rem, 2vh, 1.75rem);
             word-break: break-word;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
         }
     </style>
 </head>
@@ -403,45 +430,45 @@
         <div class="swiper-wrapper">
 
             <!-- ==========================================
-                01. PORTADA HERO
+                 01. PORTADA HERO
             =========================================== -->
             <div class="swiper-slide" data-color1="#2563eb" data-color2="#d97706">
                 <div class="glass-panel text-center">
                     <div class="bento-grid items-center justify-center">
-                        <div data-swiper-parallax="-300" data-swiper-parallax-opacity="0" class="mb-2 md:mb-6 shrink-0">
+                        <div data-swiper-parallax="-300" data-swiper-parallax-opacity="0" class="mb-3 md:mb-6 shrink-0">
                             <div class="pill-badge text-amber-400 border-amber-500/30">
-                                <span class="relative flex h-2 w-2 mr-1">
+                                <span class="relative flex h-2.5 w-2.5 mr-2">
                                     <span
                                         class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
                                 </span>
                                 Avisos Digitales
                             </div>
                         </div>
 
                         <h1 data-swiper-parallax="-500"
-                            class="t-hero font-heading font-black text-white uppercase mb-2 md:mb-4 shrink-0 text-wrap-balance">
+                            class="t-hero font-heading font-black text-white uppercase mb-4 md:mb-6 shrink-0 text-wrap-balance">
                             Iglesia Adventista <br>
                             <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500">San
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500 drop-shadow-md">San
                                 Francisco Limache</span>
                         </h1>
 
                         <p data-swiper-parallax="-400" data-swiper-parallax-opacity="0"
-                            class="t-body text-slate-300 max-w-2xl font-light mb-4 md:mb-8 mx-auto text-wrap-balance shrink-0">
+                            class="t-body text-slate-200 max-w-2xl font-medium mb-6 md:mb-10 mx-auto text-wrap-balance shrink-0">
                             Bienvenidos a nuestra casa de adoración. Desliza para explorar los ministerios, programas y
                             anuncios preparados para esta semana.
                         </p>
 
                         <div data-swiper-parallax="-200"
-                            class="info-box flex flex-row items-center justify-center gap-3 backdrop-blur-md max-w-sm mx-auto w-full shrink-0 p-2 md:p-3">
-                            <div class="bg-white/10 p-2 rounded-lg border border-white/10 shrink-0">
-                                <i class="fa-regular fa-calendar-days text-xl md:text-2xl text-amber-400"></i>
+                            class="info-box flex flex-col sm:flex-row items-center justify-center gap-4 backdrop-blur-md max-w-md mx-auto w-full shrink-0 p-4">
+                            <div class="bg-white/10 p-3 rounded-xl border border-white/10 shrink-0">
+                                <i class="fa-regular fa-calendar-days text-3xl text-amber-400"></i>
                             </div>
-                            <div class="text-left overflow-hidden">
-                                <p class="t-badge text-slate-400">Programa Semanal</p>
-                                <p class="font-heading font-bold text-base md:text-lg text-white text-wrap-balance">
-                                    Sábado 26 Septiembre, 2026</p>
+                            <div class="text-center sm:text-left overflow-hidden w-full">
+                                <p class="t-badge text-slate-300">Programa Semanal</p>
+                                <p class="font-heading font-bold text-xl md:text-2xl text-white text-wrap-balance mt-1">
+                                    Sábado 03 Octubre, 2026</p>
                             </div>
                         </div>
                     </div>
@@ -449,45 +476,43 @@
             </div>
 
             <!-- ==========================================
-                02. AVENTUREROS
+                 02. AVENTUREROS
             =========================================== -->
             <div class="swiper-slide" data-color1="#dc2626" data-color2="#16a34a">
                 <div class="glass-panel">
                     <div class="bento-grid bento-grid-lg p-0 h-full">
                         <div
-                            class="flex flex-col justify-center p-4 md:p-8 order-2 lg:order-1 lg:col-span-6 z-10 shrink-0">
-                            <div data-swiper-parallax="-200" class="mb-2 md:mb-4 self-start">
+                            class="flex flex-col justify-center p-6 md:p-10 order-2 lg:order-1 lg:col-span-6 z-10 shrink-0">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
                                 <div class="pill-badge text-red-400 border-red-500/30 bg-red-950/30">
                                     <i class="fas fa-campground"></i> Aventureros
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none text-wrap-balance mb-2">
+                                class="t-h1 font-heading font-black text-white uppercase leading-none text-wrap-balance mb-3">
                                 Gedeones <br><span class="text-red-500">de Limache</span>
                             </h2>
 
                             <p data-swiper-parallax="-300"
-                                class="t-body text-slate-300 font-light text-wrap-balance mb-4">
+                                class="t-body text-slate-200 font-medium text-wrap-balance mb-5">
                                 Formando pequeños líderes para Cristo a través de la naturaleza, el servicio y el amor a
                                 Dios. Un ministerio dedicado a los más pequeños de la iglesia.
                             </p>
 
                             <div data-swiper-parallax="-150"
-                                class="info-box bg-green-950/20 border-green-800/30 flex flex-row items-center gap-3 text-left p-3">
-                                <i class="fab fa-whatsapp text-green-400 text-2xl md:text-3xl shrink-0"></i>
+                                class="info-box bg-green-950/20 border-green-800/30 flex flex-row items-center gap-4 text-left p-4 md:p-5">
+                                <i class="fab fa-whatsapp text-green-400 text-4xl shrink-0"></i>
                                 <div>
-                                    <span class="text-red-300">CANAL OFICIAL</span>
-                                    <p
-                                        class="text-[0.65rem] md:text-xs text-yellow-400 leading-tight text-wrap-balance mt-0.5">
-                                        Información vía WhatsApp de la Iglesia y grupo de Aventureros.</p>
+                                    <h4 class="font-heading font-bold text-white text-lg md:text-xl">Canal Oficial</h4>
+                                    <h4 class="font-heading font-bold text-white text-lg md:text-xl">
+                                        Información vía WhatsApp de la Iglesia y grupo de Aventureros.</h4>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- ESTO ES MAGIA: flex-1 y min-h-0 hace que la imagen ceda espacio si la pantalla es enana -->
                         <div
-                            class="flex-1 w-full order-1 lg:order-2 overflow-hidden relative lg:col-span-6 min-h-0 shrink">
+                            class="flex-1 w-full order-1 lg:order-2 overflow-hidden relative lg:col-span-6 min-h-[250px] shrink">
                             <img data-swiper-parallax="30%" src="imagenes/avent.png" alt="Aventureros"
                                 class="w-full h-full object-cover">
                             <div
@@ -499,12 +524,12 @@
             </div>
 
             <!-- ==========================================
-                03. JÓVENES
+                 03. JÓVENES
             =========================================== -->
             <div class="swiper-slide" data-color1="#eab308" data-color2="#dc2626">
                 <div class="glass-panel">
                     <div class="bento-grid bento-grid-lg p-0 h-full">
-                        <div class="flex-1 w-full overflow-hidden relative lg:col-span-6 min-h-0 shrink">
+                        <div class="flex-1 w-full overflow-hidden relative lg:col-span-6 min-h-[250px] shrink">
                             <img data-swiper-parallax="30%" src="imagenes/ja.jpg" alt="Jóvenes"
                                 class="w-full h-full object-cover">
                             <div
@@ -512,210 +537,81 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-col justify-center p-4 md:p-8 relative z-10 lg:col-span-6 shrink-0">
-                            <div data-swiper-parallax="-200" class="mb-2 md:mb-4 self-start">
+                        <div class="flex flex-col justify-center p-6 md:p-10 relative z-10 lg:col-span-6 shrink-0">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
                                 <div class="pill-badge text-yellow-400 border-yellow-500/30 bg-yellow-950/30">
                                     <i class="fas fa-users"></i> Ministerio Joven
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none text-wrap-balance mb-3">
+                                class="t-h1 font-heading font-black text-white uppercase leading-none text-wrap-balance mb-4">
                                 Sociedad de <br><span class="text-yellow-500">Jóvenes</span>
                             </h2>
 
                             <div data-swiper-parallax="-300"
-                                class="relative info-box bg-white/5 border-l-4 border-l-yellow-500 rounded-l-none border-t-0 border-r-0 border-b-0 py-2 px-4 mb-3">
-                                <i class="fas fa-quote-left absolute -top-2 -left-2 text-2xl text-yellow-500/20"></i>
-                                <p class="t-body text-slate-200 font-medium italic relative z-10 text-wrap-balance">
+                                class="relative info-box bg-white/5 border-l-4 border-l-yellow-500 rounded-l-none border-t-0 border-r-0 border-b-0 py-4 px-5 mb-5">
+                                <i class="fas fa-quote-left absolute -top-2 -left-2 text-3xl text-yellow-500/30"></i>
+                                <p class="t-body text-slate-100 font-medium italic relative z-10 text-wrap-balance">
                                     "Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes..."
                                 </p>
-                                <p class="t-badge text-yellow-500 mt-1 relative z-10">— 1 Timoteo 4:12</p>
+                                <p class="t-badge text-yellow-400 mt-2 relative z-10">— 1 Timoteo 4:12</p>
                             </div>
 
                             <div data-swiper-parallax="-150"
-                                class="flex flex-row items-center gap-2 bg-black/40 px-4 py-2 rounded-full border border-white/5 w-max">
-                                <i class="fab fa-whatsapp text-green-400 text-lg shrink-0"></i>
-                                <p class="text-xs md:text-sm text-slate-300 font-medium">Coordinación en grupo JA.</p>
+                                class="flex flex-row items-center gap-3 bg-black/50 px-5 py-3 rounded-full border border-white/10 w-max max-w-full shadow-lg">
+                                <i class="fab fa-whatsapp text-green-400 text-2xl shrink-0"></i>
+                                <h4 class="font-heading font-bold text-white text-lg md:text-xl">Coordinación en grupo JA.</h4>
                             </div>
                         </div>
-                    </div>
+                    </div>      
                 </div>
             </div>
 
             <!-- ==========================================
-                 MADRES DE RODILLAS, HIJOS DE PIE
-            =========================================== -->
-            <div class="swiper-slide" data-color1="#f43f5e" data-color2="#d946ef">
-                <div class="glass-panel text-center">
-                    <div class="bento-grid items-center relative h-full justify-center">
-
-                        <!-- Ícono gigante de fondo difuminado -->
-                        <div
-                            class="absolute inset-0 opacity-[0.02] pointer-events-none flex justify-center items-center scale-150">
-                            <i class="fas fa-person-praying text-[12rem] md:text-[15rem]"></i>
-                        </div>
-
-                        <div data-swiper-parallax="-200" class="mb-4 md:mb-6 relative z-10 shrink-0">
-                            <div class="pill-badge text-rose-400 border-rose-500/30 bg-rose-950/30">
-                                <i class="fas fa-heart animate-pulse"></i> Grupo de Oración
-                            </div>
-                        </div>
-
-                        <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase relative z-10 shrink-0 text-wrap-balance mb-2">
-                            Madres de Rodillas <br>
-                            <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-fuchsia-400 drop-shadow-sm">Hijos
-                                de Pie</span>
-                        </h2>
-
-                        <div data-swiper-parallax="-300"
-                            class="info-box bg-transparent border-none p-0 relative z-10 shrink-0 mb-4">
-                            <p class="t-body text-slate-300 font-light italic max-w-lg mx-auto text-wrap-balance">
-                                "El poder de una madre que ora es incalculable. Únete a este clamor especial por la
-                                protección, el bienestar y la salvación de nuestros hijos."
-                            </p>
-                            <p class="t-badge text-rose-400 mt-2">— 1 Samuel 1:27</p>
-                        </div>
-
-                        <div data-swiper-parallax="-150"
-                            class="mt-4 md:mt-8 p-6 md:p-10 rounded-[2.5rem] border border-rose-500/20 bg-black/40 relative overflow-hidden group z-10 shadow-[0_0_40px_rgba(244,63,94,0.1)] w-full max-w-sm mx-auto shrink-0">
-                            <div
-                                class="absolute inset-0 bg-rose-500/10 blur-2xl group-hover:bg-rose-500/20 transition duration-500">
-                            </div>
-
-                            <p class="t-badge text-slate-400 mb-2 relative z-10">Nos reunimos cada</p>
-
-                            <p
-                                class="font-heading font-black text-5xl md:text-6xl text-white tracking-tighter relative z-10 leading-none mb-3">
-                                SÁBADO
-                            </p>
-
-                            <div
-                                class="bg-rose-500/10 border border-rose-500/20 rounded-xl py-2 px-4 inline-block relative z-10">
-                                <p
-                                    class="font-heading font-bold text-xl md:text-2xl text-rose-400 tracking-tight leading-none">
-                                    DESPUÉS DEL <span class="font-black text-white">CULTO</span>
-                                </p>
-                            </div>
-
-                            <div
-                                class="mt-5 md:mt-6 flex flex-row justify-center items-center gap-1.5 text-slate-300 t-badge relative z-10 text-wrap-balance text-center">
-                                <i class="fas fa-map-marker-alt text-rose-500 text-base"></i> Templo Central
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- ==========================================
-                ORACIÓN INTERCESORA
-            =========================================== -->
-            <div class="swiper-slide" data-color1="#4f46e5" data-color2="#0ea5e9">
-                <div class="glass-panel text-center">
-                    <div class="bento-grid items-center relative h-full justify-center">
-
-                        <!-- Ícono gigante de fondo difuminado -->
-                        <div
-                            class="absolute inset-0 opacity-[0.02] pointer-events-none flex justify-center items-center scale-150">
-                            <i class="fas fa-hands-praying text-[12rem] md:text-[15rem]"></i>
-                        </div>
-
-                        <div data-swiper-parallax="-200" class="mb-4 md:mb-6 relative z-10 shrink-0">
-                            <div class="pill-badge text-indigo-400 border-indigo-500/30 bg-indigo-950/30">
-                                <i class="fas fa-heart-pulse"></i> Ministerio de Oración
-                            </div>
-                        </div>
-
-                        <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase relative z-10 shrink-0 text-wrap-balance mb-2">
-                            Oración <br>
-                            <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-sky-400 drop-shadow-sm">Intercesora</span>
-                        </h2>
-
-                        <div data-swiper-parallax="-300"
-                            class="info-box bg-transparent border-none p-0 relative z-10 shrink-0 mb-4">
-                            <p class="t-body text-slate-300 font-light italic max-w-lg mx-auto text-wrap-balance">
-                                "Donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos."
-                            </p>
-                            <p class="t-badge text-indigo-400 mt-2">— Mateo 18:20</p>
-                        </div>
-
-                        <div data-swiper-parallax="-150"
-                            class="mt-4 md:mt-8 p-6 md:p-10 rounded-[2.5rem] border border-indigo-500/20 bg-black/40 relative overflow-hidden group z-10 shadow-[0_0_40px_rgba(79,70,229,0.1)] w-full max-w-sm mx-auto shrink-0">
-                            <div
-                                class="absolute inset-0 bg-indigo-500/10 blur-2xl group-hover:bg-indigo-500/20 transition duration-500">
-                            </div>
-
-                            <p class="t-badge text-slate-400 mb-2 relative z-10">Nos reunimos hoy</p>
-
-                            <p
-                                class="font-heading font-black text-5xl md:text-6xl text-white tracking-tighter relative z-10 leading-none mb-2">
-                                SÁBADO
-                            </p>
-
-                            <p
-                                class="font-heading font-bold text-3xl md:text-4xl text-sky-400 tracking-tighter relative z-10 leading-none">
-                                16:00<span class="text-xl md:text-2xl font-bold ml-1">HRS</span>
-                            </p>
-
-                            <div
-                                class="mt-5 md:mt-6 flex flex-row justify-center items-center gap-1.5 text-slate-300 t-badge relative z-10 text-wrap-balance text-center">
-                                <i class="fas fa-map-marker-alt text-indigo-500 text-base"></i> Templo Central
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- ==========================================
-                04. MIÉRCOLES DE ORACIÓN
+                 04. MIÉRCOLES DE ORACIÓN
             =========================================== -->
             <div class="swiper-slide" data-color1="#0284c7" data-color2="#38bdf8">
                 <div class="glass-panel text-center">
                     <div class="bento-grid items-center relative h-full justify-center">
-                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-30 z-0"
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-40 z-0"
                             style="mask-image: radial-gradient(circle, black, transparent);"></div>
 
-                        <div data-swiper-parallax="-200" class="mb-3 md:mb-4 relative z-10 shrink-0">
+                        <div data-swiper-parallax="-200" class="mb-4 md:mb-6 relative z-10 shrink-0">
                             <div class="pill-badge text-sky-400 border-sky-500/30 bg-sky-950/30">
                                 <i class="fas fa-hands-praying"></i> Culto de Semana
                             </div>
                         </div>
 
                         <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase relative z-10 shrink-0 text-wrap-balance mb-2">
+                            class="t-h1 font-heading font-black text-white uppercase relative z-10 shrink-0 text-wrap-balance mb-3">
                             Miércoles <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">de
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-400 drop-shadow-md">de
                                 Oración</span>
                         </h2>
 
                         <div data-swiper-parallax="-300"
-                            class="info-box bg-transparent border-none p-0 relative z-10 shrink-0 mb-4">
-                            <p class="t-body text-slate-300 font-light italic max-w-lg mx-auto text-wrap-balance">
+                            class="info-box bg-transparent border-none p-0 relative z-10 shrink-0 mb-6">
+                            <p class="t-body text-slate-200 font-medium italic max-w-xl mx-auto text-wrap-balance">
                                 "Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no
                                 conoces."
                             </p>
-                            <p class="t-badge text-sky-400 mt-1">— Jeremías 33:3</p>
+                            <p class="t-badge text-sky-400 mt-2">— Jeremías 33:3</p>
                         </div>
 
                         <div data-swiper-parallax="-150"
-                            class="p-5 md:p-8 rounded-[2rem] border border-sky-500/20 bg-black/40 relative overflow-hidden group z-10 shadow-xl w-full max-w-sm mx-auto shrink-0">
+                            class="p-6 md:p-10 rounded-[2.5rem] border border-sky-500/30 bg-black/50 relative overflow-hidden group z-10 shadow-[0_0_50px_rgba(56,189,248,0.2)] w-full max-w-sm mx-auto shrink-0">
                             <div
-                                class="absolute inset-0 bg-sky-500/10 blur-xl group-hover:bg-sky-500/20 transition duration-500">
+                                class="absolute inset-0 bg-sky-500/10 blur-2xl group-hover:bg-sky-500/20 transition duration-500">
                             </div>
-                            <p class="t-badge text-slate-400 mb-1 relative z-10">Todos los Miércoles en el Templo</p>
+                            <p class="t-badge text-slate-300 mb-2 relative z-10">Todos los Miércoles en el Templo</p>
                             <p
-                                class="font-heading font-black text-5xl md:text-7xl text-white tracking-tighter relative z-10 leading-none">
-                                18:00<span class="text-xl md:text-2xl text-sky-400 font-bold ml-1">HRS</span>
+                                class="font-heading font-black text-6xl md:text-8xl text-white tracking-tighter relative z-10 leading-none drop-shadow-lg">
+                                18:30<span class="text-2xl md:text-3xl text-sky-400 font-bold ml-1">HRS</span>
                             </p>
                             <div
-                                class="mt-3 flex flex-row justify-center items-center gap-1.5 text-slate-300 t-badge relative z-10 text-wrap-balance text-center">
-                                <i class="fas fa-map-marker-alt text-sky-500 text-base"></i> Carrera #131, Limache
+                                class="mt-4 md:mt-5 flex flex-row justify-center items-center gap-2 text-slate-200 font-bold t-badge relative z-10 text-wrap-balance text-center">
+                                <i class="fas fa-map-marker-alt text-sky-500 text-xl"></i> Carrera #131, Limache
                             </div>
                         </div>
                     </div>
@@ -727,39 +623,40 @@
             =========================================== -->
             <div class="swiper-slide" data-color1="#ea580c" data-color2="#9a3412">
                 <div class="glass-panel">
-                    <div class="bento-grid bento-grid-lg gap-3 p-4 md:p-8 h-full">
+                    <div class="bento-grid bento-grid-lg gap-4 p-5 md:p-10 h-full">
                         <div
                             class="lg:col-span-7 flex flex-col justify-center shrink-0 order-2 lg:order-1 relative z-10">
-                            <div data-swiper-parallax="-200" class="mb-2 md:mb-3 self-start">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
                                 <div class="pill-badge text-orange-400 border-orange-500/30 bg-orange-950/30">
                                     <i class="fas fa-hand-holding-heart"></i> Acción Solidaria
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-2 md:mb-3 text-wrap-balance">
+                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-3 text-wrap-balance">
                                 Ministerio <span class="text-orange-500">ASA</span>
                             </h2>
 
                             <p data-swiper-parallax="-300"
-                                class="t-body text-slate-300 font-light max-w-xl text-wrap-balance mb-3">
+                                class="t-body text-slate-200 font-medium max-w-xl text-wrap-balance mb-4">
                                 Colabora con alimentos no perecibles para apoyar a quienes más lo necesitan en nuestra
-                                comunidad.
+                                comunidad local.
                             </p>
 
                             <div data-swiper-parallax="-150"
-                                class="bg-gradient-to-br from-orange-600/20 to-orange-900/40 border border-orange-500/30 rounded-2xl p-4 md:p-6 relative overflow-hidden shadow-xl">
+                                class="bg-gradient-to-br from-orange-600/30 to-orange-900/50 border border-orange-500/40 rounded-3xl p-5 md:p-8 relative overflow-hidden shadow-2xl">
                                 <i
-                                    class="fas fa-shopping-basket absolute -right-2 -bottom-2 text-6xl text-orange-500/10"></i>
-                                <p class="t-badge text-orange-300 mb-1 relative z-10">Urgente este mes:</p>
+                                    class="fas fa-shopping-basket absolute -right-2 -bottom-2 text-7xl md:text-8xl text-orange-500/15"></i>
+                                <p class="t-badge text-orange-300 mb-2 relative z-10">Prioridad Urgente este mes:</p>
                                 <h3
-                                    class="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-white uppercase tracking-tighter relative z-10 text-wrap-balance leading-none">
+                                    class="font-heading font-black text-3xl md:text-5xl text-white uppercase tracking-tighter relative z-10 text-wrap-balance leading-none drop-shadow-md">
                                     Legumbres y Café
                                 </h3>
                             </div>
                         </div>
 
-                        <div class="lg:col-span-5 img-mask-modern flex-1 min-h-0 w-full order-1 lg:order-2 shrink">
+                        <div
+                            class="lg:col-span-5 img-mask-modern flex-1 min-h-[220px] w-full order-1 lg:order-2 shrink">
                             <img data-swiper-parallax="20%" src="imagenes/asa.jpg" alt="ASA"
                                 onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=600'">
                             <div class="gradient-overlay"></div>
@@ -773,46 +670,49 @@
             =========================================== -->
             <div class="swiper-slide" data-color1="#db2777" data-color2="#f472b6">
                 <div class="glass-panel">
-                    <div class="bento-grid bento-grid-lg gap-3 p-4 md:p-8 h-full">
+                    <div class="bento-grid bento-grid-lg gap-4 p-5 md:p-10 h-full">
                         <div
-                            class="lg:col-span-5 img-mask-modern flex-1 min-h-0 w-full border-pink-500/20 shrink hidden sm:flex">
+                            class="hidden lg:flex lg:col-span-5 img-mask-modern flex-1 min-h-[220px] w-full border-pink-500/30 shrink">
                             <img data-swiper-parallax="20%" src="imagenes/dorcas.jpg" alt="Dorcas">
                             <div class="gradient-overlay"></div>
                         </div>
 
-                        <div class="lg:col-span-7 flex flex-col justify-center lg:pl-6 shrink-0 relative z-10">
-                            <div data-swiper-parallax="-200" class="mb-2 md:mb-3 self-start">
+                        <div class="lg:col-span-7 flex flex-col justify-center lg:pl-8 h-full shrink-0 relative z-10">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
                                 <div class="pill-badge text-pink-400 border-pink-500/30 bg-pink-950/30">
                                     <i class="fas fa-scissors"></i> Tejidos de Amor
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-2 md:mb-3 text-wrap-balance">
-                                Ministerio <br><span class="text-pink-500">Dorcas Limache</span>
+                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-3 text-wrap-balance">
+                                Ministerio <br><span class="text-pink-500 drop-shadow-sm">Dorcas Limache</span>
                             </h2>
 
                             <p data-swiper-parallax="-300"
-                                class="t-body text-slate-300 font-light max-w-xl text-wrap-balance mb-3">
+                                class="t-body text-slate-200 font-medium max-w-xl text-wrap-balance mb-5">
                                 Abrigando corazones y extendiendo el amor de Jesús con cada puntada. Te invitamos a ser
-                                parte de esta obra.
+                                parte de esta hermosa obra manual y espiritual.
                             </p>
 
-                            <div data-swiper-parallax="-150" class="flex flex-row gap-3 w-full">
+                            <div data-swiper-parallax="-150" class="flex flex-col sm:flex-row gap-4 w-full">
                                 <div
-                                    class="info-box bg-white/5 border-pink-500/20 flex flex-col justify-center flex-1 relative overflow-hidden p-3 md:p-4">
-                                    <div class="absolute top-0 right-0 w-12 h-12 bg-pink-500/10 rounded-full blur-xl">
+                                    class="info-box bg-white/5 border-pink-500/30 flex flex-col justify-center flex-1 relative overflow-hidden p-4 md:p-6 shadow-lg">
+                                    <div class="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-full blur-xl">
                                     </div>
-                                    <i class="fas fa-calendar-day text-pink-500 text-xl mb-1.5"></i>
-                                    <p class="t-badge text-slate-400">Semanal</p>
-                                    <p class="font-heading font-bold text-base md:text-lg text-white">Martes 16:00<span
-                                            class="text-[0.65rem] ml-0.5">h</span></p>
+                                    <i class="fas fa-calendar-day text-pink-500 text-3xl mb-2"></i>
+                                    <p class="t-badge text-slate-300">Reunión Semanal</p>
+                                    <p class="font-heading font-bold text-2xl md:text-3xl text-white leading-none mt-1">
+                                        Martes 16:00<span class="text-sm md:text-lg ml-0.5">h</span></p>
                                 </div>
                                 <div
-                                    class="info-box bg-white/5 border-white/5 flex flex-col justify-center flex-1 p-3 md:p-4">
-                                    <i class="fas fa-map-pin text-slate-400 text-xl mb-1.5"></i>
-                                    <p class="t-badge text-slate-400">Lugar</p>
-                                    <p class="font-heading font-bold text-base md:text-lg text-white">Sala Multiuso</p>
+                                    class="info-box bg-white/5 border-white/10 flex flex-col justify-center flex-1 p-4 md:p-6 shadow-lg">
+                                    <i class="fas fa-map-pin text-slate-400 text-3xl mb-2"></i>
+                                    <p class="t-badge text-slate-300">Ubicación</p>
+                                    <p class="font-heading font-bold text-xl md:text-2xl text-white leading-none mt-1">
+                                        Sala Multiuso</p>
+                                    <p class="font-heading font-bold text-xl md:text-2xl text-white leading-none mt-1">
+                                        Templo Central Limache</p>
                                 </div>
                             </div>
                         </div>
@@ -823,177 +723,233 @@
             <!-- ==========================================
                  07. TARDE ENTRE AMIGOS
             =========================================== -->
-            <div class="swiper-slide" data-color1="#d97706" data-color2="#f59e0b">
+            <!-- <div class="swiper-slide" data-color1="#d97706" data-color2="#f59e0b">
                 <div class="glass-panel text-center">
                     <div class="bento-grid items-center justify-center h-full">
-                        <div data-swiper-parallax="-200" class="mb-2 md:mb-4 shrink-0">
+                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0">
                             <div class="pill-badge text-amber-400 border-amber-500/30 bg-amber-950/30">
                                 <i class="fas fa-mug-hot"></i> Confraternización
                             </div>
                         </div>
 
-                        <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase leading-none shrink-0 text-wrap-balance">
-                            Tarde Entre <span class="text-amber-500">Amigos</span>
+                        <h2 data-swiper-parallax="-400" class="t-h1 font-heading font-black text-white uppercase leading-none shrink-0 text-wrap-balance">
+                            Tarde Entre <span class="text-amber-500 drop-shadow-md">Amigos</span>
                         </h2>
 
-                        <p data-swiper-parallax="-300"
-                            class="t-body text-slate-300 mt-2 md:mt-4 font-light italic max-w-xl mx-auto shrink-0 text-wrap-balance mb-4">
-                            "¡Te estaremos esperando para compartir una tarde especial de amistad, alabanza y comunión
-                            fraterna!"
+                        <p data-swiper-parallax="-300" class="t-body text-slate-200 mt-4 md:mt-6 font-medium italic max-w-2xl mx-auto shrink-0 text-wrap-balance mb-6">
+                            "¡Te estaremos esperando para compartir una tarde especial de amistad, alabanza y comunión fraterna!"
                         </p>
 
-                        <div data-swiper-parallax="-150"
-                            class="w-full max-w-2xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 shrink-0">
-                            <div class="info-box bg-white/5 backdrop-blur-md p-3 md:p-5">
-                                <i class="fas fa-calendar-alt text-amber-500 text-2xl mb-1"></i>
-                                <p class="t-badge text-slate-400">Día</p>
-                                <p class="font-heading font-bold text-white text-base md:text-xl">Sábado 26</p>
+                        <div data-swiper-parallax="-150" class="w-full max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 shrink-0">
+                            <div class="info-box bg-white/5 backdrop-blur-md p-4 md:p-6 shadow-lg">
+                                <i class="fas fa-calendar-alt text-amber-500 text-3xl md:text-4xl mb-2"></i>
+                                <p class="t-badge text-slate-300">Día</p>
+                                <p class="font-heading font-bold text-white text-xl md:text-2xl mt-1">Sábado 26</p>
                             </div>
-                            <div class="info-box bg-white/5 backdrop-blur-md p-3 md:p-5">
-                                <i class="fas fa-clock text-amber-500 text-2xl mb-1"></i>
-                                <p class="t-badge text-slate-400">Hora</p>
-                                <p class="font-heading font-bold text-white text-base md:text-xl">15:00 HRS</p>
+                            <div class="info-box bg-white/5 backdrop-blur-md p-4 md:p-6 shadow-lg">
+                                <i class="fas fa-clock text-amber-500 text-3xl md:text-4xl mb-2"></i>
+                                <p class="t-badge text-slate-300">Hora</p>
+                                <p class="font-heading font-bold text-white text-xl md:text-2xl mt-1">15:00 HRS</p>
                             </div>
-                            <div
-                                class="col-span-2 md:col-span-1 info-box bg-gradient-to-br from-amber-500 to-orange-600 border-none flex flex-col justify-center items-center shadow-lg transform md:-rotate-2 hover:rotate-0 p-3 md:p-5">
-                                <i class="fas fa-user-plus text-white text-2xl md:text-3xl mb-1 md:mb-2"></i>
-                                <p
-                                    class="font-heading font-black text-white uppercase tracking-widest text-[0.65rem] md:text-sm text-center">
-                                    ¡Trae un<br>invitado!</p>
+                            <div class="col-span-2 md:col-span-1 info-box bg-gradient-to-br from-amber-500 to-orange-600 border-none flex flex-col justify-center items-center shadow-xl transform md:-rotate-3 hover:rotate-0 transition-transform p-5">
+                                <i class="fas fa-user-plus text-white text-4xl md:text-5xl mb-2"></i>
+                                <p class="font-heading font-black text-white uppercase tracking-widest text-sm md:text-base text-center leading-tight mt-1">¡Trae un<br>invitado!</p>
                             </div>
-                            <div
-                                class="col-span-2 info-box bg-black/40 flex flex-row items-center justify-center gap-2 p-2 md:p-3">
-                                <i class="fas fa-map-marker-alt text-amber-500 text-base"></i>
-                                <p class="font-medium text-slate-200 text-xs md:text-sm text-wrap-balance text-center">
-                                    Carrera #131, San Francisco Limache</p>
+                            <div class="col-span-2 info-box bg-black/50 border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3 p-4 md:p-5 shadow-lg">
+                                <i class="fas fa-map-marker-alt text-amber-500 text-2xl"></i>
+                                <p class="font-bold text-slate-200 text-base md:text-lg text-wrap-balance text-center">Carrera #131, San Francisco de Limache</p>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <!-- ==========================================
-                08. CONCIERTO
+                 08. CONCIERTO
             =========================================== -->
             <div class="swiper-slide" data-color1="#8b5cf6" data-color2="#f59e0b">
                 <div class="glass-panel text-center relative overflow-hidden">
                     <div
-                        class="absolute inset-0 opacity-[0.02] pointer-events-none flex justify-center items-center scale-150 md:scale-[2]">
-                        <i class="fas fa-music text-[10rem] md:text-[15rem]"></i>
+                        class="absolute inset-0 opacity-[0.03] pointer-events-none flex justify-center items-center scale-150 md:scale-[2.5]">
+                        <i class="fas fa-music text-[12rem] md:text-[15rem]"></i>
                     </div>
 
-                    <div class="bento-grid items-center justify-center relative z-10 w-full max-w-3xl mx-auto h-full">
-                        <div data-swiper-parallax="-200" class="mb-2 md:mb-4 shrink-0">
+                    <div class="bento-grid items-center justify-center relative z-10 w-full max-w-4xl mx-auto h-full">
+                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0">
                             <div class="pill-badge text-purple-400 border-purple-500/30 bg-purple-950/30">
                                 <i class="fas fa-music"></i> Ministerio de Música
                             </div>
                         </div>
 
                         <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase leading-none mb-2 md:mb-3 shrink-0 text-wrap-balance">
+                            class="t-h1 font-heading font-black text-white uppercase leading-none mb-3 md:mb-5 shrink-0 text-wrap-balance">
                             Concierto <br>
                             <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 drop-shadow-sm">De
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 drop-shadow-md">De
                                 Esperanza</span>
                         </h2>
 
                         <p data-swiper-parallax="-300"
-                            class="t-body text-slate-300 font-light italic max-w-lg mx-auto mb-4 md:mb-6 shrink-0 text-wrap-balance">
+                            class="t-body text-slate-200 font-medium italic max-w-2xl mx-auto mb-6 md:mb-8 shrink-0 text-wrap-balance">
                             "Ven a disfrutar de una tarde inolvidable de alabanza, adoración y música que fortalecerá tu
                             fe."
                         </p>
 
                         <div data-swiper-parallax="-150"
-                            class="w-full flex flex-row gap-2 md:gap-4 mb-3 md:mb-5 shrink-0">
+                            class="w-full flex flex-col md:flex-row gap-4 md:gap-5 mb-5 shrink-0">
                             <div
-                                class="info-box flex-1 bg-white/5 backdrop-blur-md flex flex-col items-center justify-center p-3 md:p-5 border-purple-500/20 relative overflow-hidden">
-                                <div class="absolute -left-6 -top-6 w-16 h-16 bg-purple-500/10 rounded-full blur-xl">
+                                class="info-box flex-1 bg-white/5 backdrop-blur-md flex flex-col items-center justify-center p-5 md:p-6 border-purple-500/30 relative overflow-hidden shadow-xl">
+                                <div class="absolute -left-6 -top-6 w-24 h-24 bg-purple-500/20 rounded-full blur-xl">
                                 </div>
                                 <i
-                                    class="fas fa-calendar-alt text-purple-400 text-xl md:text-2xl mb-1.5 relative z-10"></i>
-                                <p class="t-badge text-slate-400 relative z-10 text-wrap-balance">Sáb 17 Oct 2026</p>
+                                    class="fas fa-calendar-alt text-purple-400 text-3xl md:text-4xl mb-2 relative z-10"></i>
+                                <p class="t-badge text-slate-300 relative z-10 text-wrap-balance">Sábado 17 Octubre 2026
+                                </p>
                                 <p
-                                    class="font-heading font-black text-white text-2xl md:text-4xl mt-1 tracking-tighter relative z-10 leading-none">
-                                    18:00 <span class="text-sm md:text-lg font-bold">HRS</span>
+                                    class="font-heading font-black text-white text-4xl md:text-5xl mt-1 tracking-tighter relative z-10 leading-none">
+                                    18:00 <span class="text-xl md:text-2xl font-bold">HRS</span>
                                 </p>
                             </div>
 
                             <div
-                                class="info-box flex-1 bg-gradient-to-br from-amber-500/20 to-purple-600/20 border-amber-500/30 flex flex-col items-center justify-center p-3 md:p-5 shadow-lg relative overflow-hidden group">
-                                <div class="absolute -right-2 -bottom-2 text-amber-500/10 text-5xl"><i
-                                        class="fas fa-users"></i></div>
-                                <i
-                                    class="fas fa-ticket-alt text-amber-400 text-xl md:text-2xl mb-1.5 relative z-10"></i>
-                                <p class="t-badge text-amber-300 relative z-10">Alabemos a Dios</p>
+                                class="info-box flex-1 bg-gradient-to-br from-amber-500/30 to-purple-600/30 border-amber-500/40 flex flex-col items-center justify-center p-5 md:p-6 shadow-2xl relative overflow-hidden group">
+                                <div
+                                    class="absolute -right-2 -bottom-2 text-amber-500/10 text-7xl md:text-8xl transition-transform duration-500 group-hover:scale-110">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <i class="fas fa-ticket-alt text-amber-400 text-3xl md:text-4xl mb-2 relative z-10"></i>
+                                <p class="t-badge text-amber-300 relative z-10">Entrada Liberada</p>
                                 <p
-                                    class="font-heading font-bold text-white text-sm md:text-lg mt-1 leading-tight relative z-10 text-wrap-balance">
-                                    ¡Trae a un amigo!
+                                    class="font-heading font-bold text-white text-lg md:text-xl mt-2 leading-tight relative z-10 text-wrap-balance drop-shadow-md">
+                                    ¡Ven y trae invitados!
                                 </p>
                             </div>
                         </div>
 
                         <div data-swiper-parallax="-50"
-                            class="info-box bg-black/40 w-full flex flex-row items-center justify-center gap-2 p-2 md:p-3 border-white/5 shrink-0">
-                            <i class="fas fa-map-marker-alt text-purple-400 text-sm md:text-base"></i>
-                            <p class="font-medium text-slate-200 text-xs md:text-sm text-wrap-balance">Carrera #131,
-                                Limache</p>
+                            class="info-box bg-black/50 border-white/10 w-full flex flex-col sm:flex-row items-center justify-center gap-3 p-3 md:p-4 shrink-0 shadow-lg">
+                            <i class="fas fa-map-marker-alt text-purple-400 text-xl md:text-2xl"></i>
+                            <span
+                                class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest text-center text-wrap-balance drop-shadow-md">Carrera
+                                #131, San Francisco de Limache</p>
+                                <span class="hidden sm:inline text-slate-600">•</span>
+                                <span
+                                    class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest text-center text-wrap-balance drop-shadow-md">¡Te
+                                    esperamos!</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                09. PROYECTO BUTACAS (VISUAL)
-            =========================================== -->
-            <div class="swiper-slide" data-color1="#059669" data-color2="#34d399">
+     09. PROYECTO BUTACAS (VISUAL)
+     =========================================== -->
+            <div class="swiper-slide" data-color1="#4d7c59" data-color2="#8fae8b">
+
                 <div class="glass-panel text-center">
+
                     <div class="bento-grid overflow-hidden h-full">
-                        <div data-swiper-parallax="-200" class="mb-2 md:mb-4 shrink-0 text-center">
+
+                        <!-- TÍTULO -->
+                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0 text-center">
+
                             <div
-                                class="pill-badge text-emerald-400 border-emerald-500/30 bg-emerald-950/30 mb-1.5 md:mb-2">
-                                <i class="fas fa-eye"></i> Visión del Proyecto
+                                class="pill-badge text-emerald-200 border-emerald-300/30 bg-emerald-950/40 mb-2 md:mb-3">
+
+                                <i class="fas fa-eye"></i>
+                                Visión del Proyecto
+
                             </div>
+
                             <h2
                                 class="t-h2 font-heading font-black text-white uppercase tracking-tight leading-none text-wrap-balance">
-                                Campaña Nuevas Butacas</h2>
+
+                                Campaña Nuevas Butacas
+
+                            </h2>
+
                         </div>
 
-                        <!-- ESTO ASEGURA QUE LAS IMÁGENES SE ENCOJAN AL MÁXIMO -->
-                        <div class="flex flex-row gap-2 md:gap-4 flex-1 min-h-0 w-full">
+
+                        <!-- IMÁGENES -->
+                        <div class="flex flex-col md:flex-row gap-4 md:gap-6 flex-1 min-h-0 w-full">
+
+
+                            <!-- ESTADO ACTUAL -->
                             <div data-swiper-parallax="-300"
-                                class="img-mask-modern relative group flex-1 min-h-0 shadow-xl w-full">
-                                <img src="imagenes/templo1.jpeg" alt="Antes"
+                                class="img-mask-modern relative group flex-1 min-h-0 shadow-2xl w-full border border-white/15">
+
+                                <img src="imagenes/templo1.jpeg" alt="Estado actual de las bancas de madera"
                                     class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover">
+
+                                <!-- Degradado natural -->
                                 <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent pointer-events-none">
+                                    class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none transition-opacity duration-500">
                                 </div>
-                                <div class="absolute bottom-3 left-3 md:bottom-5 md:left-5 text-left">
-                                    <p class="t-badge text-slate-400 mb-0.5 drop-shadow-md">Actual</p>
+
+                                <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-left">
+
+                                    <p class="t-badge text-stone-200 mb-1 drop-shadow-lg">
+                                        Estado Actual
+                                    </p>
+
                                     <p
-                                        class="font-heading font-bold text-white text-sm md:text-xl leading-tight text-wrap-balance">
-                                        Bancas de Madera</p>
+                                        class="font-heading font-bold text-white text-xl md:text-2xl lg:text-3xl leading-tight text-wrap-balance drop-shadow-lg">
+
+                                        Bancas de Madera
+
+                                    </p>
+
                                 </div>
+
                             </div>
+
+
+                            <!-- PROYECTO -->
                             <div data-swiper-parallax="-150"
-                                class="img-mask-modern border-emerald-500/40 relative group flex-1 min-h-0 shadow-[0_0_30px_rgba(16,185,129,0.15)] w-full">
-                                <img src="imagenes/templo3.jpeg" alt="Proyecto"
+                                class="img-mask-modern relative group flex-1 min-h-0 shadow-[0_0_40px_rgba(77,124,89,0.25)] w-full border border-emerald-300/40">
+
+                                <img src="imagenes/templo3.jpeg" alt="Visualización del proyecto de nuevas butacas"
                                     class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover">
-                                
-                                <div class="absolute bottom-3 left-3 md:bottom-5 md:left-5 text-left">
-                                    <div
-                                        class="absolute -top-6 -right-2 text-emerald-500/20 text-5xl pointer-events-none">
-                                        <i class="fas fa-couch"></i>
-                                    </div>
-                                    <p class="t-badge text-emerald-400 mb-0.5 drop-shadow-md">Proyecto</p>
-                                    <p
-                                        class="font-heading font-bold text-white text-sm md:text-xl leading-tight text-wrap-balance">
-                                        Nuevas Butacas</p>
+
+                                <!-- Degradado verde natural -->
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-900/25 to-transparent pointer-events-none">
                                 </div>
+
+                                <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-left">
+
+                                    <!-- Ícono decorativo -->
+                                    <div
+                                        class="absolute -top-10 -right-2 md:-top-12 md:-right-4 text-emerald-200/20 text-7xl md:text-8xl pointer-events-none">
+
+                                        <i class="fas fa-couch"></i>
+
+                                    </div>
+
+                                    <p class="t-badge text-emerald-200 mb-1 drop-shadow-lg">
+
+                                        Proyecto Visualizado
+
+                                    </p>
+
+                                    <p
+                                        class="font-heading font-bold text-white text-xl md:text-2xl lg:text-3xl leading-tight text-wrap-balance drop-shadow-lg">
+
+                                        Nuevas Butacas
+
+                                    </p>
+
+                                </div>
+
                             </div>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
 
             <!-- ==========================================
@@ -1001,63 +957,63 @@
             =========================================== -->
             <div class="swiper-slide" data-color1="#10b981" data-color2="#047857">
                 <div class="glass-panel items-center text-center">
-                    <div class="bento-grid flex flex-col justify-center items-center w-full max-w-4xl mx-auto h-full">
+                    <div class="bento-grid flex flex-col justify-center items-center w-full max-w-5xl mx-auto h-full">
 
-                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0">
+                        <div data-swiper-parallax="-200" class="mb-4 md:mb-6 shrink-0">
                             <div class="pill-badge text-emerald-400 border-emerald-500/30 bg-emerald-950/30 mb-2">
                                 <i class="fas fa-chart-pie"></i> Avance Financiero
                             </div>
                             <h2
                                 class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-1 text-wrap-balance">
-                                Campaña Nuevas Butacas
+                                Proyecto Butacas para Templo
                             </h2>
                         </div>
 
                         <div data-swiper-parallax="-100"
-                            class="info-box bg-black/40 border-white/5 w-full p-4 md:p-6 lg:p-8 relative overflow-hidden shadow-2xl backdrop-blur-xl shrink-0">
+                            class="info-box bg-black/50 border-white/10 w-full p-6 md:p-10 lg:p-12 relative overflow-hidden shadow-2xl backdrop-blur-xl shrink-0">
                             <div
-                                class="absolute -right-10 -top-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-[50px] pointer-events-none">
+                                class="absolute -right-10 -top-10 w-48 h-48 bg-emerald-500/10 rounded-full blur-[60px] pointer-events-none">
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2 md:gap-4 mb-4 md:mb-6 relative z-10 w-full">
-                                <!-- ACUMULADO -->
-                                <div class="text-left flex flex-col justify-end border-r border-white/10 pr-3">
-                                    <p class="t-badge text-slate-400 mb-1">Acumulado</p>
+                            <div class="grid grid-cols-2 gap-3 md:gap-5 mb-6 md:mb-8 relative z-10 w-full">
+                                <div class="text-left flex flex-col justify-end border-r border-white/10 pr-3 md:pr-5">
+                                    <p class="t-badge text-slate-300 mb-1 md:mb-2">Acumulado</p>
                                     <p
-                                        class="font-heading font-black t-money-md text-emerald-400 drop-shadow-lg leading-none tracking-tighter whitespace-nowrap">
+                                        class="font-heading font-black t-money-md text-emerald-400 drop-shadow-xl leading-none tracking-tighter whitespace-nowrap">
                                         $1.119.455
                                     </p>
                                 </div>
-                                <!-- META -->
-                                <div class="text-right flex flex-col justify-end pl-3">
-                                    <p class="t-badge text-slate-400 mb-1">Meta</p>
+                                <div class="text-right flex flex-col justify-end pl-3 md:pl-5">
+                                    <p class="t-badge text-slate-300 mb-1 md:mb-2">Meta</p>
                                     <p
-                                        class="font-heading font-black t-money-md text-white opacity-90 drop-shadow-lg leading-none tracking-tighter whitespace-nowrap">
+                                        class="font-heading font-black t-money-md text-white opacity-95 drop-shadow-xl leading-none tracking-tighter whitespace-nowrap">
                                         $3.000.000
                                     </p>
                                 </div>
                             </div>
 
                             <div
-                                class="mb-4 md:mb-5 relative z-10 bg-white/5 p-3 md:p-4 rounded-2xl border border-white/5 w-full">
-                                <div class="flex justify-between items-end mb-2">
-                                    <span class="font-heading font-black text-xl md:text-2xl text-white">37.31% <span
-                                            class="text-xs md:text-sm text-slate-400 font-normal ml-1">Logrado</span></span>
+                                class="mb-6 md:mb-8 relative z-10 bg-white/5 p-4 md:p-6 rounded-3xl border border-white/10 w-full shadow-inner">
+                                <div class="flex justify-between items-end mb-2.5 md:mb-3">
+                                    <span
+                                        class="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-md">37.31%
+                                        <span
+                                            class="text-sm md:text-base text-slate-300 font-normal ml-1">Logrado</span></span>
                                 </div>
-                                <div class="progress-neo-track p-0.5 h-2.5 md:h-3.5">
+                                <div class="progress-neo-track p-1 h-3.5 md:h-5">
                                     <div class="progress-neo-fill" style="width: 37.31%;"></div>
                                 </div>
                             </div>
 
                             <div
-                                class="flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10 w-full">
+                                class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10 w-full">
                                 <div
-                                    class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-2 rounded-xl t-badge flex items-center gap-2 w-full sm:w-auto justify-center shadow-lg shrink-0 text-center">
-                                    <i class="fas fa-exclamation-circle text-sm md:text-base"></i> Faltan: $1.880.545
+                                    class="bg-red-500/15 border border-red-500/30 text-red-400 px-5 py-3 rounded-xl t-badge flex items-center gap-2 w-full sm:w-auto justify-center shadow-lg shrink-0 text-center font-bold">
+                                    <i class="fas fa-exclamation-circle text-lg md:text-xl"></i> Faltan: $1.880.545
                                 </div>
                                 <div class="text-center sm:text-right shrink-0">
                                     <p
-                                        class="text-xs md:text-sm text-slate-300 italic max-w-[16rem] mx-auto sm:mx-0 text-wrap-balance leading-tight">
+                                        class="text-xs md:text-sm text-slate-200 italic max-w-xs mx-auto sm:mx-0 text-wrap-balance leading-snug">
                                         "Cada uno dé como propuso en su corazón..." (2 Cor 9:7)
                                     </p>
                                 </div>
@@ -1066,58 +1022,61 @@
                     </div>
                 </div>
             </div>
+
             <!-- ==========================================
-                11. DIEZMOS Y OFRENDAS (HOLOGRAM)
+                 11. DIEZMOS Y OFRENDAS
             =========================================== -->
             <div class="swiper-slide" data-color1="#b45309" data-color2="#f59e0b">
                 <div class="glass-panel items-center text-center">
                     <div class="bento-grid flex flex-col items-center justify-center w-full max-w-5xl h-full">
 
-                        <div data-swiper-parallax="-200" class="mb-4 md:mb-6 text-center shrink-0">
+                        <div data-swiper-parallax="-200" class="mb-5 md:mb-8 text-center shrink-0">
                             <h2
-                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-1 md:mb-2 text-wrap-balance">
-                                Diezmos y <span class="text-amber-500">Ofrendas</span>
+                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-2 md:mb-3 text-wrap-balance">
+                                Diezmos y <span class="text-amber-500 drop-shadow-md">Ofrendas</span>
                             </h2>
-                            <p class="t-body text-slate-400 font-light text-wrap-balance">Información oficial para
-                                transferencias
-                                electrónicas.</p>
+                            <p
+                                class="t-body text-slate-200 font-medium max-w-xl mx-auto text-wrap-balance mb-4 md:mb-6">
+                                Información oficial para transferencias electrónicas.</p>
                         </div>
 
-                        <div class="flex flex-col lg:flex-row gap-4 md:gap-6 w-full items-center shrink-0">
+                        <div class="grid lg:grid-cols-2 gap-5 md:gap-8 lg:gap-12 w-full items-center shrink-0">
                             <!-- Tarjeta Estilo Fintech -->
                             <div data-swiper-parallax="-300"
-                                class="card-holographic w-full max-w-md mx-auto flex flex-col justify-between text-left p-4 md:p-6 min-h-[180px] md:min-h-[220px]">
-                                <div class="flex justify-between items-start mb-2">
+                                class="card-holographic w-full max-w-[24rem] md:max-w-md mx-auto flex flex-col justify-between text-left p-6 md:p-8 min-h-[220px] md:min-h-[260px] shadow-2xl">
+                                <div class="flex justify-between items-start mb-4">
                                     <i
-                                        class="fas fa-university text-2xl md:text-3xl text-amber-400 opacity-90 drop-shadow-md"></i>
+                                        class="fas fa-university text-3xl md:text-4xl text-amber-400 opacity-90 drop-shadow-md"></i>
                                     <span
-                                        class="font-heading font-bold text-[0.65rem] md:text-xs tracking-[0.2em] text-slate-200 uppercase">Banco
+                                        class="font-heading font-bold text-[0.65rem] md:text-xs tracking-[0.25em] text-slate-200 uppercase bg-black/30 px-3 py-1.5 rounded-full border border-white/10">Banco
                                         de Chile</span>
                                 </div>
 
                                 <div class="mt-auto">
-                                    <p class="t-badge text-slate-300 opacity-80 mb-0.5">Cuenta Corriente</p>
+                                    <p class="t-badge text-slate-200 opacity-70 mb-1">Cuenta Corriente</p>
                                     <p
-                                        class="font-heading font-black t-money text-white leading-none mb-3 drop-shadow-lg break-all">
-                                        9274507
+                                        class="font-heading font-black text-white text-2xl md:text-3xl tracking-[0.25em] leading-none mb-3">
+                                        927 4507
                                     </p>
                                     <div
-                                        class="flex flex-row justify-between items-end border-t border-white/10 pt-2 md:pt-3">
-                                        <div class="overflow-hidden pr-2">
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-t border-white/20 pt-4 gap-3 sm:gap-0">
+                                        <div class="w-full sm:w-auto">
                                             <p
-                                                class="text-[0.55rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-80">
+                                                class="text-[0.6rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-90">
                                                 Titular</p>
                                             <p
-                                                class="font-heading font-bold text-xs md:text-sm text-white uppercase tracking-wide text-wrap-balance">
-                                                Iglesia Adventista del Séptimo Día</p>
+                                                class="text-[0.6rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-90">
+                                                IASD San Francisco Limache</p>
                                         </div>
-                                        <div class="text-right shrink-0">
+                                        <div class="text-left sm:text-right w-full sm:w-auto">
                                             <p
-                                                class="text-[0.55rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-80">
-                                                RUT</p>
+                                                class="text-[0.6rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-90">
+                                            </p>
+                                            RUT</p>
                                             <p
-                                                class="font-heading font-bold text-xs md:text-sm text-white tracking-widest">
-                                                65.002.737-K</p>
+                                                class="text-[0.6rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-90">
+                                            </p>
+                                            65.002.737-K</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1125,32 +1084,35 @@
 
                             <!-- Instrucciones -->
                             <div data-swiper-parallax="-150"
-                                class="flex flex-row lg:flex-col gap-2 md:gap-4 text-left w-full max-w-md mx-auto">
+                                class="flex flex-col gap-4 text-left w-full max-w-[24rem] md:max-w-md mx-auto">
                                 <div
-                                    class="info-box bg-white/5 border-white/5 p-2.5 md:p-4 flex flex-1 gap-2 md:gap-3 items-center">
+                                    class="info-box bg-white/5 border-white/10 p-4 md:p-6 flex gap-4 md:gap-5 items-center shadow-lg">
                                     <div
-                                        class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-sm md:text-lg shrink-0">
+                                        class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xl md:text-2xl shrink-0 border border-amber-500/30">
                                         1</div>
                                     <div>
-                                        <h4 class="font-heading font-bold text-white text-xs md:text-sm">Transfiere</h4>
-                                        <p class="text-[0.65rem] md:text-xs text-slate-400 mt-0.5 text-wrap-balance">
-                                            Realiza el depósito desde la app de tu
-                                            banco con los datos de la tarjeta.</p>
+                                        <h4 class="font-heading font-bold text-white text-base md:text-lg">Transferencia
+                                        </h4>
+                                        <p
+                                            class="text-xs md:text-sm text-slate-300 mt-1 leading-snug text-wrap-balance">
+                                            Usa los datos de la tarjeta desde tu banco.</p>
                                     </div>
                                 </div>
                                 <div
-                                    class="info-box bg-green-950/20 border-green-800/30 p-2.5 md:p-4 flex flex-1 gap-2 md:gap-3 items-center relative overflow-hidden">
-                                    <div class="absolute -right-2 -top-2 text-green-500/10 text-4xl"><i
+                                    class="info-box bg-green-950/30 border-green-800/40 p-4 md:p-6 flex gap-4 md:gap-5 items-center relative overflow-hidden shadow-lg">
+                                    <div class="absolute -right-2 -top-2 text-green-500/10 text-6xl"><i
                                             class="fab fa-whatsapp"></i></div>
                                     <div
-                                        class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center font-black text-sm md:text-lg shrink-0 z-10">
+                                        class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center font-black text-xl md:text-2xl shrink-0 z-10 border border-green-500/30">
                                         2</div>
                                     <div class="z-10 relative">
-                                        <h4 class="font-heading font-bold text-white text-xs md:text-sm">Envía el
-                                            comprobante al WhatsApp de
-                                            Tesorería</h4>
-                                        <p class="text-[0.65rem] md:text-xs text-slate-300 mt-0.5 text-wrap-balance">
-                                            Envía recibo a Hna. Viviana Morales.especificando el destino del aporte.</p>
+                                        <h4
+                                            class="font-heading font-bold text-white text-base md:text-lg flex items-center gap-2">
+                                            Comprobante</h4>
+                                        <p
+                                            class="text-xs md:text-sm text-slate-200 mt-1 leading-snug text-wrap-balance">
+                                            Envía el recibo a Tesorería (<span class="text-white font-bold">Hna.
+                                                Viviana</span>) especificando el destino.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1161,45 +1123,47 @@
             </div>
 
             <!-- ==========================================
-                12. ANCIANO DE TURNO
+                 12. ANCIANO DE TURNO
             =========================================== -->
             <div class="swiper-slide" data-color1="#475569" data-color2="#94a3b8">
                 <div class="glass-panel items-center text-center">
-                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-3xl relative h-full">
+                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-4xl relative h-full">
 
                         <i
-                            class="fas fa-quote-right absolute top-0 left-0 text-7xl md:text-9xl text-white/[0.02] -z-10"></i>
+                            class="fas fa-quote-right absolute top-0 left-0 text-8xl md:text-[12rem] text-white/[0.02] -z-10"></i>
 
-                        <div data-swiper-parallax="-300" class="relative mb-4 md:mb-6 shrink-0 mx-auto w-max mt-2">
+                        <div data-swiper-parallax="-300"
+                            class="relative mb-6 md:mb-10 mt-4 md:mt-8 shrink-0 mx-auto w-max">
                             <div
-                                class="absolute inset-0 border border-slate-500/20 rounded-full scale-125 animate-spin-slow">
+                                class="absolute inset-0 border border-slate-500/30 rounded-full scale-125 animate-spin-slow">
                             </div>
-                            <div class="absolute inset-0 border-2 border-slate-400/10 rounded-full scale-150 animate-spin-slow"
+                            <div class="absolute inset-0 border-2 border-slate-400/15 rounded-full scale-150 animate-spin-slow"
                                 style="animation-direction: reverse; animation-duration: 20s;"></div>
 
                             <img src="imagenes/anciano.jpg" alt="Anciano de Turno"
-                                class="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-full object-cover border-4 border-slate-900 shadow-2xl relative z-10"
+                                class="w-32 h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 rounded-full object-cover border-4 border-slate-900 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative z-10"
                                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400'">
                         </div>
 
-                        <div data-swiper-parallax="-200" class="shrink-0 w-full px-2">
-                            <p class="t-badge text-slate-400 mb-1 md:mb-2">Liderazgo Espiritual • Mes Actual</p>
+                        <div data-swiper-parallax="-200" class="shrink-0 w-full px-4 mb-2">
+                            <div class="pill-badge text-slate-300 border-slate-500/30 bg-slate-900/50 mb-3 mx-auto">
+                                Liderazgo Espiritual • Mes Actual</div>
                             <h2
-                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-3 text-wrap-balance">
+                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-4 md:mb-8 text-wrap-balance drop-shadow-lg">
                                 Víctor Recabarren
                             </h2>
                         </div>
 
                         <div data-swiper-parallax="-100"
-                            class="info-box bg-white/5 border-white/5 w-full max-w-lg mt-1 p-3 md:p-5 shrink-0 mx-auto">
+                            class="info-box bg-white/5 border-white/10 w-full max-w-2xl mt-2 p-5 md:p-8 shrink-0 mx-auto shadow-xl">
                             <p
-                                class="text-slate-300 font-light text-xs md:text-sm text-wrap-balance italic leading-snug">
+                                class="text-slate-200 font-medium text-sm md:text-lg text-wrap-balance italic leading-relaxed">
                                 "Obedeced a vuestros pastores, y sujetaos a ellos; porque ellos velan por vuestras
-                                almas..." <br>
-                                <span
-                                    class="text-[0.65rem] md:text-xs font-bold text-slate-500 mt-1 md:mt-2 block not-italic">—
-                                    Hebreos 13:17</span>
+                                almas, como quienes han de dar cuenta."
                             </p>
+                            <span
+                                class="text-xs md:text-sm font-bold text-amber-500 mt-3 md:mt-4 block not-italic uppercase tracking-widest">—
+                                Hebreos 13:17</span>
                         </div>
 
                     </div>
@@ -1213,36 +1177,37 @@
                 <div class="glass-panel items-center text-center">
                     <div class="bento-grid flex flex-col items-center justify-center w-full h-full">
 
-                        <div data-swiper-parallax="-300" class="relative mx-auto shrink-0 mb-4 md:mb-6">
-                            <div class="absolute inset-0 bg-white/20 blur-xl rounded-full"></div>
+                        <div data-swiper-parallax="-300" class="relative mx-auto shrink-0 mb-6 md:mb-10">
+                            <div class="absolute inset-0 bg-white/20 blur-2xl rounded-full"></div>
                             <img src="imagenes/logo.jpg" alt="Logo IASD"
-                                class="w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 rounded-2xl md:rounded-3xl object-cover shadow-2xl border border-white/10 p-1.5 bg-white relative z-10"
-                                onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=300'">
+                                class="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 rounded-3xl object-cover shadow-2xl border-2 border-white/20 p-2 bg-white relative z-10"
+                                onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=400'">
                         </div>
 
                         <h2 data-swiper-parallax="-200"
-                            class="t-h2 font-heading font-black text-white uppercase tracking-tight mb-4 md:mb-6 shrink-0 text-wrap-balance">
+                            class="t-h2 font-heading font-black text-white uppercase tracking-tight mb-8 md:mb-12 shrink-0 text-wrap-balance drop-shadow-lg">
                             IASD San Francisco <br>de Limache
                         </h2>
 
                         <div data-swiper-parallax="-150"
-                            class="flex justify-center gap-3 md:gap-4 mb-6 md:mb-8 shrink-0">
+                            class="flex justify-center gap-5 md:gap-6 mb-10 md:mb-16 shrink-0">
                             <a href="#"
-                                class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/10 text-white flex justify-center items-center text-base md:text-lg hover:bg-blue-600 hover:border-blue-500 transition-all shadow-lg hover:scale-110">
+                                class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white/10 border border-white/20 text-white flex justify-center items-center text-xl md:text-2xl hover:bg-blue-600 hover:border-blue-500 transition-all duration-300 shadow-xl hover:scale-110">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
                             <a href="https://www.youtube.com/@iasdsanfranciscodelimache" target="_blank"
-                                class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/10 text-white flex justify-center items-center text-base md:text-lg hover:bg-red-600 hover:border-red-500 transition-all shadow-lg hover:scale-110">
+                                class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white/10 border border-white/20 text-white flex justify-center items-center text-xl md:text-2xl hover:bg-red-600 hover:border-red-500 transition-all duration-300 shadow-xl hover:scale-110">
                                 <i class="fab fa-youtube"></i>
                             </a>
                         </div>
 
                         <div data-swiper-parallax="-50"
-                            class="text-slate-500 text-[9px] md:text-[11px] space-y-1 opacity-70 shrink-0 w-full px-2 text-wrap-balance">
-                            <p class="uppercase tracking-widest font-bold text-slate-400">Fin de los Avisos</p>
+                            class="text-slate-400 text-xs md:text-sm space-y-2 opacity-80 shrink-0 w-full px-4 text-wrap-balance border-t border-white/10 pt-6 max-w-xl mx-auto">
+                            <p class="uppercase tracking-widest font-black text-slate-300">Fin de los Avisos</p>
                             <p>&copy; 2026 Todos los derechos reservados</p>
-                            <p class="pt-1 font-sans font-normal">UI/UX Diseñado por <span
-                                    class="text-amber-500 font-bold">Mauricio Galaz</span></p>
+                            <p class="pt-2 font-sans font-medium">UI/UX Diseñado por <span
+                                    class="text-amber-500 font-black tracking-wider uppercase drop-shadow-md">Mauricio
+                                    Galaz</span></p>
                         </div>
                     </div>
                 </div>
