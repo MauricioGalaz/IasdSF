@@ -60,12 +60,10 @@
             --app-height: 100vh;
         }
 
-        /* ===== GLOBAL & FONDOS ===== */
         body {
             background-color: #020617;
             color: #f8fafc;
             overflow: hidden;
-            /* BLOQUEA CUALQUIER SCROLL EXTERNO PARA SENTIMIENTO DE APP/PRESENTACIÓN */
             background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.02"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
         }
 
@@ -77,7 +75,6 @@
             transition: all 1s ease-out;
         }
 
-        /* ===== TIPOGRAFÍA FLUIDA OPTIMIZADA PARA MAYORES (Fuentes Base Más Grandes) ===== */
         .t-hero {
             font-size: clamp(2rem, 5vw + 2vh, 6rem);
             line-height: 1.05;
@@ -132,7 +129,6 @@
             word-break: break-word;
         }
 
-        /* ===== SWIPER CORE ===== */
         .swiper {
             width: 100vw;
             height: var(--app-height);
@@ -156,14 +152,12 @@
             }
         }
 
-        /* ===== CRISTAL BENTO (GLASSMORPHISM LUMINOSO) ===== */
         .glass-panel {
             background: rgba(15, 23, 42, 0.5);
             backdrop-filter: blur(35px) saturate(180%);
             -webkit-backdrop-filter: blur(35px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-top: 1px solid rgba(255, 255, 255, 0.25);
-            /* Luz superior más marcada */
             border-radius: clamp(1.2rem, 3vh, 2.5rem);
             box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(255, 255, 255, 0.05);
             width: 100%;
@@ -171,8 +165,6 @@
             height: 100%;
             position: relative;
             z-index: 2;
-
-            /* SCROLL SEGURO: Previene recortes en pantallas minúsculas */
             overflow-y: auto;
             overflow-x: hidden;
             -ms-overflow-style: none;
@@ -204,7 +196,6 @@
             }
         }
 
-        /* ===== COMPONENTES UI DE ALTO IMPACTO ===== */
         .pill-badge {
             display: inline-flex;
             align-items: center;
@@ -247,7 +238,6 @@
             background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.3) 50%, transparent 100%);
         }
 
-        /* ===== FINTECH CARD (MÁS VIVA) ===== */
         .card-holographic {
             background: linear-gradient(120deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
             border: 1px solid rgba(255, 255, 255, 0.25);
@@ -270,7 +260,6 @@
             background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0.05) 60%, transparent 80%);
         }
 
-        /* ===== PROGRESS BAR NEÓN ===== */
         .progress-neo-track {
             width: 100%;
             height: clamp(0.85rem, 2vh, 1.5rem);
@@ -290,7 +279,6 @@
             box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
         }
 
-        /* ===== CONTROLES SWIPER MODERNOS ===== */
         .swiper-button-next,
         .swiper-button-prev {
             color: white !important;
@@ -353,7 +341,6 @@
             }
         }
 
-        /* ===== NAV MÓVIL (FLOATING PILL DE ALTA VISIBILIDAD) ===== */
         .mobile-pill-nav {
             background: rgba(15, 23, 42, 0.95);
             backdrop-filter: blur(35px);
@@ -405,7 +392,6 @@
             text-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
         }
 
-        /* Cajas de Info Más Claras */
         .info-box {
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -419,7 +405,6 @@
 
 <body>
 
-    <!-- Orbes Animados Globales -->
     <div id="orb1" class="ambient-orb w-[50vw] h-[50vw] rounded-full top-[-10%] left-[-10%] bg-blue-600 animate-blob">
     </div>
     <div id="orb2"
@@ -429,9 +414,7 @@
     <div class="swiper mySwiper">
         <div class="swiper-wrapper">
 
-            <!-- ==========================================
-                 01. PORTADA HERO
-            =========================================== -->
+            <!-- 01. PORTADA HERO -->
             <div class="swiper-slide" data-color1="#2563eb" data-color2="#d97706">
                 <div class="glass-panel text-center">
                     <div class="bento-grid items-center justify-center">
@@ -467,17 +450,18 @@
                             </div>
                             <div class="text-center sm:text-left overflow-hidden w-full">
                                 <p class="t-badge text-slate-300">Programa Semanal</p>
-                                <p class="font-heading font-bold text-xl md:text-2xl text-white text-wrap-balance mt-1">
-                                    Sábado 03 Octubre, 2026</p>
+                                <!-- FECHA DINÁMICA -->
+                                <p id="fecha-programa"
+                                    class="font-heading font-bold text-xl md:text-2xl text-white text-wrap-balance mt-1">
+                                    Cargando fecha...
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ==========================================
-                 02. AVENTUREROS
-            =========================================== -->
+            <!-- 02. AVENTUREROS -->
             <div class="swiper-slide" data-color1="#dc2626" data-color2="#16a34a">
                 <div class="glass-panel">
                     <div class="bento-grid bento-grid-lg p-0 h-full">
@@ -523,9 +507,7 @@
                 </div>
             </div>
 
-            <!-- ==========================================
-                 03. JÓVENES
-            =========================================== -->
+            <!-- 03. JÓVENES -->
             <div class="swiper-slide" data-color1="#eab308" data-color2="#dc2626">
                 <div class="glass-panel">
                     <div class="bento-grid bento-grid-lg p-0 h-full">
@@ -561,16 +543,15 @@
                             <div data-swiper-parallax="-150"
                                 class="flex flex-row items-center gap-3 bg-black/50 px-5 py-3 rounded-full border border-white/10 w-max max-w-full shadow-lg">
                                 <i class="fab fa-whatsapp text-green-400 text-2xl shrink-0"></i>
-                                <h4 class="font-heading font-bold text-white text-lg md:text-xl">Coordinación en grupo JA.</h4>
+                                <h4 class="font-heading font-bold text-white text-lg md:text-xl">Coordinación en grupo
+                                    JA.</h4>
                             </div>
                         </div>
-                    </div>      
+                    </div>
                 </div>
             </div>
 
-            <!-- ==========================================
-                 04. MIÉRCOLES DE ORACIÓN
-            =========================================== -->
+            <!-- 04. MIÉRCOLES DE ORACIÓN -->
             <div class="swiper-slide" data-color1="#0284c7" data-color2="#38bdf8">
                 <div class="glass-panel text-center">
                     <div class="bento-grid items-center relative h-full justify-center">
@@ -618,9 +599,7 @@
                 </div>
             </div>
 
-            <!-- ==========================================
-                 05. ASA
-            =========================================== -->
+            <!-- 05. ASA -->
             <div class="swiper-slide" data-color1="#ea580c" data-color2="#9a3412">
                 <div class="glass-panel">
                     <div class="bento-grid bento-grid-lg gap-4 p-5 md:p-10 h-full">
@@ -665,9 +644,7 @@
                 </div>
             </div>
 
-            <!-- ==========================================
-                 06. DORCAS
-            =========================================== -->
+            <!-- 06. DORCAS -->
             <div class="swiper-slide" data-color1="#db2777" data-color2="#f472b6">
                 <div class="glass-panel">
                     <div class="bento-grid bento-grid-lg gap-4 p-5 md:p-10 h-full">
@@ -720,53 +697,7 @@
                 </div>
             </div>
 
-            <!-- ==========================================
-                 07. TARDE ENTRE AMIGOS
-            =========================================== -->
-            <!-- <div class="swiper-slide" data-color1="#d97706" data-color2="#f59e0b">
-                <div class="glass-panel text-center">
-                    <div class="bento-grid items-center justify-center h-full">
-                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0">
-                            <div class="pill-badge text-amber-400 border-amber-500/30 bg-amber-950/30">
-                                <i class="fas fa-mug-hot"></i> Confraternización
-                            </div>
-                        </div>
-
-                        <h2 data-swiper-parallax="-400" class="t-h1 font-heading font-black text-white uppercase leading-none shrink-0 text-wrap-balance">
-                            Tarde Entre <span class="text-amber-500 drop-shadow-md">Amigos</span>
-                        </h2>
-
-                        <p data-swiper-parallax="-300" class="t-body text-slate-200 mt-4 md:mt-6 font-medium italic max-w-2xl mx-auto shrink-0 text-wrap-balance mb-6">
-                            "¡Te estaremos esperando para compartir una tarde especial de amistad, alabanza y comunión fraterna!"
-                        </p>
-
-                        <div data-swiper-parallax="-150" class="w-full max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 shrink-0">
-                            <div class="info-box bg-white/5 backdrop-blur-md p-4 md:p-6 shadow-lg">
-                                <i class="fas fa-calendar-alt text-amber-500 text-3xl md:text-4xl mb-2"></i>
-                                <p class="t-badge text-slate-300">Día</p>
-                                <p class="font-heading font-bold text-white text-xl md:text-2xl mt-1">Sábado 26</p>
-                            </div>
-                            <div class="info-box bg-white/5 backdrop-blur-md p-4 md:p-6 shadow-lg">
-                                <i class="fas fa-clock text-amber-500 text-3xl md:text-4xl mb-2"></i>
-                                <p class="t-badge text-slate-300">Hora</p>
-                                <p class="font-heading font-bold text-white text-xl md:text-2xl mt-1">15:00 HRS</p>
-                            </div>
-                            <div class="col-span-2 md:col-span-1 info-box bg-gradient-to-br from-amber-500 to-orange-600 border-none flex flex-col justify-center items-center shadow-xl transform md:-rotate-3 hover:rotate-0 transition-transform p-5">
-                                <i class="fas fa-user-plus text-white text-4xl md:text-5xl mb-2"></i>
-                                <p class="font-heading font-black text-white uppercase tracking-widest text-sm md:text-base text-center leading-tight mt-1">¡Trae un<br>invitado!</p>
-                            </div>
-                            <div class="col-span-2 info-box bg-black/50 border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3 p-4 md:p-5 shadow-lg">
-                                <i class="fas fa-map-marker-alt text-amber-500 text-2xl"></i>
-                                <p class="font-bold text-slate-200 text-base md:text-lg text-wrap-balance text-center">Carrera #131, San Francisco de Limache</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- ==========================================
-                 08. CONCIERTO
-            =========================================== -->
+            <!-- 08. CONCIERTO -->
             <div class="swiper-slide" data-color1="#8b5cf6" data-color2="#f59e0b">
                 <div class="glass-panel text-center relative overflow-hidden">
                     <div
@@ -831,134 +762,76 @@
                             <i class="fas fa-map-marker-alt text-purple-400 text-xl md:text-2xl"></i>
                             <span
                                 class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest text-center text-wrap-balance drop-shadow-md">Carrera
-                                #131, San Francisco de Limache</p>
-                                <span class="hidden sm:inline text-slate-600">•</span>
-                                <span
-                                    class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest text-center text-wrap-balance drop-shadow-md">¡Te
-                                    esperamos!</span>
+                                #131, San Francisco de Limache</span>
+                            <span class="hidden sm:inline text-slate-600">•</span>
+                            <span
+                                class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest text-center text-wrap-balance drop-shadow-md">¡Te
+                                esperamos!</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ==========================================
-     09. PROYECTO BUTACAS (VISUAL)
-     =========================================== -->
+            <!-- 09. PROYECTO BUTACAS (VISUAL) -->
             <div class="swiper-slide" data-color1="#4d7c59" data-color2="#8fae8b">
-
                 <div class="glass-panel text-center">
-
                     <div class="bento-grid overflow-hidden h-full">
-
-                        <!-- TÍTULO -->
                         <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0 text-center">
-
                             <div
                                 class="pill-badge text-emerald-200 border-emerald-300/30 bg-emerald-950/40 mb-2 md:mb-3">
-
-                                <i class="fas fa-eye"></i>
-                                Visión del Proyecto
-
+                                <i class="fas fa-eye"></i> Visión del Proyecto
                             </div>
-
                             <h2
                                 class="t-h2 font-heading font-black text-white uppercase tracking-tight leading-none text-wrap-balance">
-
                                 Campaña Nuevas Butacas
-
                             </h2>
-
                         </div>
 
-
-                        <!-- IMÁGENES -->
                         <div class="flex flex-col md:flex-row gap-4 md:gap-6 flex-1 min-h-0 w-full">
-
-
-                            <!-- ESTADO ACTUAL -->
                             <div data-swiper-parallax="-300"
                                 class="img-mask-modern relative group flex-1 min-h-0 shadow-2xl w-full border border-white/15">
-
                                 <img src="imagenes/templo1.jpeg" alt="Estado actual de las bancas de madera"
                                     class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover">
-
-                                <!-- Degradado natural -->
                                 <div
                                     class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none transition-opacity duration-500">
                                 </div>
-
                                 <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-left">
-
-                                    <p class="t-badge text-stone-200 mb-1 drop-shadow-lg">
-                                        Estado Actual
-                                    </p>
-
+                                    <p class="t-badge text-stone-200 mb-1 drop-shadow-lg">Estado Actual</p>
                                     <p
                                         class="font-heading font-bold text-white text-xl md:text-2xl lg:text-3xl leading-tight text-wrap-balance drop-shadow-lg">
-
                                         Bancas de Madera
-
                                     </p>
-
                                 </div>
-
                             </div>
 
-
-                            <!-- PROYECTO -->
                             <div data-swiper-parallax="-150"
                                 class="img-mask-modern relative group flex-1 min-h-0 shadow-[0_0_40px_rgba(77,124,89,0.25)] w-full border border-emerald-300/40">
-
                                 <img src="imagenes/templo3.jpeg" alt="Visualización del proyecto de nuevas butacas"
                                     class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover">
-
-                                <!-- Degradado verde natural -->
                                 <div
                                     class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-900/25 to-transparent pointer-events-none">
                                 </div>
-
                                 <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-left">
-
-                                    <!-- Ícono decorativo -->
                                     <div
                                         class="absolute -top-10 -right-2 md:-top-12 md:-right-4 text-emerald-200/20 text-7xl md:text-8xl pointer-events-none">
-
                                         <i class="fas fa-couch"></i>
-
                                     </div>
-
-                                    <p class="t-badge text-emerald-200 mb-1 drop-shadow-lg">
-
-                                        Proyecto Visualizado
-
-                                    </p>
-
+                                    <p class="t-badge text-emerald-200 mb-1 drop-shadow-lg">Proyecto Visualizado</p>
                                     <p
                                         class="font-heading font-bold text-white text-xl md:text-2xl lg:text-3xl leading-tight text-wrap-balance drop-shadow-lg">
-
                                         Nuevas Butacas
-
                                     </p>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
 
-            <!-- ==========================================
-                10. PROYECTO BUTACAS (FINANZAS)
-            =========================================== -->
+            <!-- 10. PROYECTO BUTACAS (FINANZAS) -->
             <div class="swiper-slide" data-color1="#10b981" data-color2="#047857">
                 <div class="glass-panel items-center text-center">
                     <div class="bento-grid flex flex-col justify-center items-center w-full max-w-5xl mx-auto h-full">
-
                         <div data-swiper-parallax="-200" class="mb-4 md:mb-6 shrink-0">
                             <div class="pill-badge text-emerald-400 border-emerald-500/30 bg-emerald-950/30 mb-2">
                                 <i class="fas fa-chart-pie"></i> Avance Financiero
@@ -998,7 +871,8 @@
                                     <span
                                         class="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-md">37.31%
                                         <span
-                                            class="text-sm md:text-base text-slate-300 font-normal ml-1">Logrado</span></span>
+                                            class="text-sm md:text-base text-slate-300 font-normal ml-1">Logrado</span>
+                                    </span>
                                 </div>
                                 <div class="progress-neo-track p-1 h-3.5 md:h-5">
                                     <div class="progress-neo-fill" style="width: 37.31%;"></div>
@@ -1023,13 +897,10 @@
                 </div>
             </div>
 
-            <!-- ==========================================
-                 11. DIEZMOS Y OFRENDAS
-            =========================================== -->
+            <!-- 11. DIEZMOS Y OFRENDAS -->
             <div class="swiper-slide" data-color1="#b45309" data-color2="#f59e0b">
                 <div class="glass-panel items-center text-center">
                     <div class="bento-grid flex flex-col items-center justify-center w-full max-w-5xl h-full">
-
                         <div data-swiper-parallax="-200" class="mb-5 md:mb-8 text-center shrink-0">
                             <h2
                                 class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-2 md:mb-3 text-wrap-balance">
@@ -1037,11 +908,11 @@
                             </h2>
                             <p
                                 class="t-body text-slate-200 font-medium max-w-xl mx-auto text-wrap-balance mb-4 md:mb-6">
-                                Información oficial para transferencias electrónicas.</p>
+                                Información oficial para transferencias electrónicas.
+                            </p>
                         </div>
 
                         <div class="grid lg:grid-cols-2 gap-5 md:gap-8 lg:gap-12 w-full items-center shrink-0">
-                            <!-- Tarjeta Estilo Fintech -->
                             <div data-swiper-parallax="-300"
                                 class="card-holographic w-full max-w-[24rem] md:max-w-md mx-auto flex flex-col justify-between text-left p-6 md:p-8 min-h-[220px] md:min-h-[260px] shadow-2xl">
                                 <div class="flex justify-between items-start mb-4">
@@ -1071,40 +942,41 @@
                                         <div class="text-left sm:text-right w-full sm:w-auto">
                                             <p
                                                 class="text-[0.6rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-90">
-                                            </p>
-                                            RUT</p>
+                                                RUT</p>
                                             <p
                                                 class="text-[0.6rem] md:text-[0.65rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-90">
-                                            </p>
-                                            65.002.737-K</p>
+                                                65.002.737-K</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Instrucciones -->
                             <div data-swiper-parallax="-150"
                                 class="flex flex-col gap-4 text-left w-full max-w-[24rem] md:max-w-md mx-auto">
                                 <div
                                     class="info-box bg-white/5 border-white/10 p-4 md:p-6 flex gap-4 md:gap-5 items-center shadow-lg">
                                     <div
                                         class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xl md:text-2xl shrink-0 border border-amber-500/30">
-                                        1</div>
+                                        1
+                                    </div>
                                     <div>
                                         <h4 class="font-heading font-bold text-white text-base md:text-lg">Transferencia
                                         </h4>
                                         <p
                                             class="text-xs md:text-sm text-slate-300 mt-1 leading-snug text-wrap-balance">
-                                            Usa los datos de la tarjeta desde tu banco.</p>
+                                            Usa los datos de la tarjeta desde tu banco.
+                                        </p>
                                     </div>
                                 </div>
                                 <div
                                     class="info-box bg-green-950/30 border-green-800/40 p-4 md:p-6 flex gap-4 md:gap-5 items-center relative overflow-hidden shadow-lg">
-                                    <div class="absolute -right-2 -top-2 text-green-500/10 text-6xl"><i
-                                            class="fab fa-whatsapp"></i></div>
+                                    <div class="absolute -right-2 -top-2 text-green-500/10 text-6xl">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
                                     <div
                                         class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center font-black text-xl md:text-2xl shrink-0 z-10 border border-green-500/30">
-                                        2</div>
+                                        2
+                                    </div>
                                     <div class="z-10 relative">
                                         <h4
                                             class="font-heading font-bold text-white text-base md:text-lg flex items-center gap-2">
@@ -1112,43 +984,49 @@
                                         <p
                                             class="text-xs md:text-sm text-slate-200 mt-1 leading-snug text-wrap-balance">
                                             Envía el recibo a Tesorería (<span class="text-white font-bold">Hna.
-                                                Viviana</span>) especificando el destino.</p>
+                                                Viviana</span>) especificando el destino.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                 12. ANCIANO DE TURNO
-            =========================================== -->
+     12. ANCIANO DE TURNO (CORREGIDO Y CENTRADO)
+=========================================== -->
             <div class="swiper-slide" data-color1="#475569" data-color2="#94a3b8">
                 <div class="glass-panel items-center text-center">
-                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-4xl relative h-full">
+                    <div
+                        class="bento-grid flex flex-col items-center justify-center w-full max-w-4xl mx-auto relative h-full">
 
                         <i
                             class="fas fa-quote-right absolute top-0 left-0 text-8xl md:text-[12rem] text-white/[0.02] -z-10"></i>
 
+                        <!-- Contenedor con tamaño fijo y centrado absoluto -->
                         <div data-swiper-parallax="-300"
-                            class="relative mb-6 md:mb-10 mt-4 md:mt-8 shrink-0 mx-auto w-max">
+                            class="relative mb-6 md:mb-10 mt-4 md:mt-8 shrink-0 mx-auto w-32 h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 flex items-center justify-center">
+
+                            <!-- Aros concéntricos animados -->
                             <div
-                                class="absolute inset-0 border border-slate-500/30 rounded-full scale-125 animate-spin-slow">
+                                class="absolute inset-0 border border-slate-500/30 rounded-full scale-125 animate-spin-slow pointer-events-none">
                             </div>
-                            <div class="absolute inset-0 border-2 border-slate-400/15 rounded-full scale-150 animate-spin-slow"
+                            <div class="absolute inset-0 border-2 border-slate-400/15 rounded-full scale-150 animate-spin-slow pointer-events-none"
                                 style="animation-direction: reverse; animation-duration: 20s;"></div>
 
-                            <img src="imagenes/anciano.jpg" alt="Anciano de Turno"
-                                class="w-32 h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 rounded-full object-cover border-4 border-slate-900 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative z-10"
-                                onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400'">
+                            <!-- Imagen única y centrada -->
+                            <img id="foto-anciano" src="imagenes/anciano.jpg" alt="Anciano de Turno"
+                                class="w-full h-full rounded-full object-cover border-4 border-slate-900 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative z-10"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400'">
                         </div>
 
                         <div data-swiper-parallax="-200" class="shrink-0 w-full px-4 mb-2">
                             <div class="pill-badge text-slate-300 border-slate-500/30 bg-slate-900/50 mb-3 mx-auto">
-                                Liderazgo Espiritual • Mes Actual</div>
-                            <h2
+                                Anciano de Turno • <span id="mes-anciano">Mes Actual</span>
+                            </div>
+                            <h2 id="nombre-anciano"
                                 class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-4 md:mb-8 text-wrap-balance drop-shadow-lg">
                                 Víctor Recabarren
                             </h2>
@@ -1162,21 +1040,19 @@
                                 almas, como quienes han de dar cuenta."
                             </p>
                             <span
-                                class="text-xs md:text-sm font-bold text-amber-500 mt-3 md:mt-4 block not-italic uppercase tracking-widest">—
-                                Hebreos 13:17</span>
+                                class="text-xs md:text-sm font-bold text-amber-500 mt-3 md:mt-4 block not-italic uppercase tracking-widest">
+                                — Hebreos 13:17
+                            </span>
                         </div>
 
                     </div>
                 </div>
             </div>
 
-            <!-- ==========================================
-                 13. FOOTER
-            =========================================== -->
+            <!-- 13. FOOTER -->
             <div class="swiper-slide" data-color1="#1e293b" data-color2="#0f172a">
                 <div class="glass-panel items-center text-center">
                     <div class="bento-grid flex flex-col items-center justify-center w-full h-full">
-
                         <div data-swiper-parallax="-300" class="relative mx-auto shrink-0 mb-6 md:mb-10">
                             <div class="absolute inset-0 bg-white/20 blur-2xl rounded-full"></div>
                             <img src="imagenes/logo.jpg" alt="Logo IASD"
@@ -1204,7 +1080,8 @@
                         <div data-swiper-parallax="-50"
                             class="text-slate-400 text-xs md:text-sm space-y-2 opacity-80 shrink-0 w-full px-4 text-wrap-balance border-t border-white/10 pt-6 max-w-xl mx-auto">
                             <p class="uppercase tracking-widest font-black text-slate-300">Fin de los Avisos</p>
-                            <p>&copy; 2026 Todos los derechos reservados</p>
+                            <!-- AÑO DINÁMICO -->
+                            <p>&copy; <span id="anio-footer">2026</span> Todos los derechos reservados</p>
                             <p class="pt-2 font-sans font-medium">UI/UX Diseñado por <span
                                     class="text-amber-500 font-black tracking-wider uppercase drop-shadow-md">Mauricio
                                     Galaz</span></p>
@@ -1215,13 +1092,13 @@
 
         </div>
 
-        <!-- Controles Nativos Swiper (Desktop) -->
+        <!-- Controles Swiper -->
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
         <div class="swiper-pagination"></div>
     </div>
 
-    <!-- Menú de Navegación Móvil (Floating Pill Style iOS) -->
+    <!-- Menú Móvil -->
     <nav class="lg:hidden mobile-pill-nav fixed z-50 flex justify-between items-center">
         <a href="index.html" class="nav-item">
             <i class="fa-solid fa-house"></i>
@@ -1257,7 +1134,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Corrección Estricta de Altura (Evita el salto de la barra en Chrome/Safari Móvil)
         const documentHeight = () => {
             const doc = document.documentElement;
             doc.style.setProperty('--app-height', `${window.innerHeight}px`);
@@ -1266,28 +1142,21 @@
         window.addEventListener('orientationchange', documentHeight);
         documentHeight();
 
-        // Orbes
         const orb1 = document.getElementById('orb1');
         const orb2 = document.getElementById('orb2');
 
-        // Motor Swiper Configurado para cero desbordes
         window.swiper = new Swiper(".mySwiper", {
             direction: 'horizontal',
             effect: "slide",
             speed: 800,
             parallax: true,
             grabCursor: true,
-
-            // Físicas ultra suaves
             resistance: true,
             resistanceRatio: 0.85,
             touchRatio: 1.1,
-
             keyboard: { enabled: true },
-
             pagination: { el: ".swiper-pagination", clickable: true, dynamicBullets: true },
             navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
-
             on: {
                 slideChange: function () {
                     const activeSlide = this.slides[this.activeIndex];
@@ -1299,6 +1168,76 @@
                         orb2.style.backgroundColor = c2;
                     }
                 }
+            }
+        });
+
+        // ==========================================
+        // ACTUALIZACIÓN AUTOMÁTICA DE FECHAS Y ANCIANOS
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const meses = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+
+            const hoy = new Date();
+
+            // 1. FECHA DEL SÁBADO
+            const diaSemana = hoy.getDay();
+            const diasFaltantes = (6 - diaSemana + 7) % 7;
+            const proximoSabado = new Date(hoy);
+            proximoSabado.setDate(hoy.getDate() + diasFaltantes);
+
+            const diaStr = String(proximoSabado.getDate()).padStart(2, '0');
+            const mesStr = meses[proximoSabado.getMonth()];
+            const anioSabado = proximoSabado.getFullYear();
+
+            const elemFecha = document.getElementById("fecha-programa");
+            if (elemFecha) {
+                elemFecha.textContent = `Sábado ${diaStr} ${mesStr}, ${anioSabado}`;
+            }
+
+            // 2. ROTACIÓN MENSUAL DE ANCIANOS
+            // Usa "imagenes/anciano.jpg" para asegurar que cargue tu imagen actual.
+            // Si tienes fotos dedicadas, puedes cambiar la ruta de cada uno aquí:
+            const listaAncianos = [
+                { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
+                { nombre: "Mauricio Galaz", foto: "imagenes/anciano_mauricio.jpg" },
+                { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
+            ];
+
+            const anioBase = 2026;
+            const mesBase = 8; // Septiembre (índice 8)
+
+            const anioActual = hoy.getFullYear();
+            const mesActual = hoy.getMonth();
+
+            const mesesTranscurridos = (anioActual - anioBase) * 12 + (mesActual - mesBase);
+            const indiceAnciano = ((mesesTranscurridos % listaAncianos.length) + listaAncianos.length) % listaAncianos.length;
+            const ancianoTurno = listaAncianos[indiceAnciano];
+
+            // Actualizar nombre
+            const elemNombre = document.getElementById("nombre-anciano");
+            if (elemNombre) {
+                elemNombre.textContent = ancianoTurno.nombre;
+            }
+
+            // Actualizar foto solo si tiene valor definido
+            const elemFoto = document.getElementById("foto-anciano");
+            if (elemFoto && ancianoTurno.foto) {
+                elemFoto.src = ancianoTurno.foto;
+            }
+
+            // Actualizar mes
+            const elemMes = document.getElementById("mes-anciano");
+            if (elemMes) {
+                elemMes.textContent = `${meses[mesActual]} ${anioActual}`;
+            }
+
+            // 3. AÑO FOOTER
+            const elemAnio = document.getElementById("anio-footer");
+            if (elemAnio) {
+                elemAnio.textContent = anioActual;
             }
         });
     </script>
