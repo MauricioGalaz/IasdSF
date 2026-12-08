@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Inicio · IASD San Francisco de Limache</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060a12">
+
+<style>
+:root{
+  --ink:#060a12;
+  --ink-soft:#0d1424;
+  --ivory:#f7f1e3;
+  --gold:#e5be70;
+  --gold2:#b8893a;
+  --mute:#cfc7b4;
+  --z:1;
+  --safe:env(safe-area-inset-bottom,10px);
+}
+
+*{box-sizing:border-box;margin:0}
+html,body{
+  min-height:100%;
+  background:
+    radial-gradient(85% 50% at 50% 0%,rgba(20,40,79,.9),transparent 76%),
+    radial-gradient(60% 45% at 85% 92%,rgba(74,53,18,.35),transparent 70%),
+    var(--ink);
+  color:var(--ivory);
+  font-family:'Source Sans 3',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.035;
+  background-image:radial-gradient(#f7f1e3 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+.ambient-glow{
+  position:fixed;
+  width:52vmax;
+  height:52vmax;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  opacity:.2;
+  filter:blur(95px);
+  background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+  top:-16vmax;
+  right:-10vmax;
+  animation:driftGlow 16s ease-in-out infinite alternate;
+}
+@keyframes driftGlow{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-5vmax,4vmax,0) scale(1.1)}
+}
+
+/* Barra superior */
+.tools{
+  position:fixed;
+  top:calc(1rem + env(safe-area-inset-top,0px));
+  right:.9rem;
+  z-index:120;
+  display:flex;
+  gap:.5rem;
+}
+.tools button{
+  background:rgba(247,241,227,.95);
+  color:var(--ink);
+  font:700 .95rem 'Source Sans 3',sans-serif;
+  border:2px solid var(--gold2);
+  border-radius:999px;
+  padding:.45rem .95rem;
+  box-shadow:0 8px 25px rgba(0,0,0,.55);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  transition:transform .15s ease,background .2s ease;
+}
+.tools button:hover{background:#fff}
+.tools button:active{transform:scale(.96)}
+
+/* Modal Código QR para Proyección */
+.qr-modal{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(6,10,18,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  display:none;
+  place-items:center;
+  padding:1.2rem;
+}
+.qr-modal.open{display:grid}
+.qr-dialog{
+  position:relative;
+  width:100%;
+  max-width:30rem;
+  background:linear-gradient(160deg,#fbf6ec 0%,var(--ivory) 100%);
+  color:var(--ink);
+  border-radius:1.35rem;
+  padding:clamp(1.6rem,4vw,2.4rem);
+  text-align:center;
+  outline:1px solid var(--gold2);
+  outline-offset:-.55rem;
+  box-shadow:0 30px 70px rgba(0,0,0,.85);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.95rem;
+  animation:popModal .3s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popModal{
+  from{opacity:0;transform:scale(.93) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.qr-close{
+  position:absolute;
+  top:1rem;
+  right:1rem;
+  width:2.4rem;
+  height:2.4rem;
+  border-radius:50%;
+  border:1px solid var(--gold2);
+  background:var(--ink);
+  color:var(--ivory);
+  font-size:1.1rem;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.qr-close:hover{background:#18233a}
+.qr-eyebrow{
+  font:700 .88rem 'Source Sans 3',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:#8a5a12;
+}
+.qr-title{
+  font:700 clamp(1.55rem,3.5vw,2.1rem)/1.12 'Playfair Display',Georgia,serif;
+  color:var(--ink);
+}
+.qr-frame{
+  background:#fff;
+  padding:1rem;
+  border-radius:1rem;
+  border:2px solid var(--gold2);
+  box-shadow:0 12px 28px rgba(0,0,0,.12);
+  display:grid;
+  place-items:center;
+}
+.qr-frame img,.qr-frame canvas{
+  display:block;
+  width:clamp(190px,42vmin,250px);
+  height:clamp(190px,42vmin,250px);
+}
+.qr-url{
+  font-size:.9rem;
+  font-weight:600;
+  color:#4a3f2d;
+  word-break:break-all;
+  max-width:22rem;
+}
+.qr-copy{
+  background:var(--ink);
+  color:var(--ivory);
+  border:1px solid var(--gold2);
+  border-radius:999px;
+  padding:.6rem 1.35rem;
+  font:700 .98rem 'Source Sans 3',sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+}
+.qr-copy:hover{background:#162238}
+
+/* Contenedor Principal */
+.container{
+  position:relative;
+  z-index:2;
+  max-width:74rem;
+  margin:0 auto;
+  padding:clamp(3.8rem,7vh,5.2rem) clamp(1.1rem,4vw,2.5rem) calc(6.8rem + var(--safe));
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+}
+
+.fade-up{
+  opacity:0;
+  transform:translateY(16px);
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) forwards;
+}
+.d1{animation-delay:.05s}
+.d2{animation-delay:.12s}
+.d3{animation-delay:.20s}
+.d4{animation-delay:.28s}
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Hero Principal */
+.hero{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+}
+.logo{
+  width:clamp(5.6rem,13vw,7.4rem);
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:1.25rem;
+  background:#fff;
+  padding:.4rem;
+  border:2px solid var(--gold2);
+  box-shadow:0 18px 42px rgba(0,0,0,.6),0 0 28px rgba(229,190,112,.18);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.7em;
+  color:var(--gold);
+  font-weight:700;
+  font-size:calc(.95rem * var(--z));
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.eyebrow:before,.eyebrow:after{
+  content:"";
+  width:2.2em;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.eyebrow:after{transform:scaleX(-1)}
+
+h1,h2,h3,.serif{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:700;
+}
+h1{
+  font-size:clamp(calc(2.3rem*var(--z)),calc(5.6vw*var(--z)),calc(4.5rem*var(--z)));
+  line-height:1.05;
+  text-wrap:balance;
+  text-shadow:0 6px 28px rgba(0,0,0,.45);
+}
+.acc{
+  color:var(--gold);
+  background:linear-gradient(180deg,#f6dc9c 0%,var(--gold) 65%,#c99844 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  display:block;
+}
+.orn{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  color:var(--gold);
+  width:min(100%,19rem);
+  font-size:.95rem;
+}
+.orn:before,.orn:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2));
+}
+.orn:after{transform:scaleX(-1)}
+
+.lead{
+  max-width:44rem;
+  font-size:calc(1.18rem * var(--z));
+  line-height:1.55;
+  color:var(--mute);
+  text-wrap:balance;
+}
+
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(229,190,112,.42);
+  border-radius:1rem;
+  padding:1.45rem 1.6rem;
+  box-shadow:0 16px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.card.key{
+  background:linear-gradient(160deg,#fbf6ec 0%,var(--ivory) 100%);
+  color:var(--ink);
+  border:0;
+  outline:1px solid var(--gold2);
+  outline-offset:-.45rem;
+  box-shadow:0 22px 48px rgba(0,0,0,.5);
+}
+
+.portal-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.15rem;
+}
+@media(min-width:768px){
+  .portal-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+.portal-link{
+  text-decoration:none;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1.1rem;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .25s ease;
+}
+.portal-link:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 26px rgba(229,190,112,.16);
+}
+.portal-icon{
+  width:3.2rem;
+  height:3.2rem;
+  border-radius:.8rem;
+  display:grid;
+  place-items:center;
+  font-size:1.45rem;
+  background:rgba(229,190,112,.14);
+  color:var(--gold);
+  border:1px solid rgba(229,190,112,.4);
+}
+.key .portal-icon{
+  background:var(--ink);
+  color:var(--gold);
+  border-color:var(--gold2);
+}
+.portal-title{
+  font-size:calc(1.5rem * var(--z));
+  line-height:1.15;
+  margin-bottom:.35rem;
+}
+.portal-desc{
+  font-size:calc(1rem * var(--z));
+  line-height:1.45;
+  color:var(--mute);
+}
+.key .portal-desc{color:#2c2518}
+.portal-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font-weight:700;
+  font-size:calc(.95rem * var(--z));
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-top:.3rem;
+}
+.key .portal-cta{color:#8a5a12}
+
+.week-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.15rem;
+}
+@media(min-width:768px){
+  .week-grid{grid-template-columns:1.15fr .85fr}
+}
+
+.lbl{
+  font-size:calc(.85rem * var(--z));
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--gold);
+}
+.week-val{
+  font-size:calc(1.55rem * var(--z));
+  line-height:1.2;
+  color:var(--ivory);
+  margin:.2rem 0 .4rem;
+}
+.horarios-list{
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+  margin-top:.5rem;
+}
+.horario-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:.55rem;
+  border-bottom:1px solid rgba(229,190,112,.18);
+  font-size:calc(1.02rem * var(--z));
+}
+.horario-row:last-child{border-bottom:0;padding-bottom:0}
+.horario-row b{color:var(--gold)}
+
+.info-strip{
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+@media(min-width:768px){
+  .info-strip{
+    flex-direction:row;
+    align-items:center;
+  }
+}
+.action-group{
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+}
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.6rem 1.2rem;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:rgba(255,255,255,.05);
+  color:var(--ivory);
+  text-decoration:none;
+  font-weight:700;
+  font-size:calc(.95rem * var(--z));
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform .15s ease;
+}
+.btn-outline:hover{
+  background:var(--gold);
+  color:var(--ink);
+  transform:translateY(-2px);
+}
+
+.verse-box{
+  text-align:center;
+  max-width:44rem;
+  margin:0 auto;
+  padding:.5rem 1rem;
+}
+.verse-box p{
+  font-family:'Playfair Display',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:calc(1.22rem * var(--z));
+  line-height:1.45;
+  color:#fbf6ec;
+}
+.verse-box cite{
+  display:block;
+  margin-top:.5rem;
+  font:700 calc(.9rem * var(--z)) 'Source Sans 3',sans-serif;
+  color:var(--gold);
+  font-style:normal;
+  letter-spacing:.08em;
+}
+
+.foot{
+  display:none;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:90;
+  padding:.85rem 3.5vmin;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--mute);
+  font:600 .95rem 'Source Sans 3',sans-serif;
+  letter-spacing:.05em;
+  background:linear-gradient(to top,rgba(6,10,18,.95) 0%,rgba(6,10,18,.75) 75%,transparent 100%);
+  border-top:1px solid rgba(229,190,112,.14);
+}
+.foot .foot-item{display:inline-flex;align-items:center;gap:.55rem}
+.foot i{color:var(--gold)}
+.foot-links{display:flex;gap:1.2rem}
+.foot-links a{
+  color:var(--ivory);
+  text-decoration:none;
+  font-weight:700;
+  transition:color .2s ease;
+}
+.foot-links a:hover,.foot-links a.active{color:var(--gold)}
+@media(min-width:1024px){.foot{display:flex}}
+
+.mnav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(.5rem + var(--safe));
+  width:97%;
+  max-width:460px;
+  z-index:100;
+  display:flex;
+  background:rgba(13,20,36,.95);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--gold2);
+  border-radius:999px;
+  padding:.35rem;
+  box-shadow:0 15px 40px rgba(0,0,0,.9);
+}
+.mnav a{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:.45rem 0;
+  border-radius:999px;
+  color:var(--mute);
+  font-weight:700;
+  font-size:.85rem;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.mnav i{font-size:1.45rem;margin-bottom:.1rem}
+.mnav a.on{background:var(--gold);color:var(--ink)}
+@media(min-width:1024px){.mnav{display:none}}
+
+button:focus-visible,a:focus-visible{
+  outline:4px solid var(--gold);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    transition:none!important;
+    animation:none!important;
+  }
+  .fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-glow" aria-hidden="true"></div>
+
+<div class="tools">
+  <button id="bQR" type="button" aria-label="Mostrar código QR de los avisos">
+    <i class="fas fa-qrcode"></i> <span>QR</span>
+  </button>
+  <button id="bZoom" type="button" aria-label="Cambiar tamaño de letra">
+    <i class="fas fa-text-height"></i> <span>Letra</span>
+  </button>
+</div>
+
+<!-- Modal Código QR -->
+<div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="qr-dialog">
+    <button id="bCloseQR" type="button" class="qr-close" aria-label="Cerrar código QR">
+      <i class="fas fa-xmark"></i>
+    </button>
+    <p class="qr-eyebrow"><i class="fas fa-mobile-screen-button"></i> Escanea con tu cámara</p>
+    <h2 id="qrTitle" class="qr-title">Avisos en tu Celular</h2>
+    <div id="qrCanvas" class="qr-frame" aria-label="Código QR de los avisos"></div>
+    <p id="qrUrlText" class="qr-url"></p>
+    <button id="bCopyUrl" type="button" class="qr-copy">
+      <i class="fa-regular fa-copy"></i> <span>Copiar enlace</span>
+    </button>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- HERO PRINCIPAL -->
+  <header class="hero fade-up d1">
+    <img class="logo" src="imagenes/logo.jpg" alt="Emblema IASD"
+         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=300'">
+    <div class="eyebrow"><i class="fas fa-cross"></i> Portal Digital</div>
+    <h1>Iglesia Adventista <span class="acc">San Francisco de Limache</span></h1>
+    <div class="orn"><i class="fas fa-cross"></i></div>
+    <p class="lead">Un lugar de encuentro, esperanza y servicio. Consulta los anuncios semanales, revisa los turnos ministeriales o comunícate con nuestra comunidad.</p>
+  </header>
+
+  <!-- ACCESOS PRINCIPALES DEL PORTAL -->
+  <section class="portal-grid fade-up d2" aria-label="Secciones principales">
+    <a href="avisos.html" class="card key portal-link">
+      <div>
+        <div class="portal-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h2 class="portal-title" style="margin-top:1rem">Avisos Semanales</h2>
+        <p class="portal-desc">Presentación interactiva con los programas, campañas, proyectos del templo y datos de tesorería.</p>
+      </div>
+      <span class="portal-cta">Ver presentación <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="cronograma.html" class="card portal-link">
+      <div>
+        <div class="portal-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <h2 class="portal-title" style="margin-top:1rem">Cronograma y Turnos</h2>
+        <p class="portal-desc">Planificación mensual de cultos sabáticos, diaconado, recepción, oración y actividades semanales.</p>
+      </div>
+      <span class="portal-cta">Revisar ruta <i class="fas fa-arrow-right"></i></span>
+    </a>
+
+    <a href="contactoaviso.html" class="card portal-link">
+      <div>
+        <div class="portal-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <h2 class="portal-title" style="margin-top:1rem">Contacto y Avisos</h2>
+        <p class="portal-desc">Envía anuncios de tu ministerio para el próximo sábado, pedidos de oración o consultas pastorales.</p>
+      </div>
+      <span class="portal-cta">Escribir ahora <i class="fas fa-arrow-right"></i></span>
+    </a>
+  </section>
+
+  <!-- RESUMEN DINÁMICO DE ESTA SEMANA -->
+  <section class="week-grid fade-up d3" aria-label="Información de la semana">
+    <div class="card">
+      <p class="lbl"><i class="far fa-calendar-check"></i> Horarios de Adoración</p>
+      <div class="horarios-list">
+        <div class="horario-row">
+          <span><i class="fas fa-book-bible" style="color:var(--gold);margin-right:.45rem"></i> Escuela Sabática</span>
+          <b>Sábados · 09:30 hrs</b>
+        </div>
+        <div class="horario-row">
+          <span><i class="fas fa-hands-praying" style="color:var(--gold);margin-right:.45rem"></i> Culto Divino</span>
+          <b>Sábados · 11:00 hrs</b>
+        </div>
+        <div class="horario-row">
+          <span><i class="fas fa-fire-flame-curved" style="color:var(--gold);margin-right:.45rem"></i> Miércoles de Oración</span>
+          <b>Miércoles · 18:30 hrs</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:.9rem">
+      <div>
+        <p class="lbl">Próximo Encuentro</p>
+        <p id="fecha-programa" class="serif week-val">Cargando fecha...</p>
+      </div>
+      <div style="border-top:1px solid rgba(229,190,112,.2);padding-top:.8rem">
+        <p class="lbl">Anciano de Turno · <span id="mes-anciano">Mes actual</span></p>
+        <p id="nombre-anciano" class="serif week-val" style="font-size:calc(1.35rem * var(--z))">Víctor Recabarren</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN Y TRANSMISIONES -->
+  <section class="card info-strip fade-up d4" aria-label="Ubicación y redes">
+    <div>
+      <p class="lbl"><i class="fas fa-location-dot"></i> Templo Central</p>
+      <p class="serif" style="font-size:calc(1.35rem * var(--z));margin-top:.2rem">Carrera #131, Limache · Región de Valparaíso</p>
+    </div>
+    <div class="action-group">
+      <button type="button" id="bQRInline" class="btn-outline">
+        <i class="fas fa-qrcode"></i> QR Avisos
+      </button>
+      <a href="https://maps.google.com/?q=Carrera+131,+Limache,+Chile" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        <i class="fas fa-map-location-dot"></i> Cómo llegar
+      </a>
+      <a href="https://www.youtube.com/@iasdsanfranciscodelimache" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        <i class="fab fa-youtube"></i> YouTube en vivo
+      </a>
+    </div>
+  </section>
+
+  <!-- VERSÍCULO DE BIENVENIDA -->
+  <blockquote class="verse-box fade-up d4">
+    <p>"Yo me alegré con los que me decían: A la casa de Jehová iremos."</p>
+    <cite>SALMOS 122:1</cite>
+  </blockquote>
+
+</main>
+
+<!-- Footer persistente de escritorio -->
+<footer class="foot">
+  <span class="foot-item"><i class="fas fa-cross"></i>&copy; <span id="anio-footer">2026</span> · UI/UX por <b style="color:var(--gold)">Mauricio Galaz</b></span>
+  <div class="foot-links">
+    <a href="index.html" class="active">Inicio</a>
+    <a href="avisos.html">Avisos</a>
+    <a href="cronograma.html">Ruta</a>
+    <a href="contactoaviso.html">Contacto</a>
+  </div>
+</footer>
+
+<!-- Navegación móvil -->
+<nav class="mnav" aria-label="Navegación principal">
+  <a href="index.html" class="on"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+  <a href="avisos.html"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+  <a href="cronograma.html"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
+  <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const root = document.documentElement;
+
+// Control de tamaño de letra
+const zs = [1, 1.12, 1.24];
+let zi = 0;
+document.getElementById('bZoom').addEventListener('click', () => {
+  zi = (zi + 1) % zs.length;
+  root.style.setProperty('--z', zs[zi]);
+});
+
+// Modal Código QR (apunta directamente a avisos.html)
+const qrModal = document.getElementById('qrModal');
+const qrCanvas = document.getElementById('qrCanvas');
+const qrUrlText = document.getElementById('qrUrlText');
+const targetAvisosUrl = new URL('avisos.html', window.location.href).href;
+let qrGenerated = false;
+
+function openQR() {
+  if (!qrGenerated) {
+    qrUrlText.textContent = targetAvisosUrl;
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrCanvas, {
+        text: targetAvisosUrl,
+        width: 260,
+        height: 260,
+        colorDark: "#060a12",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      qrCanvas.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&color=060a12&data=${encodeURIComponent(targetAvisosUrl)}" alt="Código QR Avisos">`;
+    }
+    qrGenerated = true;
+  }
+  qrModal.classList.add('open');
+}
+
+function closeQR() {
+  qrModal.classList.remove('open');
+}
+
+document.getElementById('bQR').addEventListener('click', openQR);
+document.getElementById('bQRInline').addEventListener('click', openQR);
+document.getElementById('bCloseQR').addEventListener('click', closeQR);
+qrModal.addEventListener('click', (e) => {
+  if (e.target === qrModal) closeQR();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQR();
+});
+
+document.getElementById('bCopyUrl').addEventListener('click', async () => {
+  const btn = document.getElementById('bCopyUrl');
+  try {
+    await navigator.clipboard.writeText(targetAvisosUrl);
+    btn.querySelector('span').textContent = "¡Enlace copiado!";
+    btn.querySelector('i').className = "fas fa-check";
+    setTimeout(() => {
+      btn.querySelector('span').textContent = "Copiar enlace";
+      btn.querySelector('i').className = "fa-regular fa-copy";
+    }, 2400);
+  } catch (_) {}
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const meses = [
+    "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+  ];
+  const hoy = new Date();
+
+  const sab = new Date(hoy);
+  sab.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
+  const diaStr = String(sab.getDate()).padStart(2, '0');
+  const elemFecha = document.getElementById('fecha-programa');
+  if (elemFecha) {
+    elemFecha.textContent = `Sábado ${diaStr} de ${meses[sab.getMonth()]}`;
+  }
+
+  const listaAncianos = [
+    "Víctor Recabarren",
+    "Mauricio Galaz",
+    "Guillermo Vera"
+  ];
+  const mt = (hoy.getFullYear() - 2026) * 12 + (hoy.getMonth() - 8);
+  const anciano = listaAncianos[((mt % listaAncianos.length) + listaAncianos.length) % listaAncianos.length];
+
+  const elemNombre = document.getElementById('nombre-anciano');
+  if (elemNombre) elemNombre.textContent = anciano;
+
+  const elemMes = document.getElementById('mes-anciano');
+  if (elemMes) elemMes.textContent = `${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
+
+  const elemAnio = document.getElementById('anio-footer');
+  if (elemAnio) elemAnio.textContent = hoy.getFullYear();
+});
+</script>
+</body>
+</html>

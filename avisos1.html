@@ -5,21 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Avisos Ultra Modernos - IASD Limache</title>
+    <title>Avisos Proyección - IASD Limache</title>
 
     <!-- Frameworks y Librerías -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Tipografía: Clash Display (Títulos Impactantes) + Plus Jakarta (Lectura) -->
+    <!-- Tipografía Ultra Legible -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;600;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
-    <meta name="theme-color" content="#020617"> <!-- Slate 950 -->
+    <meta name="theme-color" content="#020617">
 
     <script>
         tailwind.config = {
@@ -30,25 +30,25 @@
                         sans: ['Plus Jakarta Sans', 'sans-serif']
                     },
                     colors: {
-                        base: '#020617',     // Fondo ultra oscuro
-                        surface: 'rgba(15, 23, 42, 0.4)', // Paneles de cristal
+                        base: '#020617',
+                        surface: 'rgba(15, 23, 42, 0.75)',
                         accent: {
-                            gold: '#f59e0b',
-                            blue: '#3b82f6',
-                            red: '#ef4444',
-                            emerald: '#10b981',
-                            pink: '#ec4899'
+                            gold: '#fbbf24',
+                            blue: '#38bdf8',
+                            red: '#f87171',
+                            emerald: '#34d399',
+                            pink: '#f472b6'
                         }
                     },
                     animation: {
-                        'spin-slow': 'spin 15s linear infinite',
-                        'blob': 'blob 7s infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                        'blob': 'blob 8s infinite',
                     },
                     keyframes: {
                         blob: {
                             '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
                             '100%': { transform: 'translate(0px, 0px) scale(1)' }
                         }
                     }
@@ -59,62 +59,88 @@
 
     <style>
         :root {
-            --safe-bottom: env(safe-area-inset-bottom, 20px);
+            --safe-bottom: env(safe-area-inset-bottom, 15px);
             --safe-top: env(safe-area-inset-top, 0px);
+            --app-height: 100vh;
         }
 
-        /* ===== GLOBAL & FONDOS ===== */
         body {
             background-color: #020617;
-            color: #f8fafc;
+            color: #ffffff;
             overflow: hidden;
-            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.02"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            background-image: radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.4) 0%, rgba(2, 6, 23, 0.95) 100%),
+                              url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
         }
 
-        /* Ambient Orbs Background */
         .ambient-orb {
             position: absolute;
-            filter: blur(120px);
+            filter: blur(110px);
             z-index: 0;
-            opacity: 0.4;
-            transition: all 1s ease-out;
+            opacity: 0.65;
+            transition: all 1.2s ease-out;
+            pointer-events: none;
         }
 
-        /* ===== TIPOGRAFÍA FLUIDA ===== */
+        /* TIPOGRAFÍA AMPLIADA PARA PROYECCIÓN (ALTO IMPACTO Y LEGIBILIDAD) */
         .t-hero {
-            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-size: clamp(2.3rem, 5vw + 2.5vh, 6.2rem);
             line-height: 1.05;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.8);
         }
 
         .t-h1 {
-            font-size: clamp(2rem, 4.5vw, 4rem);
+            font-size: clamp(2.1rem, 4.2vw + 2vh, 5rem);
             line-height: 1.1;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.01em;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.7);
         }
 
         .t-h2 {
-            font-size: clamp(1.25rem, 2.5vw, 2.2rem);
-            line-height: 1.2;
+            font-size: clamp(1.8rem, 3.2vw + 1.6vh, 3.8rem);
+            line-height: 1.15;
             letter-spacing: -0.01em;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.9);
         }
 
         .t-body {
-            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-            line-height: 1.6;
+            font-size: clamp(1.15rem, 1.6vw + 1.1vh, 1.85rem);
+            line-height: 1.45;
+            font-weight: 600;
+            color: #f1f5f9;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
         .t-badge {
-            font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+            font-size: clamp(0.9rem, 1.1vw + 0.6vh, 1.35rem);
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.12em;
             font-weight: 800;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
-        /* ===== SWIPER CORE & PARALLAX ===== */
+        .t-money {
+            font-size: clamp(2.8rem, 6.5vw + 4vh, 7.5rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            text-shadow: 0 6px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .t-money-md {
+            font-size: clamp(1.9rem, 3.8vw + 2.2vh, 4.2rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.85);
+        }
+
+        .text-wrap-balance {
+            text-wrap: balance;
+            word-break: break-word;
+        }
+
         .swiper {
             width: 100vw;
-            height: 100dvh;
+            height: var(--app-height);
             position: relative;
             z-index: 10;
         }
@@ -123,115 +149,129 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: clamp(1rem, 3vw, 4rem);
-            padding-bottom: calc(clamp(1rem, 3vw, 4rem) + 4rem + var(--safe-bottom));
+            padding: clamp(0.75rem, 2vh, 2rem) clamp(0.75rem, 2vw, 2.5rem);
+            padding-bottom: calc(clamp(0.75rem, 2vh, 2rem) + 4.5rem + var(--safe-bottom));
             box-sizing: border-box;
             overflow: hidden;
         }
 
         @media (min-width: 1024px) {
             .swiper-slide {
-                padding-bottom: clamp(1rem, 3vw, 4rem);
+                padding-bottom: clamp(1rem, 2.5vh, 2.5rem);
             }
         }
 
-        /* ===== CRISTAL BENTO (GLASSMORPHISM) ===== */
+        /* PANELES DE VIDRIO OSCURO DE ALTO CONTRASTE */
         .glass-panel {
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(30px) saturate(150%);
-            -webkit-backdrop-filter: blur(30px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            /* Efecto bisel luz */
-            border-radius: clamp(1.5rem, 3vw, 2.5rem);
-            box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.02);
+            background: rgba(10, 18, 38, 0.78);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: clamp(1.5rem, 3vh, 3rem);
+            box-shadow: 0 40px 80px -10px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(255, 255, 255, 0.08);
             width: 100%;
-            max-width: 1500px;
+            max-width: 1540px;
             height: 100%;
             position: relative;
             z-index: 2;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            overscroll-behavior-y: contain;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+        }
+
+        .glass-panel::-webkit-scrollbar {
+            display: none;
         }
 
         .bento-grid {
-            display: grid;
-            gap: clamp(1rem, 2vw, 2rem);
-            height: 100%;
-            padding: clamp(1.5rem, 3vw, 3rem);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            gap: clamp(1rem, 2vh, 2.8rem);
+            padding: clamp(1.5rem, 3.5vh, 4rem) clamp(1.2rem, 3.5vw, 4.5rem);
+            min-height: max-content;
         }
 
-        /* ===== COMPONENTES UI ===== */
+        @media (min-width: 1024px) {
+            .bento-grid-lg {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                align-items: center;
+            }
+        }
+
         .pill-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.5rem 1.25rem;
+            gap: 0.6rem;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.4rem;
             border-radius: 999px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            word-break: break-word;
+            font-weight: 800;
         }
 
         .img-mask-modern {
-            border-radius: clamp(1rem, 2vw, 2rem);
+            border-radius: clamp(1.2rem, 2.2vh, 2.2rem);
             overflow: hidden;
             position: relative;
             background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            height: 100%;
-            min-height: 200px;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 0%;
+            min-height: 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
         }
 
         .img-mask-modern img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* El parallax lo maneja swiper, aquí damos transiciones base */
             transition: transform 0.6s ease;
         }
 
-        /* Overlay para legibilidad en imágenes */
         .gradient-overlay {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.4) 40%, transparent 100%);
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.35) 60%, transparent 100%);
         }
 
-        /* ===== FINTECH CARD (DIEZMOS) ===== */
+        /* TARJETA BANCARIA DE ALTA LEGIBILIDAD */
         .card-holographic {
-            background: linear-gradient(120deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 1.5rem;
-            padding: clamp(1.5rem, 3vw, 2.5rem);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.5);
+            border-radius: 2rem;
+            padding: clamp(1.5rem, 3.5vh, 2.8rem);
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(25px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(30px);
+            box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .card-holographic::before {
-            /* Reflejo holográfico */
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.05) 60%, transparent 80%);
-        }
-
-        /* ===== PROGRESS BAR NEÓN ===== */
         .progress-neo-track {
             width: 100%;
-            height: clamp(1.2rem, 2vw, 1.5rem);
-            background: rgba(0, 0, 0, 0.6);
+            height: clamp(1.2rem, 2.5vh, 2rem);
+            background: rgba(0, 0, 0, 0.85);
             border-radius: 999px;
-            padding: 3px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+            padding: 4px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.9);
         }
 
         .progress-neo-fill {
@@ -239,94 +279,98 @@
             border-radius: 999px;
             position: relative;
             overflow: hidden;
-            background: linear-gradient(90deg, #f59e0b, #fbbf24);
-            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+            background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
+            box-shadow: 0 0 25px rgba(52, 211, 153, 0.8);
         }
 
-        /* ===== CONTROLES SWIPER MODERNOS ===== */
+        .info-box {
+            background: rgba(0, 0, 0, 0.65);
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-radius: 1.5rem;
+            padding: clamp(1.2rem, 2.5vh, 2rem);
+            word-break: break-word;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* FLECHAS DE NAVEGACIÓN PROYECTOR */
         .swiper-button-next,
         .swiper-button-prev {
-            color: white !important;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff !important;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255, 255, 255, 0.35);
             width: 4.5rem !important;
             height: 4.5rem !important;
             border-radius: 50%;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
         }
 
         .swiper-button-next:hover,
         .swiper-button-prev:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: scale(1.05);
-            border-color: rgba(255, 255, 255, 0.3);
+            background: #fbbf24;
+            color: #020617 !important;
+            border-color: #fbbf24;
+            transform: scale(1.08);
         }
 
         .swiper-button-next::after,
         .swiper-button-prev::after {
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
-            font-size: 1.5rem !important;
+            font-size: 1.8rem !important;
         }
 
-        .swiper-button-next::after {
-            content: '\f061' !important;
-        }
-
-        .swiper-button-prev::after {
-            content: '\f060' !important;
-        }
+        .swiper-button-next::after { content: '\f061' !important; }
+        .swiper-button-prev::after { content: '\f060' !important; }
 
         .swiper-pagination-bullets-dynamic {
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(10, 18, 38, 0.95);
             backdrop-filter: blur(20px);
             padding: 8px 16px !important;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            bottom: calc(1.5rem + var(--safe-bottom)) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            bottom: calc(0.8rem + var(--safe-bottom)) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
         }
 
         .swiper-pagination-bullet {
-            background: rgba(255, 255, 255, 0.4) !important;
-            width: 6px;
-            height: 6px;
+            background: rgba(255, 255, 255, 0.6) !important;
+            width: 8px;
+            height: 8px;
         }
 
         .swiper-pagination-bullet-active {
-            background: #fff !important;
-            width: 24px !important;
+            background: #fbbf24 !important;
+            width: 26px !important;
             border-radius: 999px !important;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.9);
         }
 
         @media (max-width: 1023px) {
-
             .swiper-button-next,
             .swiper-button-prev {
                 display: none !important;
             }
-
             .swiper-pagination {
-                bottom: calc(6rem + var(--safe-bottom)) !important;
+                bottom: calc(4.8rem + var(--safe-bottom)) !important;
             }
         }
 
-        /* ===== NAV MÓVIL (FLOATING PILL) ===== */
         .mobile-pill-nav {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 18, 38, 0.96);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 999px;
-            padding: 0.5rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            padding: 0.4rem 0.6rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95);
             left: 50%;
             transform: translateX(-50%);
-            bottom: calc(1rem + var(--safe-bottom));
-            width: 92%;
-            max-width: 400px;
+            bottom: calc(0.6rem + var(--safe-bottom));
+            width: 96%;
+            max-width: 440px;
+            z-index: 100;
         }
 
         .nav-item {
@@ -334,691 +378,552 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
-            font-weight: 700;
-            font-size: 0.65rem;
+            color: #cbd5e1;
+            font-weight: 800;
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             transition: all 0.3s;
-            padding: 0.5rem 0;
+            padding: 0.45rem 0;
             flex: 1;
             border-radius: 999px;
+            text-align: center;
         }
 
         .nav-item.active {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
         .nav-item i {
-            font-size: 1.15rem;
-            margin-bottom: 0.15rem;
-            transition: transform 0.3s;
+            font-size: 1.35rem;
+            margin-bottom: 0.2rem;
         }
 
         .nav-item.active i {
-            transform: translateY(-2px);
-            color: #f59e0b;
-        }
-
-        /* Cajas de Info Generales */
-        .info-box {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            transition: all 0.3s;
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.8);
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Orbes animados dinámicos globales (cambian por JS según el slide) -->
-    <div id="orb1" class="ambient-orb w-[40vw] h-[40vw] rounded-full top-[-10%] left-[-10%] bg-blue-600 animate-blob">
-    </div>
-    <div id="orb2"
-        class="ambient-orb w-[50vw] h-[50vw] rounded-full bottom-[-10%] right-[-10%] bg-amber-600 animate-blob"
-        style="animation-delay: 2s;"></div>
+    <!-- ORBES DE AMBIENTE -->
+    <div id="orb1" class="ambient-orb w-[55vw] h-[55vw] rounded-full top-[-10%] left-[-10%] bg-blue-600 animate-blob"></div>
+    <div id="orb2" class="ambient-orb w-[65vw] h-[65vw] rounded-full bottom-[-10%] right-[-10%] bg-amber-600 animate-blob" style="animation-delay: 2.5s;"></div>
 
     <div class="swiper mySwiper">
         <div class="swiper-wrapper">
 
             <!-- ==========================================
-                01. PORTADA HERO (CINEMATIC)
+                 01. PORTADA HERO
             =========================================== -->
-            <div class="swiper-slide" data-color1="#2563eb" data-color2="#d97706">
+            <div class="swiper-slide" data-color1="#1d4ed8" data-color2="#b45309">
                 <div class="glass-panel text-center">
-                    <div class="bento-grid flex flex-col justify-center items-center">
-
-                        <div data-swiper-parallax="-300" data-swiper-parallax-opacity="0" class="mb-8">
-                            <div class="pill-badge text-amber-400 border-amber-500/30">
-                                <span class="relative flex h-3 w-3 mr-1">
-                                    <span
-                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                    <div class="bento-grid items-center justify-center">
+                        <div data-swiper-parallax="-300" data-swiper-parallax-opacity="0" class="mb-3 md:mb-5 shrink-0">
+                            <div class="pill-badge text-amber-300 border-amber-400/40 bg-amber-950/40">
+                                <span class="relative flex h-3.5 w-3.5 mr-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-80"></span>
+                                    <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
                                 </span>
-                                Avisos de iglesia Digital Interactivo
+                                <span class="t-badge text-amber-200">Avisos Oficiales del Templo</span>
                             </div>
                         </div>
 
                         <h1 data-swiper-parallax="-500"
-                            class="t-hero font-heading font-black text-white uppercase mb-6">
+                            class="t-hero font-heading font-black text-white uppercase mb-3 md:mb-5 shrink-0 text-wrap-balance">
                             Iglesia Adventista <br>
-                            <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500">San
-                                Francisco de Limache</span>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 drop-shadow-lg">
+                                San Francisco Limache
+                            </span>
                         </h1>
 
                         <p data-swiper-parallax="-400" data-swiper-parallax-opacity="0"
-                            class="t-body text-slate-300 max-w-3xl font-light mb-12">
-                            Bienvenidos a nuestra casa de adoración. Desliza para explorar los ministerios, programas y
-                            anuncios preparados para esta semana.
+                            class="t-body text-slate-100 max-w-3xl font-semibold mb-6 md:mb-10 mx-auto text-wrap-balance shrink-0 leading-relaxed">
+                            Bienvenidos a la casa de Dios. Acompañemos juntos las actividades, ministerios y anuncios preparados para nuestra congregación.
                         </p>
 
-                        <div data-swiper-parallax="-200" class="info-box flex items-center gap-4 backdrop-blur-md">
-                            <div class="bg-white/10 p-3 rounded-xl border border-white/10"><i
-                                    class="fa-regular fa-calendar-days text-xl text-amber-400"></i></div>
-                            <div class="text-left">
-                                <p class="t-badge text-slate-400">Programa Correspondiente</p>
-                                <p class="font-heading font-bold text-lg md:text-xl text-white">Sábado 26 Septiembre,
-                                    2026</p>
+                        <div data-swiper-parallax="-200"
+                            class="info-box flex flex-col sm:flex-row items-center justify-center gap-5 backdrop-blur-xl max-w-xl mx-auto w-full shrink-0 p-5 md:p-6 border-amber-400/30">
+                            <div class="bg-amber-500/20 p-4 rounded-2xl border border-amber-400/40 shrink-0">
+                                <i class="fa-regular fa-calendar-days text-4xl md:text-5xl text-amber-300"></i>
+                            </div>
+                            <div class="text-center sm:text-left overflow-hidden w-full">
+                                <p class="t-badge text-amber-300 font-extrabold tracking-widest">Sábado de Adoración</p>
+                                <!-- FECHA DINÁMICA -->
+                                <p id="fecha-programa"
+                                    class="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-white text-wrap-balance mt-1.5 drop-shadow-md">
+                                    Cargando fecha...
+                                </p>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                02. AVENTUREROS (SPLIT PARALLAX)
+                 02. AVENTUREROS
             =========================================== -->
-            <div class="swiper-slide" data-color1="#dc2626" data-color2="#16a34a">
+            <div class="swiper-slide" data-color1="#b91c1c" data-color2="#15803d">
                 <div class="glass-panel">
-                    <div class="bento-grid lg:grid-cols-2 p-0">
-
-                        <div class="flex flex-col justify-center p-6 md:p-12 order-2 lg:order-1 relative z-10">
-                            <div data-swiper-parallax="-200" class="mb-4">
-                                <div class="pill-badge text-red-400 border-red-500/30 bg-red-950/30">
-                                    <i class="fas fa-campground"></i> Club de Aventureros
+                    <div class="bento-grid bento-grid-lg p-0 h-full">
+                        <div class="flex flex-col justify-center p-6 md:p-12 order-2 lg:order-1 lg:col-span-6 z-10 shrink-0">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
+                                <div class="pill-badge text-red-300 border-red-400/40 bg-red-950/50">
+                                    <i class="fas fa-campground text-lg"></i>
+                                    <span class="t-badge text-red-200">Club de Aventureros</span>
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none">
-                                Gedeones <br><span class="text-red-500">de Limache</span>
+                                class="t-h1 font-heading font-black text-white uppercase leading-none text-wrap-balance mb-4">
+                                Gedeones <br><span class="text-red-400 drop-shadow-md">de Limache</span>
                             </h2>
 
-                            <p data-swiper-parallax="-300" class="t-body text-slate-300 mt-6 font-light">
-                                Formando pequeños líderes para Cristo a través de la naturaleza, el servicio y el amor a
-                                Dios. Un ministerio dedicado a los más pequeños de la iglesia.
+                            <p data-swiper-parallax="-300"
+                                class="t-body text-slate-100 font-semibold text-wrap-balance mb-6">
+                                Formando pequeños líderes para Cristo a través del amor a la naturaleza, valores bíblicos y servicio a la comunidad.
                             </p>
 
                             <div data-swiper-parallax="-150"
-                                class="mt-8 info-box bg-green-950/20 border-green-800/30 flex items-center gap-4">
-                                <i class="fab fa-whatsapp text-green-400 text-3xl"></i>
+                                class="info-box bg-emerald-950/40 border-emerald-400/40 flex flex-row items-center gap-5 text-left p-5 md:p-6 shadow-2xl">
+                                <i class="fab fa-whatsapp text-emerald-400 text-5xl shrink-0"></i>
                                 <div>
-                                    <h4 class="font-heading font-bold text-white">Canal Oficial</h4>
-                                    <p class="text-sm text-slate-400">Información vía WhatsApp de la Iglesia y grupo de
-                                        Aventureros.</p>
+                                    <h4 class="font-heading font-black text-emerald-300 text-xl md:text-2xl uppercase tracking-wide">Información & Consultas</h4>
+                                    <p class="t-body text-white font-bold mt-1">Coordinación mediante el canal oficial de WhatsApp de la Iglesia y grupo Aventureros.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="h-64 sm:h-80 lg:h-full w-full order-1 lg:order-2 overflow-hidden relative">
+                        <div class="flex-1 w-full order-1 lg:order-2 overflow-hidden relative lg:col-span-6 min-h-[280px] shrink">
                             <img data-swiper-parallax="30%" src="imagenes/avent.png" alt="Aventureros"
                                 class="w-full h-full object-cover">
-                            <div class="gradient-overlay"></div>
+                            <div class="gradient-overlay bg-gradient-to-t lg:bg-gradient-to-l from-base via-base/40 to-transparent"></div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                03. JÓVENES (REVERSE SPLIT)
+                 03. JÓVENES
             =========================================== -->
-            <div class="swiper-slide" data-color1="#eab308" data-color2="#dc2626">
+            <div class="swiper-slide" data-color1="#ca8a04" data-color2="#b91c1c">
                 <div class="glass-panel">
-                    <div class="bento-grid lg:grid-cols-2 p-0">
-
-                        <div class="h-64 sm:h-80 lg:h-full w-full overflow-hidden relative">
-                            <img data-swiper-parallax="30%" src="imagenes/ja.jpg" alt="Jóvenes"
+                    <div class="bento-grid bento-grid-lg p-0 h-full">
+                        <div class="flex-1 w-full overflow-hidden relative lg:col-span-6 min-h-[280px] shrink">
+                            <img data-swiper-parallax="30%" src="imagenes/ja.jpg" alt="Jóvenes Adventistas"
                                 class="w-full h-full object-cover">
-                            <div
-                                class="gradient-overlay bg-gradient-to-t lg:bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent">
-                            </div>
+                            <div class="gradient-overlay bg-gradient-to-t lg:bg-gradient-to-r from-base via-base/60 to-transparent"></div>
                         </div>
 
-                        <div class="flex flex-col justify-center p-6 md:p-12 relative z-10">
-                            <div data-swiper-parallax="-200" class="mb-4">
-                                <div class="pill-badge text-yellow-400 border-yellow-500/30 bg-yellow-950/30">
-                                    <i class="fas fa-users"></i> Ministerio Joven
+                        <div class="flex flex-col justify-center p-6 md:p-12 relative z-10 lg:col-span-6 shrink-0">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
+                                <div class="pill-badge text-yellow-300 border-yellow-400/40 bg-yellow-950/50">
+                                    <i class="fas fa-users text-lg"></i>
+                                    <span class="t-badge text-yellow-200">Ministerio Joven</span>
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none">
-                                Sociedad de <br><span class="text-yellow-500">Jóvenes</span>
+                                class="t-h1 font-heading font-black text-white uppercase leading-none text-wrap-balance mb-4">
+                                Sociedad de <br><span class="text-amber-400 drop-shadow-md">Jóvenes (JA)</span>
                             </h2>
 
                             <div data-swiper-parallax="-300"
-                                class="mt-8 relative info-box bg-white/5 border-l-4 border-l-yellow-500 rounded-l-none border-t-0 border-r-0 border-b-0">
-                                <i class="fas fa-quote-left absolute -top-3 -left-3 text-4xl text-yellow-500/20"></i>
-                                <p class="t-body text-slate-200 font-medium italic relative z-10">
-                                    "Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes en palabra,
-                                    conducta, amor, espíritu, fe y pureza."
+                                class="relative info-box bg-white/10 border-l-8 border-l-amber-400 rounded-l-none border-t-0 border-r-0 border-b-0 py-5 px-6 mb-6">
+                                <i class="fas fa-quote-left absolute -top-3 -left-3 text-4xl text-amber-400/30"></i>
+                                <p class="t-body text-white font-bold italic relative z-10 text-wrap-balance">
+                                    "Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes en palabra, conducta, amor, espíritu, fe y pureza."
                                 </p>
-                                <p class="t-badge text-yellow-500 mt-4 relative z-10">— 1 Timoteo 4:12</p>
+                                <p class="t-badge text-amber-300 font-extrabold mt-3 relative z-10 text-right">— 1 Timoteo 4:12</p>
                             </div>
 
                             <div data-swiper-parallax="-150"
-                                class="mt-6 flex items-center gap-3 bg-black/40 px-5 py-3 rounded-full border border-white/5 w-max max-w-full">
-                                <i class="fab fa-whatsapp text-green-400 text-xl"></i>
-                                <p class="text-sm text-slate-300 font-medium truncate">Coordinación en grupo de WhatsApp
-                                    JA.</p>
+                                class="flex flex-row items-center gap-4 bg-black/70 px-6 py-4 rounded-2xl border border-white/20 w-max max-w-full shadow-2xl">
+                                <i class="fab fa-whatsapp text-emerald-400 text-3xl shrink-0"></i>
+                                <span class="font-heading font-black text-white text-lg md:text-xl">Coordinación en el grupo JA oficial</span>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                04. MIÉRCOLES DE ORACIÓN (NEON FOCUS)
+                 04. MIÉRCOLES DE ORACIÓN
             =========================================== -->
-            <div class="swiper-slide" data-color1="#0284c7" data-color2="#38bdf8">
+            <div class="swiper-slide" data-color1="#0369a1" data-color2="#0284c7">
                 <div class="glass-panel text-center">
-                    <div class="bento-grid flex flex-col justify-center items-center relative">
-
-                        <div
-                            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-50 z-0 mask-image-radial">
-                        </div>
-
-                        <div data-swiper-parallax="-200" class="mb-6 relative z-10">
-                            <div class="pill-badge text-sky-400 border-sky-500/30 bg-sky-950/30">
-                                <i class="fas fa-hands-praying"></i> Culto de Semana
+                    <div class="bento-grid items-center relative h-full justify-center">
+                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 relative z-10 shrink-0">
+                            <div class="pill-badge text-sky-300 border-sky-400/40 bg-sky-950/50">
+                                <i class="fas fa-hands-praying text-lg"></i>
+                                <span class="t-badge text-sky-200">Culto de Mitad de Semana</span>
                             </div>
                         </div>
 
                         <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase relative z-10">
-                            Miércoles <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">de
-                                Oración</span>
+                            class="t-h1 font-heading font-black text-white uppercase relative z-10 shrink-0 text-wrap-balance mb-2">
+                            Miércoles <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-300 drop-shadow-md">de Oración</span>
                         </h2>
 
-                        <div data-swiper-parallax="-300"
-                            class="mt-6 info-box bg-transparent border-none p-0 relative z-10">
-                            <p class="t-body text-slate-300 font-light italic max-w-2xl">
-                                "Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no
-                                conoces."
+                        <div data-swiper-parallax="-300" class="relative z-10 shrink-0 mb-6">
+                            <p class="t-body text-slate-100 font-bold italic max-w-2xl mx-auto text-wrap-balance">
+                                "Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces."
                             </p>
-                            <p class="t-badge text-sky-400 mt-3">— Jeremías 33:3</p>
+                            <p class="t-badge text-sky-300 font-extrabold mt-2">— Jeremías 33:3</p>
                         </div>
 
                         <div data-swiper-parallax="-150"
-                            class="mt-12 p-8 md:px-16 rounded-[2.5rem] border border-sky-500/20 bg-black/40 relative overflow-hidden group z-10 shadow-[0_0_50px_rgba(56,189,248,0.1)]">
-                            <div
-                                class="absolute inset-0 bg-sky-500/10 blur-2xl group-hover:bg-sky-500/20 transition duration-500">
-                            </div>
-                            <p class="t-badge text-slate-400 mb-2 relative z-10">Todos los Miércoles en el Templo</p>
-                            <p
-                                class="font-heading font-black text-7xl md:text-8xl text-white tracking-tighter relative z-10 leading-none">
-                                18:00<span class="text-2xl text-sky-400 font-bold ml-1">HRS</span>
+                            class="p-6 md:p-10 rounded-[2.5rem] border-2 border-sky-400/40 bg-black/70 relative overflow-hidden group z-10 shadow-[0_0_60px_rgba(56,189,248,0.3)] w-full max-w-md mx-auto shrink-0">
+                            <p class="t-badge text-amber-300 mb-2 relative z-10 font-black">Todos los Miércoles en el Templo</p>
+                            <p class="font-heading font-black text-6xl sm:text-7xl md:text-8xl text-white tracking-tighter relative z-10 leading-none drop-shadow-2xl">
+                                18:30 <span class="text-3xl md:text-4xl text-sky-300 font-black">HRS</span>
                             </p>
-                            <div
-                                class="mt-4 flex justify-center items-center gap-2 text-slate-300 t-badge relative z-10">
-                                <i class="fas fa-map-marker-alt text-sky-500"></i> Carrera #131, Limache
+                            <div class="mt-4 flex flex-row justify-center items-center gap-2 text-white font-bold t-badge relative z-10 text-center">
+                                <i class="fas fa-map-marker-alt text-sky-400 text-2xl"></i> Carrera #131, Limache
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                05. ASA (URGENCY BENTO)
+                 05. ACCIÓN SOLIDARIA (ASA)
             =========================================== -->
-            <div class="swiper-slide" data-color1="#ea580c" data-color2="#9a3412">
+            <div class="swiper-slide" data-color1="#c2410c" data-color2="#9a3412">
                 <div class="glass-panel">
-                    <div class="bento-grid lg:grid-cols-12 gap-6 p-6 md:p-10 h-full">
-
-                        <div class="lg:col-span-7 flex flex-col justify-center h-full">
-                            <div data-swiper-parallax="-200" class="mb-4">
-                                <div class="pill-badge text-orange-400 border-orange-500/30 bg-orange-950/30">
-                                    <i class="fas fa-hand-holding-heart"></i> Acción Solidaria
+                    <div class="bento-grid bento-grid-lg gap-6 p-6 md:p-12 h-full">
+                        <div class="lg:col-span-7 flex flex-col justify-center shrink-0 order-2 lg:order-1 relative z-10">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
+                                <div class="pill-badge text-orange-300 border-orange-400/40 bg-orange-950/50">
+                                    <i class="fas fa-hand-holding-heart text-lg"></i>
+                                    <span class="t-badge text-orange-200">Acción Solidaria Adventista</span>
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-4">
-                                Ministerio de <span class="text-orange-500">ASA</span>
+                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-4 text-wrap-balance">
+                                Ministerio <span class="text-orange-400 drop-shadow-md">ASA</span>
                             </h2>
 
-                            <p data-swiper-parallax="-300" class="t-body text-slate-300 font-light max-w-xl">
-                                Hacemos el llamado a toda la hermandad para colaborar con alimentos no perecibles,
-                                apoyando a quienes más lo necesitan en nuestra comunidad local.
+                            <p data-swiper-parallax="-300"
+                                class="t-body text-slate-100 font-semibold max-w-xl text-wrap-balance mb-6">
+                                Colabora trayendo alimentos no perecibles para apoyar a las familias de nuestra iglesia y comunidad que más lo necesitan.
                             </p>
 
                             <div data-swiper-parallax="-150"
-                                class="mt-8 bg-gradient-to-br from-orange-600/20 to-orange-900/40 border border-orange-500/30 rounded-3xl p-6 relative overflow-hidden shadow-2xl">
-                                <i
-                                    class="fas fa-shopping-basket absolute -right-4 -bottom-4 text-8xl text-orange-500/10"></i>
-                                <p class="t-badge text-orange-300 mb-2 relative z-10">Prioridad Urgente este mes:</p>
-                                <h3
-                                    class="font-heading font-black text-3xl md:text-5xl text-white uppercase tracking-tighter relative z-10">
+                                class="bg-gradient-to-br from-orange-600/40 to-orange-950/80 border-2 border-orange-400/50 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
+                                <i class="fas fa-shopping-basket absolute -right-2 -bottom-2 text-8xl md:text-9xl text-orange-500/15"></i>
+                                <p class="t-badge text-amber-300 mb-2 relative z-10 font-black">Prioridad urgente este mes:</p>
+                                <h3 class="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-white uppercase tracking-tight relative z-10 leading-none drop-shadow-lg">
                                     Legumbres y Café
                                 </h3>
                             </div>
                         </div>
 
-                        <div class="lg:col-span-5 img-mask-modern h-48 lg:h-full w-full">
-                            <img data-swiper-parallax="20%" src="imagenes/asa.jpg" alt="ASA"
+                        <div class="lg:col-span-5 img-mask-modern flex-1 min-h-[260px] w-full order-1 lg:order-2 shrink">
+                            <img data-swiper-parallax="20%" src="imagenes/asa.jpg" alt="Ministerio ASA"
                                 onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800'">
                             <div class="gradient-overlay"></div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                06. DORCAS (ELEGANT BENTO)
+                 06. MINISTERIO DORCAS
             =========================================== -->
-            <div class="swiper-slide" data-color1="#db2777" data-color2="#f472b6">
+            <div class="swiper-slide" data-color1="#be185d" data-color2="#db2777">
                 <div class="glass-panel">
-                    <div class="bento-grid lg:grid-cols-12 gap-6 p-6 md:p-10 h-full">
-
-                        <div class="hidden lg:block lg:col-span-5 img-mask-modern h-full w-full border-pink-500/20">
+                    <div class="bento-grid bento-grid-lg gap-6 p-6 md:p-12 h-full">
+                        <div class="hidden lg:flex lg:col-span-5 img-mask-modern flex-1 min-h-[260px] w-full border-pink-400/40 shrink">
                             <img data-swiper-parallax="20%" src="imagenes/dorcas.jpg" alt="Dorcas">
                             <div class="gradient-overlay"></div>
                         </div>
 
-                        <div class="lg:col-span-7 flex flex-col justify-center lg:pl-8 h-full">
-                            <div data-swiper-parallax="-200" class="mb-4">
-                                <div class="pill-badge text-pink-400 border-pink-500/30 bg-pink-950/30">
-                                    <i class="fas fa-scissors"></i> TEJIDOS DE AMOR
+                        <div class="lg:col-span-7 flex flex-col justify-center lg:pl-8 h-full shrink-0 relative z-10">
+                            <div data-swiper-parallax="-200" class="mb-3 md:mb-5 self-start">
+                                <div class="pill-badge text-pink-300 border-pink-400/40 bg-pink-950/50">
+                                    <i class="fas fa-scissors text-lg"></i>
+                                    <span class="t-badge text-pink-200">Tejidos de Amor y Servicio</span>
                                 </div>
                             </div>
 
                             <h2 data-swiper-parallax="-400"
-                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-4">
-                                Ministerio <br><span class="text-pink-500">Dorcas Limache</span>
+                                class="t-h1 font-heading font-black text-white uppercase leading-none mb-3 text-wrap-balance">
+                                Ministerio <br><span class="text-pink-400 drop-shadow-md">Dorcas Limache</span>
                             </h2>
 
-                            <p data-swiper-parallax="-300" class="t-body text-slate-300 font-light max-w-xl">
-                                Abrigando corazones y extendiendo el amor de Jesús con cada puntada. Te invitamos a ser
-                                parte de esta hermosa obra.
+                            <p data-swiper-parallax="-300"
+                                class="t-body text-slate-100 font-semibold max-w-xl text-wrap-balance mb-6">
+                                Abrigando corazones y extendiendo el amor de Jesús en cada labor. Te invitamos cordialmente a participar en esta hermosa obra.
                             </p>
 
-                            <div data-swiper-parallax="-150" class="mt-8 grid sm:grid-cols-2 gap-4">
-                                <div
-                                    class="info-box bg-white/5 border-pink-500/20 flex flex-col justify-center relative overflow-hidden">
-                                    <div class="absolute top-0 right-0 w-20 h-20 bg-pink-500/10 rounded-full blur-xl">
-                                    </div>
-                                    <i class="fas fa-calendar-day text-pink-500 text-2xl mb-3"></i>
-                                    <p class="t-badge text-slate-400">Reunión Semanal</p>
-                                    <p class="font-heading font-bold text-2xl text-white">Martes 16:00<span
-                                            class="text-sm ml-1">h</span></p>
+                            <div data-swiper-parallax="-150" class="flex flex-col sm:flex-row gap-5 w-full">
+                                <div class="info-box bg-white/10 border-pink-400/40 flex flex-col justify-center flex-1 p-5 md:p-6 shadow-xl">
+                                    <i class="fas fa-calendar-day text-pink-400 text-4xl mb-2"></i>
+                                    <p class="t-badge text-pink-300 font-bold">Reunión Semanal</p>
+                                    <p class="font-heading font-black text-3xl md:text-4xl text-white mt-1">Martes 16:00 <span class="text-xl">HRS</span></p>
                                 </div>
-                                <div class="info-box bg-white/5 border-white/5 flex flex-col justify-center">
-                                    <i class="fas fa-map-pin text-slate-400 text-2xl mb-3"></i>
-                                    <p class="t-badge text-slate-400">Ubicación</p>
-                                    <p class="font-heading font-bold text-xl text-white">Sala Multiuso</p>
-                                    <p class="text-sm text-slate-400">Iglesia Limache</p>
+                                <div class="info-box bg-white/10 border-white/20 flex flex-col justify-center flex-1 p-5 md:p-6 shadow-xl">
+                                    <i class="fas fa-map-pin text-amber-300 text-4xl mb-2"></i>
+                                    <p class="t-badge text-amber-300 font-bold">Lugar de Encuentro</p>
+                                    <p class="font-heading font-black text-2xl md:text-3xl text-white mt-1">Sala Multiuso</p>
+                                    <p class="text-slate-200 font-bold text-sm md:text-base">Templo Central Limache</p>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                07. TARDE ENTRE AMIGOS (WARM CARDS)
+                 07. CONCIERTO DE ESPERANZA
             =========================================== -->
-            <div class="swiper-slide" data-color1="#d97706" data-color2="#f59e0b">
-                <div class="glass-panel text-center">
-                    <div class="bento-grid flex flex-col justify-center items-center">
-
-                        <div data-swiper-parallax="-200" class="mb-6">
-                            <div class="pill-badge text-amber-400 border-amber-500/30 bg-amber-950/30">
-                                <i class="fas fa-mug-hot"></i> Confraternización
-                            </div>
-                        </div>
-
-                        <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase leading-none">
-                            Tarde Entre <span class="text-amber-500">Amigos</span>
-                        </h2>
-
-                        <p data-swiper-parallax="-300" class="t-body text-slate-300 mt-6 font-light italic max-w-2xl">
-                            "¡Te estaremos esperando para compartir una tarde especial de amistad, alabanza y comunión
-                            fraterna!"
-                        </p>
-
-                        <div data-swiper-parallax="-150"
-                            class="mt-10 w-full max-w-3xl grid grid-cols-2 md:grid-cols-3 gap-4">
-                            <div class="info-box bg-white/5 backdrop-blur-md">
-                                <i class="fas fa-calendar-alt text-amber-500 text-3xl mb-3"></i>
-                                <p class="t-badge text-slate-400">Día</p>
-                                <p class="font-heading font-bold text-white text-xl md:text-2xl mt-1">Sábado 26</p>
-                            </div>
-                            <div class="info-box bg-white/5 backdrop-blur-md">
-                                <i class="fas fa-clock text-amber-500 text-3xl mb-3"></i>
-                                <p class="t-badge text-slate-400">Hora</p>
-                                <p class="font-heading font-bold text-white text-xl md:text-2xl mt-1">15:00 HRS</p>
-                            </div>
-                            <div
-                                class="col-span-2 md:col-span-1 info-box bg-gradient-to-br from-amber-500 to-orange-600 border-none flex flex-col justify-center items-center shadow-lg transform md:-rotate-2 transition-transform hover:rotate-0">
-                                <i class="fas fa-user-plus text-white text-4xl mb-3"></i>
-                                <p
-                                    class="font-heading font-black text-white uppercase tracking-widest text-sm text-center">
-                                    ¡Trae un<br>invitado!</p>
-                            </div>
-                            <div class="col-span-2 info-box bg-black/40 flex items-center justify-center gap-3">
-                                <i class="fas fa-map-marker-alt text-amber-500 text-xl"></i>
-                                <p class="font-medium text-slate-200">Carrera #131, San Francisco de Limache</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- ==========================================
-                CONCIERTO DE ESPERANZA (EVENT BENTO)
-            =========================================== -->
-            <div class="swiper-slide" data-color1="#8b5cf6" data-color2="#f59e0b">
+            <div class="swiper-slide" data-color1="#7c3aed" data-color2="#d97706">
                 <div class="glass-panel text-center relative overflow-hidden">
-                    <!-- Elemento musical de fondo difuminado -->
-                    <div
-                        class="absolute inset-0 opacity-[0.02] pointer-events-none flex justify-center items-center scale-150">
-                        <i class="fas fa-music text-[15rem]"></i>
-                    </div>
-
-                    <div
-                        class="bento-grid flex flex-col justify-center items-center relative z-10 w-full max-w-4xl mx-auto">
-
-                        <div data-swiper-parallax="-200" class="mb-6">
-                            <div class="pill-badge text-purple-400 border-purple-500/30 bg-purple-950/30">
-                                <i class="fas fa-music"></i> Ministerio de Música
+                    <div class="bento-grid items-center justify-center relative z-10 w-full max-w-4xl mx-auto h-full">
+                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0">
+                            <div class="pill-badge text-purple-300 border-purple-400/40 bg-purple-950/50">
+                                <i class="fas fa-music text-lg"></i>
+                                <span class="t-badge text-purple-200">Ministerio de Música</span>
                             </div>
                         </div>
 
                         <h2 data-swiper-parallax="-400"
-                            class="t-h1 font-heading font-black text-white uppercase leading-none mb-4">
+                            class="t-h1 font-heading font-black text-white uppercase leading-none mb-3 shrink-0 text-wrap-balance">
                             Concierto <br>
-                            <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 drop-shadow-sm">De
-                                Esperanza</span>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-pink-300 to-amber-300 drop-shadow-md">
+                                De Esperanza
+                            </span>
                         </h2>
 
-                        <p data-swiper-parallax="-300" class="t-body text-slate-300 font-light italic max-w-2xl mb-8">
-                            "Ven a disfrutar de una tarde inolvidable de alabanza, adoración y música que fortalecerá tu
-                            fe."
+                        <p data-swiper-parallax="-300"
+                            class="t-body text-slate-100 font-bold italic max-w-2xl mx-auto mb-6 shrink-0 text-wrap-balance">
+                            "Ven a disfrutar de una tarde inolvidable de alabanza, adoración y música que fortalecerá tu fe y la de tu familia."
                         </p>
 
-                        <div data-swiper-parallax="-150" class="w-full grid md:grid-cols-2 gap-4 mb-6">
-                            <!-- Fecha y Hora -->
-                            <div
-                                class="info-box bg-white/5 backdrop-blur-md flex flex-col items-center justify-center p-6 border-purple-500/20 relative overflow-hidden">
-                                <div class="absolute -left-6 -top-6 w-24 h-24 bg-purple-500/10 rounded-full blur-xl">
-                                </div>
-                                <i class="fas fa-calendar-alt text-purple-400 text-3xl mb-3 relative z-10"></i>
-                                <p class="t-badge text-slate-400 relative z-10">Sábado 17 Octubre 2026</p>
-                                <p
-                                    class="font-heading font-black text-white text-4xl md:text-5xl mt-1 tracking-tighter relative z-10">
-                                    18:00 <span class="text-xl font-bold">HRS</span>
+                        <div data-swiper-parallax="-150" class="w-full flex flex-col md:flex-row gap-5 mb-5 shrink-0">
+                            <div class="info-box flex-1 bg-purple-950/40 border-2 border-purple-400/40 p-6 shadow-2xl">
+                                <i class="fas fa-calendar-alt text-purple-300 text-4xl mb-2"></i>
+                                <p class="t-badge text-purple-200 font-extrabold">Sábado 17 Octubre</p>
+                                <p class="font-heading font-black text-white text-5xl md:text-6xl mt-1 tracking-tight">
+                                    18:00 <span class="text-2xl font-bold">HRS</span>
                                 </p>
                             </div>
 
-                            <!-- Llamado a la acción (CTA) -->
-                            <div
-                                class="info-box bg-gradient-to-br from-amber-500/20 to-purple-600/20 border-amber-500/30 flex flex-col items-center justify-center p-6 shadow-lg relative overflow-hidden group">
-                                <div
-                                    class="absolute -right-4 -bottom-4 text-amber-500/10 text-8xl transition-transform duration-500 group-hover:scale-110">
-                                    <i class="fas fa-users"></i>
-                                </div>
-                                <i class="fas fa-ticket-alt text-amber-400 text-3xl mb-3 relative z-10"></i>
-                                <p class="t-badge text-amber-300 relative z-10"></p>
-                                <p
-                                    class="font-heading font-bold text-white text-lg md:text-xl mt-1 leading-tight relative z-10">
-                                    ¡Ven a disfrutar y trae a un amigo o familiar!
+                            <div class="info-box flex-1 bg-amber-950/40 border-2 border-amber-400/50 p-6 shadow-2xl">
+                                <i class="fas fa-ticket-alt text-amber-300 text-4xl mb-2"></i>
+                                <p class="t-badge text-amber-300 font-black">Entrada Gratuita</p>
+                                <p class="font-heading font-black text-white text-2xl md:text-3xl mt-2 leading-tight">
+                                    ¡Invita a tus familiares y amigos!
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Ubicación -->
                         <div data-swiper-parallax="-50"
-                            class="info-box bg-black/40 w-full flex flex-col sm:flex-row items-center justify-center gap-3 py-4 border-white/5">
-                            <i class="fas fa-map-marker-alt text-purple-400 text-xl"></i>
-                            <p class="font-medium text-slate-200">Carrera #131, San Francisco de Limache</p>
-                            <span class="hidden sm:inline text-slate-600">•</span>
-                            <span class="text-amber-400 font-bold text-sm uppercase tracking-widest">¡Te
-                                esperamos!</span>
+                            class="info-box bg-black/70 border-white/20 w-full flex flex-col sm:flex-row items-center justify-center gap-3 p-4 shrink-0 shadow-xl">
+                            <i class="fas fa-map-marker-alt text-amber-400 text-2xl"></i>
+                            <span class="text-white font-black text-sm md:text-base uppercase tracking-wider">
+                                Carrera #131, San Francisco de Limache • ¡Los esperamos!
+                            </span>
                         </div>
-
                     </div>
                 </div>
             </div>
 
             <!-- ==========================================
-                08A. PROYECTO BUTACAS (VISIÓN VISUAL)
+                 08. PROYECTO BUTACAS (VISUAL COMPARATIVO)
             =========================================== -->
-            <div class="swiper-slide" data-color1="#059669" data-color2="#34d399">
+            <div class="swiper-slide" data-color1="#15803d" data-color2="#047857">
                 <div class="glass-panel text-center">
-                    <div class="bento-grid flex flex-col h-full overflow-hidden">
-
-                        <div data-swiper-parallax="-200" class="mb-4 lg:mb-6 shrink-0">
-                            <div
-                                class="pill-badge text-emerald-400 border-emerald-500/30 bg-emerald-950/30 mb-2 md:mb-3">
-                                <i class="fas fa-eye"></i> Visión del Proyecto
+                    <div class="bento-grid overflow-hidden h-full">
+                        <div data-swiper-parallax="-200" class="mb-3 md:mb-5 shrink-0 text-center">
+                            <div class="pill-badge text-emerald-300 border-emerald-400/40 bg-emerald-950/50 mb-2">
+                                <i class="fas fa-church text-lg"></i>
+                                <span class="t-badge text-emerald-200">Mejoramiento de Nuestro Templo</span>
                             </div>
-                            <h2 class="t-h2 font-heading font-black text-white uppercase tracking-tight leading-none">
-                                Campaña Nuevas Butacas</h2>
+                            <h2 class="t-h2 font-heading font-black text-white uppercase tracking-tight leading-none text-wrap-balance">
+                                Proyecto de Nuevas Butacas
+                            </h2>
                         </div>
 
-                        <!-- Fotos Comparativas Ajustadas para Móvil (Flex fluido) -->
-                        <div class="flex flex-col md:flex-row gap-4 flex-grow min-h-0 w-full">
-                            <!-- Antes -->
+                        <div class="flex flex-col md:flex-row gap-5 flex-1 min-h-0 w-full">
+                            <!-- ESTADO ACTUAL -->
                             <div data-swiper-parallax="-300"
-                                class="img-mask-modern relative group flex-1 min-h-0 shadow-xl w-full">
-                                <img src="imagenes/templo1.jpeg" alt="Antes"
-                                    class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover">
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent pointer-events-none transition-opacity duration-500">
-                                </div>
-                                <div
-                                    class="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-6 text-left">
-                                    <p class="t-badge text-slate-400 mb-0.5 drop-shadow-md">Estado Actual</p>
-                                    <p
-                                        class="font-heading font-bold text-white text-lg md:text-2xl lg:text-3xl leading-tight">
-                                        Bancas de Madera</p>
+                                class="img-mask-modern relative flex-1 min-h-0 shadow-2xl w-full border-2 border-slate-500/40">
+                                <img src="imagenes/templo1.jpeg" alt="Estado actual de bancas" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
+                                <div class="absolute bottom-5 left-5 md:bottom-8 md:left-8 text-left">
+                                    <span class="t-badge text-amber-300 font-extrabold bg-black/60 px-3 py-1 rounded-md mb-2 inline-block">
+                                        Estado Actual
+                                    </span>
+                                    <p class="font-heading font-black text-white text-2xl md:text-4xl leading-tight drop-shadow-md">
+                                        Bancas de Madera
+                                    </p>
                                 </div>
                             </div>
 
-                            <!-- Después (Proyecto) -->
+                            <!-- PROYECTO VISUALIZADO -->
                             <div data-swiper-parallax="-150"
-                                class="img-mask-modern border-emerald-500/40 relative group flex-1 min-h-0 shadow-[0_0_40px_rgba(16,185,129,0.15)] w-full">
-                                <img src="imagenes/templo3.jpeg" alt="Proyecto"
-                                    class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover">
-                            
-                                <div
-                                    class="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-6 text-left">
-                                    <div
-                                        class="absolute -top-10 -right-2 md:-top-12 md:-right-4 text-emerald-500/20 text-6xl md:text-8xl pointer-events-none">
-                                        <i class="fas fa-couch"></i></div>
-                                    <p class="t-badge text-emerald-400 mb-0.5 drop-shadow-md">Proyecto Visualizado</p>
-                                    <p
-                                        class="font-heading font-bold text-white text-lg md:text-2xl lg:text-3xl leading-tight">
-                                        Nuevas Butacas</p>
+                                class="img-mask-modern relative flex-1 min-h-0 shadow-[0_0_50px_rgba(52,211,153,0.3)] w-full border-2 border-emerald-400">
+                                <img src="imagenes/templo3.jpeg" alt="Proyecto nuevas butacas" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/40 to-transparent"></div>
+                                <div class="absolute bottom-5 left-5 md:bottom-8 md:left-8 text-left">
+                                    <span class="t-badge text-emerald-300 font-extrabold bg-emerald-950/80 px-3 py-1 rounded-md mb-2 inline-block border border-emerald-400/40">
+                                        Meta del Proyecto
+                                    </span>
+                                    <p class="font-heading font-black text-white text-2xl md:text-4xl leading-tight drop-shadow-md">
+                                        Nuevas Butacas Acolchadas
+                                    </p>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
-            <!-- ==========================================
-                08B. PROYECTO BUTACAS (FINANCIAL DASHBOARD)
-            =========================================== -->
-            <div class="swiper-slide" data-color1="#10b981" data-color2="#047857">
-                <div class="glass-panel items-center text-center">
-                    <div class="bento-grid flex flex-col justify-center items-center w-full max-w-5xl">
 
-                        <div data-swiper-parallax="-200" class="mb-6 lg:mb-8 text-center shrink-0">
-                            <div class="pill-badge text-emerald-400 border-emerald-500/30 bg-emerald-950/30 mb-3">
-                                <i class="fas fa-chart-pie"></i> Avance Financiero
+            <!-- ==========================================
+                 09. PROYECTO BUTACAS (AVANCE FINANCIERO)
+            =========================================== -->
+            <div class="swiper-slide" data-color1="#047857" data-color2="#065f46">
+                <div class="glass-panel items-center text-center">
+                    <div class="bento-grid flex flex-col justify-center items-center w-full max-w-5xl mx-auto h-full">
+                        <div data-swiper-parallax="-200" class="mb-4 shrink-0">
+                            <div class="pill-badge text-emerald-300 border-emerald-400/40 bg-emerald-950/50 mb-3">
+                                <i class="fas fa-chart-line text-lg"></i>
+                                <span class="t-badge text-emerald-200">Avance de Campaña de Ofrenda</span>
                             </div>
-                            <h2
-                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-2">
-                                Campaña <span class="text-emerald-400">Butacas</span>
+                            <h2 class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none text-wrap-balance">
+                                Proyecto Butacas Templo
                             </h2>
-                            <p class="t-body text-slate-400 font-light">Ayúdanos a alcanzar la meta para renovar nuestro
-                                templo.</p>
                         </div>
 
-                        <!-- Dashboard Ultra Moderno Expandido -->
                         <div data-swiper-parallax="-100"
-                            class="info-box bg-black/40 border-white/5 w-full p-6 md:p-10 lg:p-12 relative overflow-hidden shadow-2xl backdrop-blur-xl shrink-0">
-                            <!-- Brillos de fondo -->
-                            <div
-                                class="absolute -right-20 -top-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none">
-                            </div>
-                            <div
-                                class="absolute -left-20 -bottom-20 w-60 h-60 bg-emerald-600/10 rounded-full blur-[80px] pointer-events-none">
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-4 md:gap-6 mb-8 relative z-10">
-                                <div class="text-left">
-                                    <p class="t-badge text-slate-400 mb-1 md:mb-2">Acumulado Actual</p>
-                                    <p
-                                        class="font-heading font-black text-5xl md:text-6xl lg:text-7xl text-emerald-400 tracking-tighter drop-shadow-lg leading-none">
-                                        $1.119.455<span class="text-3xl md:text-4xl"></span>
+                            class="info-box bg-black/75 border-2 border-emerald-400/40 w-full p-6 md:p-10 relative overflow-hidden shadow-2xl backdrop-blur-2xl shrink-0">
+                            
+                            <div class="grid grid-cols-2 gap-4 md:gap-8 mb-6 relative z-10 w-full">
+                                <div class="text-left border-r-2 border-white/20 pr-4">
+                                    <p class="t-badge text-emerald-300 font-black mb-1">Total Acumulado</p>
+                                    <p class="font-heading font-black t-money-md text-emerald-400 drop-shadow-xl whitespace-nowrap">
+                                        $1.119.455
                                     </p>
                                 </div>
-                                <div class="text-right flex flex-col justify-end">
-                                    <p class="t-badge text-slate-400 mb-1 md:mb-2">Meta del Proyecto</p>
-                                    <p
-                                        class="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-white tracking-tighter opacity-90 leading-none">
-                                        $3.000.000<span class="text-2xl md:text-3xl"></span>
+                                <div class="text-right pl-4">
+                                    <p class="t-badge text-slate-300 font-black mb-1">Meta Total</p>
+                                    <p class="font-heading font-black t-money-md text-white drop-shadow-xl whitespace-nowrap">
+                                        $3.000.000
                                     </p>
                                 </div>
                             </div>
 
-                            <div class="mb-8 relative z-10 bg-white/5 p-5 md:p-6 rounded-3xl border border-white/5">
+                            <div class="mb-6 relative z-10 bg-white/10 p-5 rounded-2xl border border-white/20 w-full shadow-inner">
                                 <div class="flex justify-between items-end mb-3">
-                                    <span class="font-heading font-black text-3xl md:text-4xl text-white">37.31% <span
-                                            class="text-base md:text-lg text-slate-400 font-normal ml-1">Logrado</span></span>
+                                    <span class="font-heading font-black text-3xl md:text-5xl text-emerald-300 drop-shadow-md">
+                                        37.31% <span class="text-lg md:text-xl text-white font-bold ml-1">Alcanzado</span>
+                                    </span>
                                 </div>
-                                <div class="progress-neo-track h-5 md:h-6 p-1">
+                                <div class="progress-neo-track">
                                     <div class="progress-neo-fill" style="width: 37.31%;"></div>
                                 </div>
                             </div>
 
-                            <div
-                                class="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 relative z-10">
-                                <div
-                                    class="bg-red-500/10 border border-red-500/20 text-red-400 px-5 py-3 md:px-6 md:py-4 rounded-2xl t-badge flex items-center gap-3 w-full md:w-auto justify-center shadow-lg shrink-0">
-                                    <i class="fas fa-exclamation-circle text-xl"></i> Faltan: $1.880.545
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10 w-full">
+                                <div class="bg-rose-950/80 border-2 border-rose-500/50 text-rose-300 px-6 py-3.5 rounded-2xl t-badge flex items-center gap-3 w-full sm:w-auto justify-center shadow-lg font-black text-base md:text-xl">
+                                    <i class="fas fa-exclamation-circle text-2xl"></i> Faltan: $1.880.545
                                 </div>
-                                <div class="text-center md:text-right shrink-0">
-                                    <p class="text-sm text-slate-300 italic max-w-sm mx-auto md:mx-0">
-                                        "Cada uno dé como propuso en su corazón... porque Dios ama al dador alegre."
-                                    </p>
-                                    <p class="text-emerald-500 font-bold not-italic text-xs mt-1 md:mt-2">— 2 Corintios
-                                        9:7</p>
-                                </div>
+                                <p class="text-sm md:text-lg text-slate-100 font-bold italic text-center sm:text-right text-wrap-balance">
+                                    "Cada uno dé como propuso en su corazón..." (2 Corintios 9:7)
+                                </p>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
-            <!-- ==========================================
-                09. DIEZMOS Y OFRENDAS (HOLOGRAM CARD)
-            =========================================== -->
-            <div class="swiper-slide" data-color1="#b45309" data-color2="#f59e0b">
-                <div class="glass-panel items-center text-center">
-                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-5xl">
 
-                        <div data-swiper-parallax="-200" class="mb-8 text-center">
-                            <h2
-                                class="t-h1 font-heading font-black text-white uppercase Información oficial para transferencias
-                                electrónicas.tracking-tight leading-none mb-3">
-                                Diezmos y <span class="text-amber-500">Ofrendas</span>
+            <!-- ==========================================
+                 10. DIEZMOS Y OFRENDAS (DATOS BANCARIOS GIGANTES)
+            =========================================== -->
+            <div class="swiper-slide" data-color1="#b45309" data-color2="#d97706">
+                <div class="glass-panel items-center text-center">
+                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-5xl h-full">
+                        <div data-swiper-parallax="-200" class="mb-4 text-center shrink-0">
+                            <h2 class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-2 text-wrap-balance">
+                                Diezmos y <span class="text-amber-400 drop-shadow-md">Ofrendas</span>
                             </h2>
-                            <p class="t-body text-slate-400 font-light"></p>
+                            <p class="t-body text-slate-100 font-bold max-w-2xl mx-auto text-wrap-balance">
+                                Datos oficiales para transferencias bancarias desde cualquier entidad financiera.
+                            </p>
                         </div>
 
-                        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 w-full items-center">
-
-                            <!-- Tarjeta Estilo Apple Card / Fintech -->
+                        <div class="grid lg:grid-cols-12 gap-6 w-full items-stretch shrink-0">
+                            
+                            <!-- TARJETA BANCARIA DESTACADA -->
                             <div data-swiper-parallax="-300"
-                                class="card-holographic w-full max-w-md mx-auto aspect-[1.6/1] flex flex-col justify-between text-left">
-                                <div class="flex justify-between items-start">
-                                    <i class="fas fa-university text-3xl text-amber-400 opacity-90 drop-shadow-md"></i>
-                                    <span
-                                        class="font-heading font-bold text-sm tracking-[0.2em] text-slate-200 uppercase">Banco
-                                        de Chile</span>
+                                class="card-holographic lg:col-span-7 w-full flex flex-col justify-between text-left p-6 md:p-8 shadow-2xl border-2 border-amber-400/60 bg-slate-900/95">
+                                
+                                <div class="flex justify-between items-center pb-4 border-b border-white/20 mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-university text-4xl text-amber-400"></i>
+                                        <span class="font-heading font-black text-2xl md:text-3xl text-white">Banco de Chile</span>
+                                    </div>
+                                    <span class="font-bold text-xs uppercase text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/30">
+                                        Oficial
+                                    </span>
                                 </div>
 
-                                <div class="mt-auto">
-                                    <p class="t-badge text-slate-300 opacity-80 mb-1">Cuenta Corriente</p>
-                                    <p
-                                        class="font-heading font-black text-4xl sm:text-5xl tracking-widest text-white leading-none mb-5 drop-shadow-lg">
-                                        9274507
-                                    </p>
-                                    <div class="flex justify-between items-end border-t border-white/10 pt-4">
+                                <div class="my-auto space-y-4">
+                                    <div>
+                                        <p class="t-badge text-amber-300 font-black">Tipo de Cuenta</p>
+                                        <p class="font-heading font-black text-white text-2xl md:text-3xl uppercase">Cuenta Corriente</p>
+                                    </div>
+
+                                    <div class="bg-black/60 p-4 md:p-5 rounded-2xl border border-amber-400/40">
+                                        <p class="t-badge text-amber-300 font-black mb-1">Número de Cuenta</p>
+                                        <p class="font-heading font-black text-white text-3xl sm:text-4xl md:text-5xl tracking-widest text-amber-400">
+                                            927 4507
+                                        </p>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-slate-200">
                                         <div>
-                                            <p
-                                                class="text-[0.6rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-80">
-                                                Titular</p>
-                                            <p
-                                                class="font-heading font-bold text-sm sm:text-sm text-white uppercase tracking-wide truncate max-w-[180px] sm:max-w-[220px]">
-                                                Iglesia Adventista del Séptimo Día</p>
+                                            <p class="t-badge text-slate-300 font-bold">Titular</p>
+                                            <p class="font-black text-white text-sm md:text-lg">IASD San Francisco Limache</p>
                                         </div>
-                                        <div class="text-right">
-                                            <p
-                                                class="text-[0.6rem] text-slate-300 uppercase tracking-widest mb-0.5 opacity-80">
-                                                RUT</p>
-                                            <p
-                                                class="font-heading font-bold text-sm sm:text-sm text-white tracking-widest">
-                                                65.002.737-K</p>
+                                        <div>
+                                            <p class="t-badge text-slate-300 font-bold">RUT</p>
+                                            <p class="font-black text-white text-lg md:text-2xl text-amber-300">65.002.737-K</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Instrucciones Modernas -->
-                            <div data-swiper-parallax="-150"
-                                class="flex flex-col gap-4 text-left w-full max-w-md mx-auto">
-                                <div class="info-box bg-white/5 border-white/5 p-5 flex gap-4 items-center">
-                                    <div
-                                        class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xl shrink-0">
-                                        1</div>
+                            <!-- PASOS E INSTRUCCIONES -->
+                            <div data-swiper-parallax="-150" class="lg:col-span-5 flex flex-col justify-center gap-4 text-left w-full">
+                                <div class="info-box bg-white/10 border-white/20 p-5 flex gap-4 items-center shadow-xl">
+                                    <div class="w-14 h-14 rounded-2xl bg-amber-500/30 text-amber-300 flex items-center justify-center font-black text-3xl shrink-0 border border-amber-400/40">
+                                        1
+                                    </div>
                                     <div>
-                                        <h4 class="font-heading font-bold text-white text-lg">Transferencia</h4>
-                                        <p class="text-sm text-slate-400 mt-0.5">Realiza el depósito desde la app de tu
-                                            banco con los datos de la tarjeta.</p>
+                                        <h4 class="font-heading font-black text-white text-xl">Transfiere</h4>
+                                        <p class="text-sm md:text-base text-slate-100 font-bold mt-0.5">Usa los datos del recuadro desde la app de tu banco.</p>
                                     </div>
                                 </div>
-                                <div
-                                    class="info-box bg-green-950/20 border-green-800/30 p-5 flex gap-4 items-center relative overflow-hidden">
-                                    <div class="absolute -right-4 -top-4 text-green-500/10 text-6xl"><i
-                                            class="fab fa-whatsapp"></i></div>
-                                    <div
-                                        class="w-12 h-12 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center font-black text-xl shrink-0 z-10">
-                                        2</div>
-                                    <div class="z-10 relative">
-                                        <h4 class="font-heading font-bold text-white text-lg flex items-center gap-2">
-                                            Comprobante</h4>
-                                        <p class="text-sm text-slate-300 mt-0.5">Envía el comprobante al WhatsApp de
-                                            Tesorería (<span class="text-white font-bold">Hna. Viviana Morales</span>)
-                                            especificando el destino del aporte.</p>
+
+                                <div class="info-box bg-emerald-950/60 border-emerald-400/50 p-5 flex gap-4 items-center shadow-xl">
+                                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/30 text-emerald-300 flex items-center justify-center font-black text-3xl shrink-0 border border-emerald-400/40">
+                                        2
+                                    </div>
+                                    <div>
+                                        <h4 class="font-heading font-black text-emerald-300 text-xl flex items-center gap-2">
+                                            Envía Comprobante
+                                        </h4>
+                                        <p class="text-sm md:text-base text-white font-bold mt-0.5">
+                                            Envía el comprobante a Tesorería (<span class="text-amber-300 font-black">Hna. Viviana</span>) indicando el destino de los fondos.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -1029,42 +934,44 @@
             </div>
 
             <!-- ==========================================
-                10. ANCIANO DE TURNO (PROFILE RING)
+                 11. ANCIANO DE TURNO
             =========================================== -->
-            <div class="swiper-slide" data-color1="#475569" data-color2="#94a3b8">
+            <div class="swiper-slide" data-color1="#334155" data-color2="#475569">
                 <div class="glass-panel items-center text-center">
-                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-3xl relative">
+                    <div class="bento-grid flex flex-col items-center justify-center w-full max-w-4xl mx-auto relative h-full">
 
-                        <!-- Elementos gráficos de fondo -->
-                        <i class="fas fa-quote-right absolute top-0 left-0 text-9xl text-white/[0.02] -z-10"></i>
+                        <div data-swiper-parallax="-300"
+                            class="relative mb-5 md:mb-8 mt-2 shrink-0 mx-auto w-36 h-36 md:w-52 md:h-52 lg:w-60 lg:h-60 flex items-center justify-center">
 
-                        <div data-swiper-parallax="-300" class="relative mb-8 mt-4">
-                            <!-- Anillos tecnológicos -->
-                            <div
-                                class="absolute inset-0 border border-slate-500/20 rounded-full scale-125 animate-spin-slow">
-                            </div>
-                            <div class="absolute inset-0 border-2 border-slate-400/10 rounded-full scale-150 animate-spin-slow"
-                                style="animation-direction: reverse; animation-duration: 20s;"></div>
+                            <!-- Aros animados -->
+                            <div class="absolute inset-0 border-2 border-amber-400/40 rounded-full scale-125 animate-spin-slow pointer-events-none"></div>
+                            <div class="absolute inset-0 border-2 border-slate-300/20 rounded-full scale-150 animate-spin-slow pointer-events-none"
+                                style="animation-direction: reverse; animation-duration: 25s;"></div>
 
-                            <img src="imagenes/anciano.jpg" alt="Anciano de Turno"
-                                class="w-32 h-32 md:w-48 md:h-48 rounded-full object-cover border-4 border-slate-900 shadow-[0_0_40px_rgba(0,0,0,0.8)] relative z-10"
-                                onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400'">
+                            <!-- Foto del Anciano -->
+                            <img id="foto-anciano" src="imagenes/anciano.jpg" alt="Anciano de Turno"
+                                class="w-full h-full rounded-full object-cover border-4 border-amber-400 shadow-[0_0_60px_rgba(0,0,0,0.9)] relative z-10"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400'">
                         </div>
 
-                        <div data-swiper-parallax="-200">
-                            <p class="t-badge text-slate-400 mb-2">Liderazgo Espiritual • Anciano del Mes</p>
-                            <h2
-                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-6">
+                        <div data-swiper-parallax="-200" class="shrink-0 w-full px-4 mb-2">
+                            <div class="pill-badge text-amber-300 border-amber-400/40 bg-slate-900/80 mb-3 mx-auto">
+                                <span class="t-badge">Anciano de Turno • <span id="mes-anciano">Mes Actual</span></span>
+                            </div>
+                            <h2 id="nombre-anciano"
+                                class="t-h1 font-heading font-black text-white uppercase tracking-tight leading-none mb-4 text-wrap-balance drop-shadow-xl">
                                 Víctor Recabarren
                             </h2>
                         </div>
 
-                        <div data-swiper-parallax="-100" class="info-box bg-white/5 border-white/5 max-w-lg mt-2">
-                            <p class="text-slate-300 font-light">
-                                "Obedeced a vuestros pastores, y sujetaos a ellos; porque ellos velan por vuestras
-                                almas, como quienes han de dar cuenta." <br>
-                                <span class="text-sm font-bold text-slate-500 mt-2 block">— Hebreos 13:17</span>
+                        <div data-swiper-parallax="-100"
+                            class="info-box bg-black/60 border-white/20 w-full max-w-2xl p-6 md:p-8 shrink-0 mx-auto shadow-2xl">
+                            <p class="text-white font-bold text-base md:text-xl text-wrap-balance italic leading-relaxed">
+                                "Obedeced a vuestros pastores, y sujetaos a ellos; porque ellos velan por vuestras almas, como quienes han de dar cuenta."
                             </p>
+                            <span class="text-sm md:text-base font-black text-amber-400 mt-3 block not-italic uppercase tracking-widest">
+                                — Hebreos 13:17
+                            </span>
                         </div>
 
                     </div>
@@ -1072,55 +979,53 @@
             </div>
 
             <!-- ==========================================
-                11. FOOTER (CLEAN & ELEGANT)
+                 12. FINAL / CIERRE
             =========================================== -->
-            <div class="swiper-slide" data-color1="#1e293b" data-color2="#0f172a">
+            <div class="swiper-slide" data-color1="#0f172a" data-color2="#020617">
                 <div class="glass-panel items-center text-center">
                     <div class="bento-grid flex flex-col items-center justify-center w-full h-full">
-
-                        <div data-swiper-parallax="-300" class="relative">
-                            <div class="absolute inset-0 bg-white/20 blur-2xl rounded-full"></div>
+                        <div data-swiper-parallax="-300" class="relative mx-auto shrink-0 mb-6">
+                            <div class="absolute inset-0 bg-amber-400/20 blur-3xl rounded-full"></div>
                             <img src="imagenes/logo.jpg" alt="Logo IASD"
-                                class="w-24 h-24 md:w-32 md:h-32 rounded-3xl object-cover mb-6 shadow-2xl border border-white/10 p-1.5 bg-white relative z-10"
-                                onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=300'">
+                                class="w-32 h-32 md:w-44 md:h-44 rounded-full object-cover shadow-2xl border-4 border-amber-400 p-1 bg-white relative z-10"
+                                onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=400'">
                         </div>
 
                         <h2 data-swiper-parallax="-200"
-                            class="t-h2 font-heading font-black text-white uppercase tracking-tight mb-8">
-                            IASD San Francisco <br>de Limache
+                            class="t-h1 font-heading font-black text-white uppercase tracking-tight mb-6 shrink-0 text-wrap-balance drop-shadow-xl">
+                            IASD San Francisco <br><span class="text-amber-400">de Limache</span>
                         </h2>
 
-                        <div data-swiper-parallax="-150" class="flex gap-5 mb-12">
-                            <a href="#"
-                                class="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white flex justify-center items-center text-xl hover:bg-blue-600 hover:border-blue-500 transition-all shadow-lg hover:scale-110">
+                        <div data-swiper-parallax="-150" class="flex justify-center gap-6 mb-8 shrink-0">
+                            <a href="#" aria-label="Facebook Oficial"
+                                class="w-16 h-16 rounded-full bg-white/15 border-2 border-white/30 text-white flex justify-center items-center text-2xl hover:bg-blue-600 hover:border-blue-500 transition-all duration-300 shadow-xl hover:scale-110">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
-                            <a href="https://www.youtube.com/@iasdsanfranciscodelimache" target="_blank"
-                                class="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white flex justify-center items-center text-xl hover:bg-red-600 hover:border-red-500 transition-all shadow-lg hover:scale-110">
+                            <a href="https://www.youtube.com/@iasdsanfranciscodelimache" target="_blank" aria-label="Canal de YouTube"
+                                class="w-16 h-16 rounded-full bg-white/15 border-2 border-white/30 text-white flex justify-center items-center text-2xl hover:bg-red-600 hover:border-red-500 transition-all duration-300 shadow-xl hover:scale-110">
                                 <i class="fab fa-youtube"></i>
                             </a>
                         </div>
 
-                        <div data-swiper-parallax="-50" class="text-slate-500 text-xs md:text-sm space-y-1 opacity-70">
-                            <p class="uppercase tracking-widest font-bold">Fin de los Avisos</p>
-                            <p>&copy; 2026 Todos los derechos reservados</p>
-                            <p class="pt-2 font-sans font-normal">UI/UX Diseñado por <span
-                                    class="text-amber-500 font-bold">Mauricio Galaz</span></p>
+                        <div data-swiper-parallax="-50"
+                            class="text-slate-300 text-sm md:text-base space-y-2 shrink-0 w-full px-4 text-wrap-balance border-t border-white/20 pt-6 max-w-xl mx-auto font-bold">
+                            <p class="uppercase tracking-widest font-black text-amber-300">Fin de los Avisos Oficiales</p>
+                            <p>&copy; <span id="anio-footer">2026</span> Todos los derechos reservados</p>
+                            <p class="pt-1 text-slate-400 font-semibold">Diseñado con dedicación para la congregación de Limache</p>
                         </div>
-
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- Controles Nativos Swiper (Desktop) -->
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
+        <!-- Controles de Pantalla -->
+        <div class="swiper-button-prev" title="Aviso Anterior"></div>
+        <div class="swiper-button-next" title="Siguiente Aviso"></div>
         <div class="swiper-pagination"></div>
     </div>
 
-    <!-- Menú de Navegación Móvil (Floating Pill Style iOS) -->
+    <!-- Menú Móvil Inferior -->
     <nav class="lg:hidden mobile-pill-nav fixed z-50 flex justify-between items-center">
         <a href="index.html" class="nav-item">
             <i class="fa-solid fa-house"></i>
@@ -1145,7 +1050,6 @@
 
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
-        // Inicialización de Youtube API
         let player;
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtube-player', {
@@ -1157,53 +1061,105 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Solución para la altura dinámica en móviles (Safari iOS bottom bar)
         const documentHeight = () => {
             const doc = document.documentElement;
             doc.style.setProperty('--app-height', `${window.innerHeight}px`);
         }
         window.addEventListener('resize', documentHeight);
+        window.addEventListener('orientationchange', documentHeight);
         documentHeight();
 
-        // Controladores de Fondos Dinámicos
         const orb1 = document.getElementById('orb1');
         const orb2 = document.getElementById('orb2');
 
-        // Inicialización del Motor Swiper
         window.swiper = new Swiper(".mySwiper", {
             direction: 'horizontal',
             effect: "slide",
-            speed: 1000, // Transición cinemática lenta
-            parallax: true, // ¡Efecto Parallax Activado!
+            speed: 750,
+            parallax: true,
             grabCursor: true,
-
-            // Físicas táctiles premium
             resistance: true,
-            resistanceRatio: 0.7,
-            touchRatio: 1.2, // Más sensible en móviles
-
+            resistanceRatio: 0.85,
+            touchRatio: 1.1,
             keyboard: { enabled: true },
-
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-                dynamicBullets: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-
+            pagination: { el: ".swiper-pagination", clickable: true, dynamicBullets: true },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
             on: {
-                // Cambiar el color de los orbes de fondo según la diapositiva
                 slideChange: function () {
                     const activeSlide = this.slides[this.activeIndex];
-                    const c1 = activeSlide.getAttribute('data-color1') || '#3b82f6';
-                    const c2 = activeSlide.getAttribute('data-color2') || '#f59e0b';
+                    const c1 = activeSlide.getAttribute('data-color1') || '#1d4ed8';
+                    const c2 = activeSlide.getAttribute('data-color2') || '#b45309';
 
-                    orb1.style.backgroundColor = c1;
-                    orb2.style.backgroundColor = c2;
+                    if (orb1 && orb2) {
+                        orb1.style.backgroundColor = c1;
+                        orb2.style.backgroundColor = c2;
+                    }
                 }
+            }
+        });
+
+        // ==========================================
+        // ACTUALIZACIÓN AUTOMÁTICA DE FECHAS Y ANCIANOS
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const meses = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+
+            const hoy = new Date();
+
+            // 1. FECHA AUTOMÁTICA DEL SÁBADO
+            const diaSemana = hoy.getDay();
+            const diasFaltantes = (6 - diaSemana + 7) % 7;
+            const proximoSabado = new Date(hoy);
+            proximoSabado.setDate(hoy.getDate() + diasFaltantes);
+
+            const diaStr = String(proximoSabado.getDate()).padStart(2, '0');
+            const mesStr = meses[proximoSabado.getMonth()];
+            const anioSabado = proximoSabado.getFullYear();
+
+            const elemFecha = document.getElementById("fecha-programa");
+            if (elemFecha) {
+                elemFecha.textContent = `Sábado ${diaStr} de ${mesStr}, ${anioSabado}`;
+            }
+
+            // 2. ROTACIÓN MENSUAL AUTOMÁTICA DE ANCIANOS
+            const listaAncianos = [
+                { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
+                { nombre: "Mauricio Galaz", foto: "" },
+                { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
+            ];
+
+            const anioBase = 2026;
+            const mesBase = 8; // Septiembre
+
+            const anioActual = hoy.getFullYear();
+            const mesActual = hoy.getMonth();
+
+            const mesesTranscurridos = (anioActual - anioBase) * 12 + (mesActual - mesBase);
+            const indiceAnciano = ((mesesTranscurridos % listaAncianos.length) + listaAncianos.length) % listaAncianos.length;
+            const ancianoTurno = listaAncianos[indiceAnciano];
+
+            const elemNombre = document.getElementById("nombre-anciano");
+            if (elemNombre) {
+                elemNombre.textContent = ancianoTurno.nombre;
+            }
+
+            const elemFoto = document.getElementById("foto-anciano");
+            if (elemFoto && ancianoTurno.foto) {
+                elemFoto.src = ancianoTurno.foto;
+            }
+
+            const elemMes = document.getElementById("mes-anciano");
+            if (elemMes) {
+                elemMes.textContent = `${meses[mesActual]} ${anioActual}`;
+            }
+
+            // 3. AÑO AUTOMÁTICO EN FOOTER
+            const elemAnio = document.getElementById("anio-footer");
+            if (elemAnio) {
+                elemAnio.textContent = anioActual;
             }
         });
     </script>

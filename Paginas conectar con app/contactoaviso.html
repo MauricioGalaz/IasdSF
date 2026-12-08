@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contacto y Avisos · IASD San Francisco de Limache</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060a12">
+
+<style>
+:root{
+  --ink:#060a12;
+  --ink-soft:#0d1424;
+  --ivory:#f7f1e3;
+  --gold:#e5be70;
+  --gold2:#b8893a;
+  --mute:#cfc7b4;
+  --z:1;
+  --safe:env(safe-area-inset-bottom,10px);
+}
+
+*{box-sizing:border-box;margin:0}
+html,body{
+  min-height:100%;
+  background:
+    radial-gradient(85% 48% at 50% 0%,rgba(20,40,79,.88),transparent 76%),
+    radial-gradient(60% 45% at 85% 92%,rgba(74,53,18,.35),transparent 70%),
+    var(--ink);
+  color:var(--ivory);
+  font-family:'Source Sans 3',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Textura sutil y luz ambiental */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.035;
+  background-image:radial-gradient(#f7f1e3 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+.ambient-glow{
+  position:fixed;
+  width:52vmax;
+  height:52vmax;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  opacity:.19;
+  filter:blur(95px);
+  background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+  top:-16vmax;
+  right:-10vmax;
+  animation:driftGlow 16s ease-in-out infinite alternate;
+}
+@keyframes driftGlow{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-5vmax,4vmax,0) scale(1.1)}
+}
+
+/* Barra superior */
+.tools{
+  position:fixed;
+  top:calc(1rem + env(safe-area-inset-top,0px));
+  right:.9rem;
+  z-index:120;
+  display:flex;
+  gap:.5rem;
+}
+.tools button{
+  background:rgba(247,241,227,.95);
+  color:var(--ink);
+  font:700 .95rem 'Source Sans 3',sans-serif;
+  border:2px solid var(--gold2);
+  border-radius:999px;
+  padding:.45rem .95rem;
+  box-shadow:0 8px 25px rgba(0,0,0,.55);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  transition:transform .15s ease,background .2s ease;
+}
+.tools button:hover{background:#fff}
+.tools button:active{transform:scale(.96)}
+
+/* Contenedor Principal */
+.container{
+  position:relative;
+  z-index:2;
+  max-width:74rem;
+  margin:0 auto;
+  padding:clamp(4rem,7.5vh,5.4rem) clamp(1.1rem,4vw,2.5rem) calc(6.8rem + var(--safe));
+  display:flex;
+  flex-direction:column;
+  gap:1.8rem;
+}
+
+.fade-up{
+  opacity:0;
+  transform:translateY(16px);
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) forwards;
+}
+.d1{animation-delay:.05s}
+.d2{animation-delay:.12s}
+.d3{animation-delay:.20s}
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Encabezado Editorial */
+.hero{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.85rem;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.7em;
+  color:var(--gold);
+  font-weight:700;
+  font-size:calc(.95rem * var(--z));
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.eyebrow:before,.eyebrow:after{
+  content:"";
+  width:2.2em;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.eyebrow:after{transform:scaleX(-1)}
+
+h1,h2,h3,.serif{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:700;
+}
+h1{
+  font-size:clamp(calc(2.1rem*var(--z)),calc(5.2vw*var(--z)),calc(4.1rem*var(--z)));
+  line-height:1.06;
+  text-wrap:balance;
+  text-shadow:0 6px 26px rgba(0,0,0,.45);
+}
+.acc{
+  color:var(--gold);
+  background:linear-gradient(180deg,#f6dc9c 0%,var(--gold) 65%,#c99844 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  display:block;
+}
+.orn{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  color:var(--gold);
+  width:min(100%,18rem);
+  font-size:.95rem;
+}
+.orn:before,.orn:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2));
+}
+.orn:after{transform:scaleX(-1)}
+
+.lead{
+  max-width:44rem;
+  font-size:calc(1.12rem * var(--z));
+  line-height:1.5;
+  color:var(--mute);
+  text-wrap:balance;
+}
+
+/* Layout principal de 2 columnas */
+.main-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.35rem;
+  align-items:start;
+}
+@media(min-width:860px){
+  .main-grid{grid-template-columns:1.25fr .75fr}
+}
+
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(229,190,112,.42);
+  border-radius:1rem;
+  padding:clamp(1.3rem,3vw,1.85rem);
+  box-shadow:0 16px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.card.key{
+  background:linear-gradient(160deg,#fbf6ec 0%,var(--ivory) 100%);
+  color:var(--ink);
+  border:0;
+  outline:1px solid var(--gold2);
+  outline-offset:-.45rem;
+  box-shadow:0 22px 48px rgba(0,0,0,.5);
+}
+
+/* Selector de Tipo de Mensaje */
+.type-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.55rem;
+  margin-bottom:1.35rem;
+}
+.tab-btn{
+  background:rgba(255,255,255,.05);
+  color:var(--mute);
+  border:1px solid rgba(229,190,112,.32);
+  border-radius:.75rem;
+  padding:.7rem .5rem;
+  font:700 calc(.9rem * var(--z)) 'Source Sans 3',sans-serif;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.35rem;
+  text-align:center;
+  transition:all .2s ease;
+}
+.tab-btn i{font-size:1.2rem;color:var(--gold)}
+.tab-btn:hover{
+  background:rgba(229,190,112,.14);
+  color:var(--ivory);
+}
+.tab-btn.active{
+  background:var(--gold);
+  color:var(--ink);
+  border-color:var(--gold);
+  box-shadow:0 8px 20px rgba(229,190,112,.25);
+}
+.tab-btn.active i{color:var(--ink)}
+
+/* Formulario */
+.form-stack{
+  display:flex;
+  flex-direction:column;
+  gap:1.05rem;
+}
+.form-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1rem;
+}
+@media(min-width:580px){
+  .form-row{grid-template-columns:1fr 1fr}
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:.4rem;
+}
+.field label{
+  font-size:calc(.88rem * var(--z));
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--gold);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.char-count{
+  font-size:.8rem;
+  color:var(--mute);
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:0;
+}
+
+.input,.select,.textarea{
+  width:100%;
+  background:rgba(6,10,18,.65);
+  border:1px solid rgba(229,190,112,.38);
+  border-radius:.75rem;
+  padding:.75rem .95rem;
+  color:var(--ivory);
+  font:500 calc(1.02rem * var(--z)) 'Source Sans 3',sans-serif;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.input::placeholder,.textarea::placeholder{color:rgba(207,199,180,.5)}
+.input:focus,.select:focus,.textarea:focus{
+  outline:none;
+  border-color:var(--gold);
+  background:rgba(13,20,36,.9);
+  box-shadow:0 0 0 3px rgba(229,190,112,.2);
+}
+.select option{background:var(--ink-soft);color:var(--ivory)}
+.textarea{min-height:7.5rem;resize:vertical;line-height:1.45}
+
+/* Botones de Acción del Formulario */
+.actions-bar{
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  margin-top:.4rem;
+}
+@media(min-width:540px){
+  .actions-bar{flex-direction:row}
+}
+
+.btn-primary{
+  flex:1.3;
+  background:linear-gradient(135deg,#f6dc9c 0%,var(--gold) 55%,#c99844 100%);
+  color:var(--ink);
+  border:0;
+  border-radius:999px;
+  padding:.82rem 1.35rem;
+  font:700 calc(1.02rem * var(--z)) 'Source Sans 3',sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  box-shadow:0 10px 26px rgba(229,190,112,.3);
+  transition:transform .15s ease,filter .2s ease;
+}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.btn-primary:active{transform:scale(.98)}
+
+.btn-secondary{
+  flex:1;
+  background:rgba(255,255,255,.06);
+  color:var(--ivory);
+  border:1px solid var(--gold);
+  border-radius:999px;
+  padding:.82rem 1.2rem;
+  font:700 calc(.98rem * var(--z)) 'Source Sans 3',sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  transition:background .2s ease,transform .15s ease;
+}
+.btn-secondary:hover{background:rgba(229,190,112,.16)}
+.btn-secondary:active{transform:scale(.98)}
+
+/* Columna Lateral: Pautas y Canales */
+.side-stack{
+  display:flex;
+  flex-direction:column;
+  gap:1.15rem;
+}
+.lbl-dark{
+  font-size:calc(.84rem * var(--z));
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:#7a5214;
+}
+.key h2{
+  font-size:calc(1.55rem * var(--z));
+  line-height:1.15;
+  color:var(--ink);
+  margin:.2rem 0 .65rem;
+}
+.rule-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+  font-size:calc(.98rem * var(--z));
+  color:#2c2518;
+  line-height:1.4;
+}
+.rule-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:.6rem;
+}
+.rule-list i{
+  color:#8a5a12;
+  margin-top:.22rem;
+  flex-shrink:0;
+}
+
+.channel-item{
+  display:flex;
+  align-items:center;
+  gap:.95rem;
+  padding:.75rem 0;
+  border-bottom:1px solid rgba(229,190,112,.18);
+}
+.channel-item:last-child{border-bottom:0;padding-bottom:0}
+.channel-ic{
+  width:2.75rem;
+  height:2.75rem;
+  border-radius:.7rem;
+  background:rgba(229,190,112,.14);
+  border:1px solid rgba(229,190,112,.38);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:1.2rem;
+  flex-shrink:0;
+}
+.channel-title{
+  font-weight:700;
+  font-size:calc(1.02rem * var(--z));
+  color:var(--ivory);
+}
+.channel-sub{
+  font-size:calc(.92rem * var(--z));
+  color:var(--mute);
+}
+
+/* Vista previa del mensaje generado */
+.preview-box{
+  margin-top:.5rem;
+  background:rgba(6,10,18,.55);
+  border:1px dashed rgba(229,190,112,.45);
+  border-radius:.75rem;
+  padding:.85rem 1rem;
+  font-size:calc(.92rem * var(--z));
+  color:var(--mute);
+  white-space:pre-line;
+  line-height:1.45;
+}
+
+/* Footer persistente de escritorio */
+.foot{
+  display:none;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:90;
+  padding:.85rem 3.5vmin;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--mute);
+  font:600 .95rem 'Source Sans 3',sans-serif;
+  letter-spacing:.05em;
+  background:linear-gradient(to top,rgba(6,10,18,.95) 0%,rgba(6,10,18,.75) 75%,transparent 100%);
+  border-top:1px solid rgba(229,190,112,.14);
+}
+.foot .foot-item{display:inline-flex;align-items:center;gap:.55rem}
+.foot i{color:var(--gold)}
+.foot-links{display:flex;gap:1.2rem}
+.foot-links a{
+  color:var(--ivory);
+  text-decoration:none;
+  font-weight:700;
+  transition:color .2s ease;
+}
+.foot-links a:hover,.foot-links a.active{color:var(--gold)}
+@media(min-width:1024px){.foot{display:flex}}
+
+/* Navegación móvil */
+.mnav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(.5rem + var(--safe));
+  width:97%;
+  max-width:460px;
+  z-index:100;
+  display:flex;
+  background:rgba(13,20,36,.95);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--gold2);
+  border-radius:999px;
+  padding:.35rem;
+  box-shadow:0 15px 40px rgba(0,0,0,.9);
+}
+.mnav a{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:.45rem 0;
+  border-radius:999px;
+  color:var(--mute);
+  font-weight:700;
+  font-size:.85rem;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.mnav i{font-size:1.45rem;margin-bottom:.1rem}
+.mnav a.on{background:var(--gold);color:var(--ink)}
+@media(min-width:1024px){.mnav{display:none}}
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:2px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    transition:none!important;
+    animation:none!important;
+  }
+  .fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-glow" aria-hidden="true"></div>
+
+<div class="tools">
+  <button id="bZoom" type="button" aria-label="Cambiar tamaño de letra">
+    <i class="fas fa-text-height"></i> <span>Letra</span>
+  </button>
+</div>
+
+<main class="container">
+
+  <!-- ENCABEZADO -->
+  <header class="hero fade-up d1">
+    <div class="eyebrow"><i class="fas fa-envelope-open-text"></i> Secretaría y Comunicación</div>
+    <h1>Contacto <span class="acc">y Envío de Avisos</span></h1>
+    <div class="orn"><i class="fas fa-cross"></i></div>
+    <p class="lead">Envía los anuncios de tu ministerio para proyectar el próximo sábado, comparte un pedido de oración o comunícate con secretaría.</p>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-grid">
+
+    <!-- FORMULARIO INTERACTIVO -->
+    <section class="card fade-up d2" aria-label="Formulario de contacto y avisos">
+      <div class="type-tabs" role="tablist" aria-label="Tipo de solicitud">
+        <button type="button" class="tab-btn active" data-type="aviso" role="tab" aria-selected="true">
+          <i class="fas fa-bullhorn"></i>
+          <span>Aviso Ministerial</span>
+        </button>
+        <button type="button" class="tab-btn" data-type="oracion" role="tab" aria-selected="false">
+          <i class="fas fa-hands-praying"></i>
+          <span>Pedido de Oración</span>
+        </button>
+        <button type="button" class="tab-btn" data-type="consulta" role="tab" aria-selected="false">
+          <i class="fas fa-comment-dots"></i>
+          <span>Consulta / Otro</span>
+        </button>
+      </div>
+
+      <form id="contactForm" class="form-stack">
+        <div class="form-row">
+          <div class="field">
+            <label for="fNombre">Tu Nombre</label>
+            <input id="fNombre" class="input" type="text" placeholder="Ej. Hno. Carlos Pérez" required>
+          </div>
+
+          <div class="field" id="wrapDepto">
+            <label for="fDepto" id="lblDepto">Ministerio / Área</label>
+            <select id="fDepto" class="select">
+              <option value="Aventureros">Club de Aventureros</option>
+              <option value="Conquistadores">Club de Conquistadores</option>
+              <option value="Sociedad de Jóvenes (JA)">Sociedad de Jóvenes (JA)</option>
+              <option value="Ministerio ASA">Acción Solidaria (ASA)</option>
+              <option value="Ministerio Dorcas">Ministerio Dorcas</option>
+              <option value="Escuela Sabática">Escuela Sabática</option>
+              <option value="Ministerio de Música">Ministerio de Música</option>
+              <option value="Mayordomía / Tesorería">Mayordomía / Tesorería</option>
+              <option value="Ancianato / Secretaría">Ancianato / Secretaría</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" id="wrapFechaAviso">
+          <div class="field">
+            <label for="fFechaSabado">Sábado de Publicación</label>
+            <input id="fFechaSabado" class="input" type="text" readonly>
+          </div>
+          <div class="field">
+            <label for="fHorario">Día y Hora del Evento</label>
+            <input id="fHorario" class="input" type="text" placeholder="Ej. Domingo 10:00 hrs · Templo">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fMensaje">
+            <span id="lblMensaje">Texto del Aviso para Pantalla</span>
+            <span class="char-count" id="charCount">0 / 240</span>
+          </label>
+          <textarea id="fMensaje" class="textarea" maxlength="240" placeholder="Escribe un anuncio breve, claro y directo para proyectar..." required></textarea>
+        </div>
+
+        <div>
+          <p class="eyebrow" style="font-size:.82rem;margin-bottom:.35rem">Vista previa del mensaje</p>
+          <div id="previewBox" class="preview-box">Completa los datos para generar el formato listo para enviar...</div>
+        </div>
+
+        <div class="actions-bar">
+          <button type="submit" class="btn-primary">
+            <i class="fab fa-whatsapp" style="font-size:1.25rem"></i>
+            <span>Enviar por WhatsApp</span>
+          </button>
+          <button type="button" id="bCopyMsg" class="btn-secondary">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copiar mensaje</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- COLUMNA LATERAL: PAUTAS Y CANALES -->
+    <aside class="side-stack fade-up d3">
+      <div class="card key">
+        <p class="lbl-dark"><i class="far fa-clock"></i> Cierre Semanal</p>
+        <h2>Pautas para Avisos</h2>
+        <ul class="rule-list">
+          <li>
+            <i class="fas fa-calendar-check"></i>
+            <span>Envía los anuncios hasta el <b>jueves a las 20:00 hrs</b> para incluirlos en la proyección del sábado.</span>
+          </li>
+          <li>
+            <i class="fas fa-align-left"></i>
+            <span>Usa textos breves (máximo 240 caracteres) indicando <b>día, hora y lugar</b> de la actividad.</span>
+          </li>
+          <li>
+            <i class="fas fa-image"></i>
+            <span>Si tienes un afiche o fotografía, adjúntalo directamente en el chat de WhatsApp al enviar el mensaje.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow" style="font-size:.85rem;margin-bottom:.4rem">Canales Directos</p>
+        <div class="channel-item">
+          <div class="channel-ic"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <p class="channel-title">Templo Central</p>
+            <p class="channel-sub">Carrera #131, San Francisco de Limache</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-ic"><i class="fas fa-hands-praying"></i></div>
+          <div>
+            <p class="channel-title">Culto de Oración</p>
+            <p class="channel-sub">Miércoles 18:30 hrs · Recepción de pedidos</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-ic"><i class="fas fa-hand-holding-dollar"></i></div>
+          <div>
+            <p class="channel-title">Tesorería</p>
+            <p class="channel-sub">Comprobantes con Hna. Viviana</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+</main>
+
+<!-- Footer persistente de escritorio -->
+<footer class="foot">
+  <span class="foot-item"><i class="fas fa-location-dot"></i>Carrera #131 · San Francisco de Limache</span>
+  <div class="foot-links">
+    <a href="index.html">Inicio</a>
+    <a href="avisos.html">Avisos</a>
+    <a href="cronograma.html">Ruta</a>
+    <a href="contactoaviso.html" class="active">Contacto</a>
+  </div>
+</footer>
+
+<!-- Navegación móvil -->
+<nav class="mnav" aria-label="Navegación principal">
+  <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+  <a href="avisos.html"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+  <a href="cronograma.html"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
+  <a href="contactoaviso.html" class="on"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
+</nav>
+
+<script>
+const root = document.documentElement;
+
+// Tamaño de letra
+const zs = [1, 1.12, 1.24];
+let zi = 0;
+document.getElementById('bZoom').addEventListener('click', () => {
+  zi = (zi + 1) % zs.length;
+  root.style.setProperty('--z', zs[zi]);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const meses = [
+    "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+  ];
+  const hoy = new Date();
+  const sab = new Date(hoy);
+  sab.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
+  const fechaSabadoStr = `Sábado ${String(sab.getDate()).padStart(2, '0')} de ${meses[sab.getMonth()]} ${sab.getFullYear()}`;
+
+  const fFechaSabado = document.getElementById('fFechaSabado');
+  if (fFechaSabado) fFechaSabado.value = fechaSabadoStr;
+
+  // Elementos del formulario
+  let tipoActual = 'aviso';
+  const tabs = document.querySelectorAll('.tab-btn');
+  const wrapDepto = document.getElementById('wrapDepto');
+  const wrapFechaAviso = document.getElementById('wrapFechaAviso');
+  const lblMensaje = document.getElementById('lblMensaje');
+  const fNombre = document.getElementById('fNombre');
+  const fDepto = document.getElementById('fDepto');
+  const fHorario = document.getElementById('fHorario');
+  const fMensaje = document.getElementById('fMensaje');
+  const charCount = document.getElementById('charCount');
+  const previewBox = document.getElementById('previewBox');
+
+  function construirTexto() {
+    const nombre = fNombre.value.trim() || "Miembro de iglesia";
+    const msg = fMensaje.value.trim();
+
+    if (tipoActual === 'aviso') {
+      const depto = fDepto.value;
+      const horario = fHorario.value.trim();
+      return `*AVISO MINISTERIAL · IASD LIMACHE*\n` +
+             `• *Programa:* ${fechaSabadoStr}\n` +
+             `• *Ministerio:* ${depto}\n` +
+             (horario ? `• *Cuándo/Dónde:* ${horario}\n` : '') +
+             `• *Responsable:* ${nombre}\n\n` +
+             `"${msg || 'Escribe el detalle del anuncio...'}"`;
+    }
+
+    if (tipoActual === 'oracion') {
+      return `*PEDIDO DE ORACIÓN · IASD LIMACHE*\n` +
+             `• *Solicitante:* ${nombre}\n\n` +
+             `"${msg || 'Escribe tu motivo de oración...'}"`;
+    }
+
+    return `*CONTACTO SECRETARÍA · IASD LIMACHE*\n` +
+           `• *De:* ${nombre}\n\n` +
+           `${msg || 'Escribe tu consulta...'}`;
+  }
+
+  function actualizarVistaPrevia() {
+    charCount.textContent = `${fMensaje.value.length} / ${fMensaje.maxLength}`;
+    previewBox.textContent = construirTexto();
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      tipoActual = tab.dataset.type;
+
+      if (tipoActual === 'aviso') {
+        wrapDepto.style.display = '';
+        wrapFechaAviso.style.display = '';
+        lblMensaje.textContent = 'Texto del Aviso para Pantalla';
+        fMensaje.maxLength = 240;
+        fMensaje.placeholder = 'Escribe un anuncio breve, claro y directo para proyectar...';
+      } else if (tipoActual === 'oracion') {
+        wrapDepto.style.display = 'none';
+        wrapFechaAviso.style.display = 'none';
+        lblMensaje.textContent = 'Motivo de Oración o Agradecimiento';
+        fMensaje.maxLength = 450;
+        fMensaje.placeholder = 'Comparte el nombre o motivo por el cual deseas que oremos en el culto...';
+      } else {
+        wrapDepto.style.display = 'none';
+        wrapFechaAviso.style.display = 'none';
+        lblMensaje.textContent = 'Detalle de tu Consulta';
+        fMensaje.maxLength = 450;
+        fMensaje.placeholder = 'Escribe tu consulta para secretaría, ancianato o tesorería...';
+      }
+      actualizarVistaPrevia();
+    });
+  });
+
+  [fNombre, fDepto, fHorario, fMensaje].forEach(el => {
+    el.addEventListener('input', actualizarVistaPrevia);
+    el.addEventListener('change', actualizarVistaPrevia);
+  });
+
+  actualizarVistaPrevia();
+
+  // Enviar por WhatsApp
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const texto = encodeURIComponent(construirTexto());
+    window.open(`https://api.whatsapp.com/send?text=${texto}`, '_blank', 'noopener,noreferrer');
+  });
+
+  // Copiar mensaje
+  const bCopyMsg = document.getElementById('bCopyMsg');
+  bCopyMsg.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(construirTexto());
+      const span = bCopyMsg.querySelector('span');
+      const icon = bCopyMsg.querySelector('i');
+      span.textContent = "¡Mensaje copiado!";
+      icon.className = "fas fa-check";
+      setTimeout(() => {
+        span.textContent = "Copiar mensaje";
+        icon.className = "fa-regular fa-copy";
+      }, 2400);
+    } catch (_) {}
+  });
+});
+</script>
+</body>
+</html>

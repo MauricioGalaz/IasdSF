@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cronograma y Turnos · IASD San Francisco de Limache</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060a12">
+
+<style>
+:root{
+  --ink:#060a12;
+  --ink-soft:#0d1424;
+  --ivory:#f7f1e3;
+  --gold:#e5be70;
+  --gold2:#b8893a;
+  --mute:#cfc7b4;
+  --z:1;
+  --safe:env(safe-area-inset-bottom,10px);
+}
+
+*{box-sizing:border-box;margin:0}
+html,body{
+  min-height:100%;
+  background:
+    radial-gradient(85% 45% at 50% 0%,rgba(20,40,79,.85),transparent 75%),
+    radial-gradient(60% 45% at 85% 90%,rgba(74,53,18,.35),transparent 70%),
+    var(--ink);
+  color:var(--ivory);
+  font-family:'Source Sans 3',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Textura sutil y luz ambiental */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.035;
+  background-image:radial-gradient(#f7f1e3 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+.ambient-glow{
+  position:fixed;
+  width:50vmax;
+  height:50vmax;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  opacity:.18;
+  filter:blur(95px);
+  background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+  top:-16vmax;
+  right:-10vmax;
+}
+
+/* Barra de herramientas superior */
+.tools{
+  position:fixed;
+  top:calc(1rem + env(safe-area-inset-top,0px));
+  right:.9rem;
+  z-index:120;
+  display:flex;
+  gap:.5rem;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.tools button{
+  background:rgba(247,241,227,.95);
+  color:var(--ink);
+  font:700 .95rem 'Source Sans 3',sans-serif;
+  border:2px solid var(--gold2);
+  border-radius:999px;
+  padding:.45rem .95rem;
+  box-shadow:0 8px 25px rgba(0,0,0,.55);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  transition:transform .15s ease,background .2s ease;
+}
+.tools button:hover{background:#fff}
+.tools button:active{transform:scale(.96)}
+
+/* Contenedor Principal */
+.container{
+  position:relative;
+  z-index:2;
+  max-width:74rem;
+  margin:0 auto;
+  padding:clamp(4.4rem,8vh,5.5rem) clamp(1.1rem,4vw,2.5rem) calc(6.8rem + var(--safe));
+  display:flex;
+  flex-direction:column;
+  gap:1.8rem;
+}
+
+/* Encabezado Editorial */
+.hero{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.85rem;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.7em;
+  color:var(--gold);
+  font-weight:700;
+  font-size:calc(.95rem * var(--z));
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.eyebrow:before,.eyebrow:after{
+  content:"";
+  width:2.2em;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.eyebrow:after{transform:scaleX(-1)}
+
+h1,h2,h3,.serif{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:700;
+}
+h1{
+  font-size:clamp(calc(2.1rem*var(--z)),calc(5.2vw*var(--z)),calc(4.1rem*var(--z)));
+  line-height:1.06;
+  text-wrap:balance;
+  text-shadow:0 6px 26px rgba(0,0,0,.45);
+}
+.acc{
+  color:var(--gold);
+  background:linear-gradient(180deg,#f6dc9c 0%,var(--gold) 65%,#c99844 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.orn{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  color:var(--gold);
+  width:min(100%,18rem);
+  font-size:.95rem;
+}
+.orn:before,.orn:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2));
+}
+.orn:after{transform:scaleX(-1)}
+
+/* Resumen Superior: Anciano + Horarios Fijos */
+.summary-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.1rem;
+}
+@media(min-width:768px){
+  .summary-grid{grid-template-columns:1.1fr .9fr}
+}
+
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(229,190,112,.42);
+  border-radius:1rem;
+  padding:1.35rem 1.5rem;
+  box-shadow:0 16px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.card.key{
+  background:linear-gradient(160deg,#fbf6ec 0%,var(--ivory) 100%);
+  color:var(--ink);
+  border:0;
+  outline:1px solid var(--gold2);
+  outline-offset:-.45rem;
+  box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+
+.elder-box{
+  display:flex;
+  align-items:center;
+  gap:1.2rem;
+}
+.elder-avatar{
+  width:4.8rem;
+  height:4.8rem;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #8a5a12;
+  flex-shrink:0;
+}
+.lbl{
+  font-size:calc(.88rem * var(--z));
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--mute);
+}
+.key .lbl{color:#6b5835}
+.elder-name{
+  font-size:calc(1.65rem * var(--z));
+  line-height:1.15;
+  color:var(--ink);
+  margin:.15rem 0;
+}
+.elder-sub{
+  font-size:calc(.98rem * var(--z));
+  color:#2c2518;
+  font-weight:600;
+}
+
+.horarios-list{
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+  justify-content:center;
+}
+.horario-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:.55rem;
+  border-bottom:1px solid rgba(229,190,112,.2);
+  font-size:calc(1.02rem * var(--z));
+}
+.horario-item:last-child{border-bottom:0;padding-bottom:0}
+.horario-item b{color:var(--gold);font-weight:700}
+
+/* Filtros */
+.filters{
+  display:flex;
+  gap:.55rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.filter-btn{
+  background:rgba(255,255,255,.06);
+  color:var(--ivory);
+  border:1px solid rgba(229,190,112,.38);
+  border-radius:999px;
+  padding:.48rem 1.05rem;
+  font:600 calc(.95rem * var(--z)) 'Source Sans 3',sans-serif;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.filter-btn:hover{
+  background:rgba(229,190,112,.16);
+  border-color:var(--gold);
+}
+.filter-btn.active{
+  background:var(--gold);
+  color:var(--ink);
+  border-color:var(--gold);
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(229,190,112,.28);
+}
+
+/* Lista de Sábados y Actividades */
+.schedule-list{
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+}
+
+.day-card{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1rem;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.day-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+@media(min-width:768px){
+  .day-card{
+    grid-template-columns:11.5rem 1fr;
+    align-items:stretch;
+    gap:1.4rem;
+  }
+}
+
+.date-badge{
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(229,190,112,.3);
+  border-radius:.75rem;
+  padding:.85rem 1rem;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  text-align:left;
+}
+@media(min-width:768px){
+  .date-badge{
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+  }
+}
+.date-day{
+  font-size:calc(.82rem * var(--z));
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--gold);
+}
+.date-num{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:calc(2.1rem * var(--z));
+  font-weight:800;
+  line-height:1.05;
+  color:var(--ivory);
+}
+.date-tag{
+  font-size:.78rem;
+  font-weight:700;
+  padding:.2rem .6rem;
+  border-radius:999px;
+  background:rgba(229,190,112,.15);
+  color:var(--gold);
+  border:1px solid rgba(229,190,112,.35);
+}
+
+.shifts-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.75rem;
+}
+@media(min-width:600px){
+  .shifts-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+.shift-item{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:.65rem;
+  padding:.75rem .95rem;
+  display:flex;
+  align-items:flex-start;
+  gap:.7rem;
+}
+.shift-item i{
+  color:var(--gold);
+  margin-top:.2rem;
+  font-size:1rem;
+  width:1.1rem;
+  text-align:center;
+  flex-shrink:0;
+}
+.shift-role{
+  font-size:calc(.8rem * var(--z));
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--mute);
+  font-weight:700;
+}
+.shift-person{
+  font-size:calc(1.05rem * var(--z));
+  font-weight:600;
+  color:var(--ivory);
+  line-height:1.3;
+}
+
+/* Nota inferior */
+.note-card{
+  text-align:center;
+  padding:1.2rem;
+  font-size:calc(.98rem * var(--z));
+  color:var(--mute);
+}
+.note-card b{color:var(--gold)}
+
+/* Footer persistente de escritorio */
+.foot{
+  display:none;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:90;
+  padding:.85rem 3.5vmin;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--mute);
+  font:600 .95rem 'Source Sans 3',sans-serif;
+  letter-spacing:.05em;
+  background:linear-gradient(to top,rgba(6,10,18,.95) 0%,rgba(6,10,18,.75) 75%,transparent 100%);
+  border-top:1px solid rgba(229,190,112,.14);
+}
+.foot .foot-item{display:inline-flex;align-items:center;gap:.55rem}
+.foot i{color:var(--gold)}
+.foot-links{display:flex;gap:1.2rem}
+.foot-links a{
+  color:var(--ivory);
+  text-decoration:none;
+  font-weight:700;
+  transition:color .2s ease;
+}
+.foot-links a:hover,.foot-links a.active{color:var(--gold)}
+@media(min-width:1024px){.foot{display:flex}}
+
+/* Navegación móvil */
+.mnav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(.5rem + var(--safe));
+  width:97%;
+  max-width:460px;
+  z-index:100;
+  display:flex;
+  background:rgba(13,20,36,.95);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--gold2);
+  border-radius:999px;
+  padding:.35rem;
+  box-shadow:0 15px 40px rgba(0,0,0,.9);
+}
+.mnav a{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:.45rem 0;
+  border-radius:999px;
+  color:var(--mute);
+  font-weight:700;
+  font-size:.85rem;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.mnav i{font-size:1.45rem;margin-bottom:.1rem}
+.mnav a.on{background:var(--gold);color:var(--ink)}
+@media(min-width:1024px){.mnav{display:none}}
+
+button:focus-visible,a:focus-visible{
+  outline:4px solid var(--gold);
+  outline-offset:3px;
+}
+
+/* Estilos limpios para Impresión / PDF */
+@media print{
+  @page{size:letter;margin:1.2cm}
+  body{
+    background:#fff !important;
+    color:#111 !important;
+  }
+  body::before,.ambient-glow,.tools,.filters,.mnav,.foot{display:none !important}
+  .container{
+    padding:0 !important;
+    max-width:100% !important;
+    gap:1rem !important;
+  }
+  h1,.acc,.date-day,.shift-item i{
+    color:#111 !important;
+    -webkit-text-fill-color:#111 !important;
+    text-shadow:none !important;
+  }
+  .card,.card.key,.date-badge,.shift-item{
+    background:#fff !important;
+    color:#111 !important;
+    border:1px solid #bbb !important;
+    outline:none !important;
+    box-shadow:none !important;
+    break-inside:avoid;
+  }
+  .lbl,.elder-sub,.shift-role,.shift-person,.date-num,.note-card,.note-card b{
+    color:#111 !important;
+  }
+  .date-tag{
+    border:1px solid #666 !important;
+    background:#f3f3f3 !important;
+    color:#111 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-glow" aria-hidden="true"></div>
+
+<div class="tools">
+  <button id="bPrint" type="button" aria-label="Imprimir o guardar en PDF">
+    <i class="fas fa-print"></i> <span>Imprimir / PDF</span>
+  </button>
+  <button id="bZoom" type="button" aria-label="Cambiar tamaño de letra">
+    <i class="fas fa-text-height"></i> <span>Letra</span>
+  </button>
+</div>
+
+<main class="container">
+
+  <!-- ENCABEZADO -->
+  <header class="hero">
+    <div class="eyebrow"><i class="fas fa-calendar-check"></i> Planificación Mensual</div>
+    <h1>Cronograma y Turnos <span class="acc" id="titulo-mes">Mes Actual</span></h1>
+    <div class="orn"><i class="fas fa-cross"></i></div>
+  </header>
+
+  <!-- RESUMEN DEL MES: ANCIANO + HORARIOS -->
+  <section class="summary-grid" aria-label="Resumen del mes">
+    <div class="card key elder-box">
+      <img id="foto-anciano" class="elder-avatar" src="imagenes/anciano.jpg" alt="Anciano de turno"
+           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300'">
+      <div>
+        <p class="lbl">Anciano de Turno</p>
+        <h2 id="nombre-anciano" class="elder-name">Víctor Recabarren</h2>
+        <p class="elder-sub"><i class="fas fa-church"></i> Coordinación Pastoral y Cultos</p>
+      </div>
+    </div>
+
+    <div class="card horarios-list">
+      <p class="lbl" style="margin-bottom:.2rem"><i class="far fa-clock"></i> Horarios Habituales</p>
+      <div class="horario-item">
+        <span><i class="fas fa-book-bible" style="color:var(--gold);margin-right:.4rem"></i> Escuela Sabática</span>
+        <b>Sábados · 09:30 hrs</b>
+      </div>
+      <div class="horario-item">
+        <span><i class="fas fa-hands-praying" style="color:var(--gold);margin-right:.4rem"></i> Culto Divino</span>
+        <b>Sábados · 11:00 hrs</b>
+      </div>
+      <div class="horario-item">
+        <span><i class="fas fa-fire-flame-curved" style="color:var(--gold);margin-right:.4rem"></i> Culto de Oración</span>
+        <b>Miércoles · 18:30 hrs</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS POR MINISTERIO / ÁREA -->
+  <nav class="filters" aria-label="Filtrar turnos">
+    <button type="button" class="filter-btn active" data-filter="all">Todos los turnos</button>
+    <button type="button" class="filter-btn" data-filter="sabado">Cultos Sabáticos</button>
+    <button type="button" class="filter-btn" data-filter="servicio">Diaconado y Recepción</button>
+    <button type="button" class="filter-btn" data-filter="semana">Semana y Especiales</button>
+  </nav>
+
+  <!-- CONTENEDOR DINÁMICO DE CRONOGRAMA -->
+  <section id="lista-cronograma" class="schedule-list" aria-live="polite"></section>
+
+  <!-- NOTA DE COORDINACIÓN -->
+  <div class="card note-card">
+    <p><i class="fas fa-circle-info" style="color:var(--gold);margin-right:.4rem"></i> Si necesitas realizar un cambio de turno, coordínalo previamente con el <b>Anciano de Turno</b> o el director de tu departamento.</p>
+  </div>
+
+</main>
+
+<!-- Footer persistente de escritorio -->
+<footer class="foot">
+  <span class="foot-item"><i class="fas fa-location-dot"></i>Carrera #131 · San Francisco de Limache</span>
+  <div class="foot-links">
+    <a href="index.html">Inicio</a>
+    <a href="avisos.html">Avisos</a>
+    <a href="cronograma.html" class="active">Ruta</a>
+    <a href="contactoaviso.html">Contacto</a>
+  </div>
+</footer>
+
+<!-- Navegación móvil -->
+<nav class="mnav" aria-label="Navegación principal">
+  <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+  <a href="avisos.html"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+  <a href="cronograma.html" class="on"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
+  <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
+</nav>
+
+<script>
+const root = document.documentElement;
+
+// Tamaño de letra
+const zs = [1, 1.12, 1.24];
+let zi = 0;
+document.getElementById('bZoom').addEventListener('click', () => {
+  zi = (zi + 1) % zs.length;
+  root.style.setProperty('--z', zs[zi]);
+});
+
+// Imprimir / PDF
+document.getElementById('bPrint').addEventListener('click', () => window.print());
+
+document.addEventListener('DOMContentLoaded', () => {
+  const meses = [
+    "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+  ];
+  const hoy = new Date();
+  const anio = hoy.getFullYear();
+  const mes = hoy.getMonth();
+
+  // 1. Título del mes
+  const tituloMes = document.getElementById('titulo-mes');
+  if (tituloMes) tituloMes.textContent = `${meses[mes]} ${anio}`;
+
+  // 2. Rotación mensual de Ancianos (Base: Septiembre 2026)
+  const listaAncianos = [
+    { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
+    { nombre: "Mauricio Galaz", foto: "" },
+    { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
+  ];
+  const mt = (anio - 2026) * 12 + (mes - 8);
+  const anciano = listaAncianos[((mt % listaAncianos.length) + listaAncianos.length) % listaAncianos.length];
+
+  document.getElementById('nombre-anciano').textContent = anciano.nombre;
+  const elemFoto = document.getElementById('foto-anciano');
+  if (elemFoto && anciano.foto) elemFoto.src = anciano.foto;
+
+  // 3. Equipos rotativos por sábado (fácilmente editables aquí)
+  const equiposSabado = [
+    {
+      etiqueta: "1er Sábado · Misionero",
+      escuelaSabatica: "Departamento Escuela Sabática",
+      predicacion: anciano.nombre,
+      diaconado: "Equipo Diáconos A",
+      recepcion: "Ministerio de la Mujer / Dorcas",
+      jovenes: "Sociedad de Jóvenes (JA)",
+      audiovisual: "Equipo Multimedia"
+    },
+    {
+      etiqueta: "2do Sábado · Familia",
+      escuelaSabatica: "Ministerio de la Familia",
+      predicacion: "Pastoral / Invitado",
+      diaconado: "Equipo Diáconos B",
+      recepcion: "Diaconisas Grupo 1",
+      jovenes: "Club de Aventureros",
+      audiovisual: "Equipo Multimedia"
+    },
+    {
+      etiqueta: "3er Sábado · Mayordomía",
+      escuelaSabatica: "Departamento Mayordomía",
+      predicacion: anciano.nombre,
+      diaconado: "Equipo Diáconos A",
+      recepcion: "Diaconisas Grupo 2",
+      jovenes: "Sociedad de Jóvenes (JA)",
+      audiovisual: "Equipo Multimedia"
+    },
+    {
+      etiqueta: "4to Sábado · Gratitud",
+      escuelaSabatica: "Acción Solidaria (ASA)",
+      predicacion: "Ancianato Local",
+      diaconado: "Equipo Diáconos B",
+      recepcion: "Ministerio de Recepción",
+      jovenes: "Ministerio de Música",
+      audiovisual: "Equipo Multimedia"
+    },
+    {
+      etiqueta: "5to Sábado · Especial",
+      escuelaSabatica: "Programa Especial Unificado",
+      predicacion: anciano.nombre,
+      diaconado: "Equipo General",
+      recepcion: "Equipo General",
+      jovenes: "Tarde de Alabanza",
+      audiovisual: "Equipo Multimedia"
+    }
+  ];
+
+  // Obtener todos los sábados del mes actual
+  const sabados = [];
+  const fechaIter = new Date(anio, mes, 1);
+  while (fechaIter.getMonth() === mes) {
+    if (fechaIter.getDay() === 6) {
+      sabados.push(new Date(fechaIter));
+    }
+    fechaIter.setDate(fechaIter.getDate() + 1);
+  }
+
+  const contenedor = document.getElementById('lista-cronograma');
+
+  sabados.forEach((sab, idx) => {
+    const eq = equiposSabado[idx % equiposSabado.length];
+    const diaNum = String(sab.getDate()).padStart(2, '0');
+    const esProximo = sab.getDate() >= hoy.getDate() && (idx === 0 || sabados[idx - 1].getDate() < hoy.getDate());
+
+    const card = document.createElement('article');
+    card.className = 'card day-card';
+    card.dataset.category = 'sabado servicio';
+    if (esProximo) {
+      card.style.borderColor = 'var(--gold)';
+      card.style.boxShadow = '0 0 28px rgba(229,190,112,.18)';
+    }
+
+    card.innerHTML = `
+      <div class="date-badge">
+        <div>
+          <p class="date-day">Sábado</p>
+          <p class="date-num">${diaNum}</p>
+        </div>
+        <span class="date-tag">${esProximo ? 'Próximo' : eq.etiqueta.split('·')[0].trim()}</span>
+      </div>
+      <div class="shifts-grid">
+        <div class="shift-item" data-type="sabado">
+          <i class="fas fa-book-open"></i>
+          <div>
+            <p class="shift-role">Escuela Sabática (09:30)</p>
+            <p class="shift-person">${eq.escuelaSabatica}</p>
+          </div>
+        </div>
+        <div class="shift-item" data-type="sabado">
+          <i class="fas fa-microphone-lines"></i>
+          <div>
+            <p class="shift-role">Culto Divino (11:00)</p>
+            <p class="shift-person">${eq.predicacion}</p>
+          </div>
+        </div>
+        <div class="shift-item" data-type="servicio">
+          <i class="fas fa-door-open"></i>
+          <div>
+            <p class="shift-role">Diaconado y Recepción</p>
+            <p class="shift-person">${eq.diaconado} · ${eq.recepcion}</p>
+          </div>
+        </div>
+        <div class="shift-item" data-type="sabado">
+          <i class="fas fa-users"></i>
+          <div>
+            <p class="shift-role">Programa de la Tarde</p>
+            <p class="shift-person">${eq.jovenes}</p>
+          </div>
+        </div>
+      </div>
+    `;
+    contenedor.appendChild(card);
+  });
+
+  // Tarjeta fija de actividades semanales (Miércoles de Oración y Dorcas)
+  const cardSemana = document.createElement('article');
+  cardSemana.className = 'card day-card';
+  cardSemana.dataset.category = 'semana';
+  cardSemana.innerHTML = `
+    <div class="date-badge">
+      <div>
+        <p class="date-day">Todas las</p>
+        <p class="date-num" style="font-size:1.65rem">Semanas</p>
+      </div>
+      <span class="date-tag">Templo</span>
+    </div>
+    <div class="shifts-grid">
+      <div class="shift-item">
+        <i class="fas fa-scissors"></i>
+        <div>
+          <p class="shift-role">Martes · 16:00 hrs</p>
+          <p class="shift-person">Ministerio Dorcas (Sala Multiuso)</p>
+        </div>
+      </div>
+      <div class="shift-item">
+        <i class="fas fa-hands-praying"></i>
+        <div>
+          <p class="shift-role">Miércoles · 18:30 hrs</p>
+          <p class="shift-person">Culto de Oración (Ancianato y Oración)</p>
+        </div>
+      </div>
+    </div>
+  `;
+  contenedor.appendChild(cardSemana);
+
+  // Lógica de filtros
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      document.querySelectorAll('.day-card').forEach(card => {
+        const cats = card.dataset.category || '';
+        const visible = filter === 'all' || cats.includes(filter);
+        card.style.display = visible ? '' : 'none';
+
+        // Resaltar o filtrar sub-ítems cuando se selecciona "servicio"
+        card.querySelectorAll('.shift-item[data-type]').forEach(item => {
+          if (filter === 'servicio') {
+            item.style.opacity = item.dataset.type === 'servicio' ? '1' : '0.35';
+          } else {
+            item.style.opacity = '1';
+          }
+        });
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
