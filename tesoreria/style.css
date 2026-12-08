@@ -144,3 +144,7 @@ h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--primary); display: fle
     .smart-grid { grid-template-columns: 1fr; }
     .toast { min-width: 200px; width: calc(100% - 40px); left: 20px; right: 20px; margin: 0 auto; }
 }
+
+img.rounded-full {
+    border-radius: 9999px !important;
+}

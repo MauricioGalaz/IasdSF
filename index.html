@@ -31,7 +31,14 @@
             theme: {
                 extend: {
                     colors: {
-                        adventist: { blue: '#00305e', gold: '#fec325', accent: '#004a87', oro: '#a6893e' }
+                        adventist: {
+                            blue: '#00305e',
+                            dark: '#001529',
+                            surface: '#f1f5f9',
+                            gold: '#fec325',
+                            accent: '#004a87',
+                            oro: '#a6893e'
+                        }
                     }
                 }
             }
@@ -57,7 +64,6 @@
             overflow: hidden;
         }
 
-        /* Solo se aplica el brillo a los elementos que sean botones o enlaces */
         a.shimmer-effect::after,
         button.shimmer-effect::after {
             content: '';
@@ -72,20 +78,11 @@
         }
 
         @keyframes shine-slow {
-            0% {
-                left: -150%;
-            }
-
-            20% {
-                left: 250%;
-            }
-
-            100% {
-                left: 250%;
-            }
+            0% { left: -150%; }
+            20% { left: 250%; }
+            100% { left: 250%; }
         }
 
-        /* Eliminado el shimmer de secciones, imágenes y tarjetas */
         .reveal,
         section,
         img,
@@ -117,9 +114,7 @@
         }
 
         nav {
-            min-height: 80px;
-            padding-top: 0.5rem;
-            padding-bottom: 0.5rem;
+            min-height: 76px;
         }
 
         /* EFECTO DE BRILLO PARA EL BOTÓN DE CUMPLEAÑOS */
@@ -138,17 +133,9 @@
         }
 
         @keyframes shine-birthday {
-            0% {
-                left: -100%;
-            }
-
-            10% {
-                left: 150%;
-            }
-
-            100% {
-                left: 150%;
-            }
+            0% { left: -100%; }
+            10% { left: 150%; }
+            100% { left: 150%; }
         }
 
         /* SCROLL HORIZONTAL PARA MINISTERIOS */
@@ -177,13 +164,8 @@
         }
 
         @keyframes countdown {
-            from {
-                width: 100%;
-            }
-
-            to {
-                width: 0%;
-            }
+            from { width: 100%; }
+            to { width: 0%; }
         }
 
         .reveal {
@@ -216,17 +198,9 @@
         }
 
         @keyframes pulse-gold {
-            20% {
-                box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.7);
-            }
-
-            70% {
-                box-shadow: 0 0 0 15px rgba(180, 83, 9, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(180, 83, 9, 0);
-            }
+            20% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(180, 83, 9, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
         }
 
         .text-adventist-oro {
@@ -235,34 +209,6 @@
 
         .bg-adventist-oro {
             background-color: #b45309;
-        }
-
-        .ken-burns {
-            animation: kenburns 8s ease-out infinite alternate;
-        }
-
-        @keyframes kenburns {
-            0% {
-                transform: scale(1);
-            }
-
-            100% {
-                transform: scale(1.1);
-            }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.8s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
         }
 
         #invitacion-central,
@@ -280,97 +226,45 @@
             visibility: visible;
         }
 
-        #accion-gracias {
-            opacity: 1 !important;
-            transform: none !important;
-            display: block !important;
-        }
-
-        #carrusel-accion {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: opacity 1s ease-in-out;
-        }
-
-        #accion-gracias.active {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-
-        .-mt-10 {
-            margin-top: -2.5rem;
-        }
-
-        .hover\:-translate-y-2:hover {
-            transform: translateY(-0.5rem);
-        }
-
-        .object-cover {
-            object-fit: cover;
-            object-position: center;
-        }
-
         @keyframes pulse-soft {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.8;
-            }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
         }
 
         .text-pink-600 {
             animation: pulse-soft 6s infinite;
         }
 
+        /* MARQUESINA CORREGIDA SIN ESPACIOS VACÍOS */
         .marquee-wrapper {
-            background: #00305e;
+            background: #002244;
             color: #fec325;
-            padding: 10px 0;
+            height: 38px;
             overflow: hidden;
             white-space: nowrap;
             border-bottom: 2px solid #fec325;
-            border-top: 2px solid #fec325;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            width: 100%;
         }
 
         .marquee-text {
             display: inline-block;
-            animation: scroll-text 36s linear infinite;
-            font-family: 'Montserrat';
-            font-weight: 600;
+            padding-left: 100%;
+            animation: scroll-text 34s linear infinite;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
+        }
+
+        .marquee-wrapper:hover .marquee-text {
+            animation-play-state: paused;
         }
 
         @keyframes scroll-text {
-            0% {
-                transform: translateX(100%);
-            }
-
-            100% {
-                transform: translateX(-100%);
-            }
-        }
-
-        #app-header {
-            position: sticky;
-            top: 0;
-            z-index: 2000;
-            background: #00305e;
-        }
-
-        #fixed-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1100;
-            transform: translateZ(0);
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
         }
 
         #contenedor-mensajes-slide p {
@@ -394,17 +288,8 @@
             justify-content: center;
         }
 
-        .qr-container img {
-            filter: drop-shadow(0 8px 8px rgba(0, 48, 94, 0.1));
-        }
-
         #banner-cumple-hoy {
             height: auto !important;
-        }
-
-        .hero-pattern {
-            margin-top: -1px;
-            background-attachment: fixed;
         }
 
         /* NUEVA SECCIÓN DE MINISTERIOS (MEJORADA PREMIUM) */
@@ -457,26 +342,13 @@
             animation: shine-auto 4s infinite ease-in-out;
         }
 
-        .ministerio-card:nth-child(2n)::after {
-            animation-delay: 1s;
-        }
-
-        .ministerio-card:nth-child(3n)::after {
-            animation-delay: 2s;
-        }
+        .ministerio-card:nth-child(2n)::after { animation-delay: 1s; }
+        .ministerio-card:nth-child(3n)::after { animation-delay: 2s; }
 
         @keyframes shine-auto {
-            0% {
-                left: -150%;
-            }
-
-            20% {
-                left: 150%;
-            }
-
-            100% {
-                left: 150%;
-            }
+            0% { left: -150%; }
+            20% { left: 150%; }
+            100% { left: 150%; }
         }
 
         .card-overlay {
@@ -531,32 +403,32 @@
         }
 
         @keyframes countdown-jesus {
-            from {
-                width: 100%;
-            }
-
-            to {
-                width: 0%;
-            }
+            from { width: 100%; }
+            to { width: 0%; }
         }
 
         #scrollContainer img {
             min-width: 112px;
             min-height: 112px;
         }
+
+        img.rounded-full {
+    border-radius: 9999px !important;
+}
     </style>
 </head>
 
 <body class="font-sans text-gray-700">
 
-    <div id="banner-cumple-hoy" class="hidden animate__animated animate__backInDown relative z-[100] mb-4 w-full">
-        <div class="bg-[#fec325] p-[2px] shadow-lg rounded-2xl overflow-hidden mx-2 sm:mx-0">
+    <!-- BANNER CUMPLEAÑOS / SÁBADO -->
+    <div id="banner-cumple-hoy" class="hidden animate__animated animate__backInDown relative z-[100] w-full">
+        <div class="bg-[#fec325] p-[2px] shadow-lg overflow-hidden">
             <div
                 class="bg-[#00305e] py-4 px-4 sm:px-6 flex items-center justify-between flex-wrap sm:flex-nowrap gap-2">
                 <div class="flex items-center space-x-2 sm:space-x-4 max-w-[70%]">
                     <div class="text-2xl animate-bounce">🎂</div>
                     <div class="overflow-hidden">
-                        <p class="text-white font-black uppercase text-[10px] leading-none mb-1 truncate">¡Paramount
+                        <p class="text-white font-black uppercase text-[10px] leading-none mb-1 truncate">¡Grandes
                             Bendiciones en tu día!</p>
                         <p id="nombre-cumple"
                             class="text-[#fec325] font-black uppercase text-xs sm:text-base leading-tight break-words whitespace-normal">
@@ -582,6 +454,7 @@
         </div>
     </div>
 
+    <!-- MODAL MENSAJE CUMPLEAÑOS -->
     <div id="modalMensaje"
         class="hidden fixed inset-0 bg-black/80 z-[9999] flex items-center justify-center p-4 backdrop-blur-sm">
         <div
@@ -624,495 +497,574 @@
         </div>
     </div>
 
-    <div class="min-h-screen flex flex-col">
-        <header id="app-header" class="sticky top-0 z-[3000]">
-            <div class="marquee-wrapper h-[44px] w-full bg-adventist-blue text-white overflow-hidden flex items-center">
-                <div class="marquee-text whitespace-nowrap px-4 text-[10px] sm:text-sm">
-                    ¡ Bienvenidos a la IASD San Francisco de Limache ! • Próximo Sábado 03 de Octubre 2026 - Escuela
-                    Sabática 9:30 hrs. • Culto de Adoración 11:00 hrs.• • Al terminar Culto de Adoración - !! Madres de
-                    Rodillas Hijos de pie !! •
-                </div>
+    <!-- MARQUESINA + NAVEGACIÓN UNIFICADA Y STICKY (SIN HUECO BLANCO) -->
+    <div id="top-bar" class="sticky top-0 z-[300] w-full shadow-lg">
+        <div class="marquee-wrapper">
+            <div class="marquee-text text-[11px] sm:text-xs">
+                ¡ Bienvenidos a la IASD San Francisco de Limache ! • Próximo <span id="fecha-marquee" class="text-white underline decoration-[#fec325]">Sábado</span>
+                - Escuela Sabática 9:30 hrs. • Culto de Adoración 11:00 hrs. • Al terminar Culto de Adoración - ¡¡ Madres de Rodillas, Hijos de pie !! •
             </div>
+        </div>
 
-            <nav class="bg-adventist-blue text-white shadow-lg w-full sticky top-0 z-[300]">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-3 flex justify-between items-center">
+        <nav class="bg-adventist-blue text-white w-full">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-2.5 flex justify-between items-center">
 
-                    <div class="flex items-center gap-2 sm:gap-4 max-w-[75%] sm:max-w-none">
-                        <a href="index.html" class="flex items-center space-x-2 sm:space-x-4 group overflow-hidden">
-                            <div
-                                class="h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 bg-white rounded-full overflow-hidden border-2 sm:border-4 border-[#fec325] shadow-[0_0_20px_rgba(254,195,37,0.5)] flex items-center justify-center transition-transform group-hover:scale-110 flex-shrink-0">
-                                <img src="imagenes/logo.jpg" class="h-full w-full object-cover">
-                            </div>
-                            <span
-                                class="font-heading font-black text-[9px] sm:text-[11px] md:text-sm leading-tight uppercase tracking-wider md:tracking-[0.2em] text-white break-words whitespace-normal">
-                                IASD <br> San Francisco<br>
-                                <span class="text-[#fec325]">Limache</span>
-                            </span>
-                        </a>
-
-                        <div class="hidden sm:flex items-center gap-2 ml-4">
-                            <a href="transmisiones.html"
-                                class="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse border border-white/20">
-                                <i class="fas fa-circle text-[6px]"></i> En Vivo
-                            </a>
-                            <button onclick="abrirHimnario()"
-                                class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-lg transition-transform active:scale-95">
-                                <i class="fas fa-book-open text-[8px]"></i> Himnario
-                            </button>
-                            <button onclick="abrirModalDoxo()"
-                                class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse border border-white/20">
-                                <i class="fas fa-music text-[8px]"></i> Doxología
-                            </button>
-                            <a href="GTEEN/puesta _de_sol/recepcionsabado.html" target="_blank"
-                                class="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-lg transition-transform active:scale-95 shimmer-effect">
-                                <i class="fas fa-sun text-[10px]"></i> Recepción Sábado
-                            </a>
+                <div class="flex items-center gap-2 sm:gap-4 max-w-[75%] sm:max-w-none">
+                    <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 group overflow-hidden">
+                        <div
+                            class="h-11 w-11 sm:h-14 sm:w-14 md:h-16 md:w-16 bg-white rounded-full overflow-hidden border-2 sm:border-[3px] border-[#fec325] shadow-[0_0_20px_rgba(254,195,37,0.45)] flex items-center justify-center transition-transform group-hover:scale-105 flex-shrink-0">
+                            <img src="imagenes/logo.jpg" class="h-full w-full object-cover" alt="Logo IASD Limache">
                         </div>
-                    </div>
-
-                    <div class="hidden lg:flex items-center space-x-6 font-bold text-[11px] uppercase tracking-wide">
-                        <a href="#inicio" class="hover:text-adventist-gold">Inicio</a>
-                        <a href="contactoaviso.html" class="hover:text-adventist-gold">Nosotros</a>
-                        <a href="#horarios" class="hover:text-adventist-gold">Actividades</a>
-                        <a href="#ministerios" class="hover:text-adventist-gold">Ministerios</a>
-                        <a href="avisos.html"
-                            class="bg-adventist-gold text-adventist-blue px-4 py-2 rounded-full flex items-center gap-2 shadow-lg font-black shimmer-effect">
-                            <i class="fas fa-bell"></i> Avisos
-                        </a>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button onclick="abrirModalApp()"
-                            class="text-[9px] sm:text-[10px] font-bold bg-white/10 px-2 sm:px-3 py-2 rounded-lg border border-white/20 hover:bg-white/20 transition whitespace-nowrap">
-                            📱 APP
-                        </button>
-                        <button id="menu-button" class="lg:hidden p-2 text-xl">
-                            <i class="fas fa-bars"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="mobile-menu"
-                    class="hidden bg-adventist-blue border-t border-white/10 p-6 flex flex-col gap-4 text-xs font-bold uppercase">
-                    <a href="#inicio">Inicio</a>
-                    <a href="transmisiones.html" class="text-red-500">En Vivo Ahora</a>
-                    <button onclick="abrirHimnario()" class="text-left text-emerald-400 flex items-center gap-2">
-                        <i class="fas fa-book-open"></i> Himnario Oficial
-                    </button>
-                    <button onclick="abrirModalDoxo()" class="text-left text-blue-400 flex items-center gap-2">
-                        <i class="fas fa-music"></i> Doxología (Con Clave)
-                    </button>
-                    <a href="GTEEN/puesta _de_sol/recepcionsabado.html"
-                        class="text-amber-400 flex items-center gap-2 shimmer-effect w-fit">
-                        <i class="fas fa-sun"></i> Libro: Puesta de Sol
+                        <span
+                            class="font-heading font-black text-[9px] sm:text-[11px] md:text-xs leading-tight uppercase tracking-wider text-white break-words whitespace-normal">
+                            IASD <br> San Francisco<br>
+                            <span class="text-[#fec325]">Limache</span>
+                        </span>
                     </a>
-                    <div class="w-full h-px bg-white/20 my-1"></div>
-                    <a href="contactoaviso.html">Nosotros</a>
-                    <a href="#horarios">Actividades</a>
-                    <a href="#ministerios">Ministerios</a>
-                    <a href="avisos.html" class="text-adventist-gold italic">Avisos Importantes</a>
-                </div>
-            </nav>
 
-            <div id="banner-cumple-hoy-2" class="hidden animate__animated animate__backInDown relative z-[200]">
-                <div class="bg-[#fec325] p-[2px] shadow-lg">
-                    <div class="bg-[#00305e] py-4 px-4 sm:px-6 flex items-center justify-between">
-                        <div class="flex items-center space-x-2 sm:space-x-4">
-                            <div class="text-2xl animate-bounce">🎂</div>
-                            <div>
-                                <p class="text-white font-black uppercase text-[10px] leading-none mb-1">¡Bendiciones!
-                                </p>
-                                <p id="nombre-cumple-2"
-                                    class="text-[#fec325] font-black uppercase text-sm sm:text-base leading-none truncate max-w-[120px] sm:max-w-full">
-                                    ...</p>
-                            </div>
-                        </div>
-                        <button onclick="abrirModalMensaje()"
-                            class="bg-[#fec325] text-[#00305e] font-black text-[9px] sm:text-[10px] px-2 sm:px-3 py-2 rounded shadow-lg">FELICITAR
-                            ✨</button>
-                        <button onclick="document.getElementById('banner-cumple-hoy-2').classList.add('hidden')"
-                            class="text-white text-xl ml-2">&times;</button>
+                    <div class="hidden sm:flex items-center gap-2 ml-3">
+                        <a href="transmisiones.html"
+                            class="flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse border border-white/20">
+                            <i class="fas fa-circle text-[6px]"></i> En Vivo
+                        </a>
+                        <button onclick="abrirHimnario()"
+                            class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-lg transition-transform active:scale-95">
+                            <i class="fas fa-book-open text-[9px]"></i> Himnario
+                        </button>
+                        <button onclick="abrirModalDoxo()"
+                            class="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20">
+                            <i class="fas fa-music text-[9px]"></i> Doxología
+                        </button>
+                        <a href="GTEEN/puesta _de_sol/recepcionsabado.html" target="_blank"
+                            class="flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 shadow-lg transition-transform active:scale-95 shimmer-effect">
+                            <i class="fas fa-sun text-[10px]"></i> Recepción Sábado
+                        </a>
                     </div>
-                    <div class="bg-white/90 py-1 h-8 flex items-center justify-center">
-                        <div id="contenedor-mensajes-slide-2" class="w-full text-center px-2">
-                            <p class="text-[#00305e] text-[9px] font-bold italic truncate">Cargando bendiciones...</p>
-                        </div>
-                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-5 font-bold text-[11px] uppercase tracking-wide">
+                    <a href="#inicio" class="hover:text-adventist-gold">Inicio</a>
+                    <a href="contactoaviso.html" class="hover:text-adventist-gold">Nosotros</a>
+                    <a href="#horarios" class="hover:text-adventist-gold">Actividades</a>
+                    <a href="#ministerios" class="hover:text-adventist-gold">Ministerios</a>
+                    <a href="avisos.html"
+                        class="bg-adventist-gold text-adventist-blue px-4 py-2 rounded-full flex items-center gap-2 shadow-lg font-black shimmer-effect">
+                        <i class="fas fa-bell"></i> Avisos
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="abrirModalApp()"
+                        class="text-[9px] sm:text-[10px] font-bold bg-white/10 px-2.5 py-2 rounded-lg border border-white/20 hover:bg-white/20 transition whitespace-nowrap">
+                        📱 APP
+                    </button>
+                    <button id="menu-button" class="lg:hidden p-2 text-xl" aria-label="Abrir menú">
+                        <i class="fas fa-bars"></i>
+                    </button>
                 </div>
             </div>
 
-            <header id="inicio"
-                class="hero-bg min-h-screen flex items-center justify-center text-center px-4 pt-10 pb-10">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-white flex flex-col items-center">
-                    <h1
-                        class="font-heading text-4xl sm:text-5xl md:text-7xl font-black mb-8 sm:mb-10 leading-tight animate__animated animate__fadeIn break-words max-w-4xl mx-auto">
-                        UNA FAMILIA DE ESPERANZA
-                    </h1>
+            <div id="mobile-menu"
+                class="hidden bg-adventist-blue border-t border-white/10 p-6 flex flex-col gap-4 text-xs font-bold uppercase">
+                <a href="#inicio">Inicio</a>
+                <a href="transmisiones.html" class="text-red-400">En Vivo Ahora</a>
+                <button onclick="abrirHimnario()" class="text-left text-emerald-400 flex items-center gap-2">
+                    <i class="fas fa-book-open"></i> Himnario Oficial
+                </button>
+                <button onclick="abrirModalDoxo()" class="text-left text-blue-300 flex items-center gap-2">
+                    <i class="fas fa-music"></i> Doxología (Con Clave)
+                </button>
+                <a href="GTEEN/puesta _de_sol/recepcionsabado.html"
+                    class="text-amber-400 flex items-center gap-2 shimmer-effect w-fit">
+                    <i class="fas fa-sun"></i> Libro: Puesta de Sol
+                </a>
+                <div class="w-full h-px bg-white/20 my-1"></div>
+                <a href="contactoaviso.html">Nosotros</a>
+                <a href="#horarios">Actividades</a>
+                <a href="#ministerios">Ministerios</a>
+                <a href="avisos.html" class="text-adventist-gold italic">Avisos Importantes</a>
+            </div>
+        </nav>
+    </div>
 
-                    <div class="max-w-4xl mx-auto px-2 sm:px-6 w-full">
-                        <div class="flex justify-center w-full mb-6 sm:mb-8">
-                            <a href="registro.html" target="_blank"
-                                class="btn-cumpleaños group relative flex items-center justify-center px-4 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-adventist-oro to-yellow-500 text-white rounded-full shadow-xl hover:shadow-yellow-500/50 transition-all duration-300 transform hover:-translate-y-1 active:scale-95 w-full sm:w-auto">
+    <!-- HERO PRINCIPAL -->
+    <header id="inicio" class="hero-bg min-h-[88vh] flex items-center justify-center text-center px-4 py-14">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-white flex flex-col items-center">
+            <h1
+                class="font-heading text-4xl sm:text-5xl md:text-7xl font-black mb-8 sm:mb-10 leading-tight animate__animated animate__fadeIn break-words max-w-4xl mx-auto">
+                UNA FAMILIA DE ESPERANZA
+            </h1>
 
-                                <i class="fas fa-birthday-cake mr-3 text-lg sm:text-xl group-hover:animate-bounce"></i>
+            <div class="max-w-4xl mx-auto px-2 sm:px-6 w-full">
+                <div class="flex justify-center w-full mb-6 sm:mb-8">
+                    <a href="registro.html" target="_blank"
+                        class="btn-cumpleaños group relative flex items-center justify-center px-4 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-adventist-oro to-yellow-500 text-white rounded-full shadow-xl hover:shadow-yellow-500/50 transition-all duration-300 transform hover:-translate-y-1 active:scale-95 w-full sm:w-auto">
 
-                                <div class="text-left">
-                                    <p class="text-[9px] sm:text-[10px] font-black uppercase leading-none opacity-80">
-                                        Registro de</p>
-                                    <p class="text-base sm:text-lg font-bold uppercase tracking-tighter">CUMPLEAÑOS</p>
-                                </div>
+                        <i class="fas fa-birthday-cake mr-3 text-lg sm:text-xl group-hover:animate-bounce"></i>
 
-                                <i
-                                    class="fas fa-arrow-right ml-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all"></i>
-
-                                <div class="absolute inset-0 rounded-full overflow-hidden">
-                                    <div class="shine-effect"></div>
-                                </div>
-                            </a>
+                        <div class="text-left">
+                            <p class="text-[9px] sm:text-[10px] font-black uppercase leading-none opacity-80">
+                                Registro de</p>
+                            <p class="text-base sm:text-lg font-bold uppercase tracking-tighter">CUMPLEAÑOS</p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <a href="ORACION/index.html"
-                                class="shimmer-effect bg-white text-adventist-blue px-4 sm:px-8 py-4 sm:py-5 rounded-[2rem] sm:rounded-[2.5rem] font-black text-[10px] sm:text-xs uppercase shadow-2xl transition transform hover:scale-105 flex items-center justify-center gap-2 sm:gap-3 break-words text-center">
-                                <i class="fas fa-praying-hands text-lg sm:text-xl"></i> Oración Intercesora
-                            </a>
-                            <a href="estudio-biblico.html"
-                                class="shimmer-effect bg-adventist-gold text-adventist-blue px-4 sm:px-8 py-4 sm:py-5 rounded-[2rem] sm:rounded-[2.5rem] font-black text-[10px] sm:text-xs uppercase shadow-2xl transition transform hover:scale-105 flex items-center justify-center gap-2 sm:gap-3 break-words text-center">
-                                <i class="fas fa-book-open text-lg sm:text-xl"></i> Estudios Bíblicos
-                            </a>
+                        <i
+                            class="fas fa-arrow-right ml-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all"></i>
+
+                        <div class="absolute inset-0 rounded-full overflow-hidden">
+                            <div class="shine-effect"></div>
                         </div>
-                    </div>
+                    </a>
                 </div>
-            </header>
-        </header>
 
-        <main class="w-full flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="ORACION/index.html"
+                        class="shimmer-effect bg-white text-adventist-blue px-4 sm:px-8 py-4 sm:py-5 rounded-[2rem] sm:rounded-[2.5rem] font-black text-[10px] sm:text-xs uppercase shadow-2xl transition transform hover:scale-105 flex items-center justify-center gap-2 sm:gap-3 break-words text-center">
+                        <i class="fas fa-praying-hands text-lg sm:text-xl"></i> Oración Intercesora
+                    </a>
+                    <a href="estudio-biblico.html"
+                        class="shimmer-effect bg-adventist-gold text-adventist-blue px-4 sm:px-8 py-4 sm:py-5 rounded-[2rem] sm:rounded-[2.5rem] font-black text-[10px] sm:text-xs uppercase shadow-2xl transition transform hover:scale-105 flex items-center justify-center gap-2 sm:gap-3 break-words text-center">
+                        <i class="fas fa-book-open text-lg sm:text-xl"></i> Estudios Bíblicos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
 
-            <section class="py-12 bg-white reveal">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+    <main class="w-full flex-grow">
+
+        <!-- INVITACIÓN SABÁTICA -->
+        <section class="py-12 bg-white reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div
+                    class="bg-adventist-blue rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-8 text-center text-white shadow-2xl shimmer-effect">
+                    <h2 class="font-heading font-black text-xl sm:text-2xl md:text-4xl uppercase italic mb-4">
+                        Invitación para cada Sábado</h2>
+                    <p class="text-sm sm:text-lg italic text-blue-100 mb-6 break-words">"Vengan a mí todos ustedes
+                        que están cansados y agobiados..."</p>
                     <div
-                        class="bg-adventist-blue rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-8 text-center text-white shadow-2xl shimmer-effect">
-                        <h2 class="font-heading font-black text-xl sm:text-2xl md:text-4xl uppercase italic mb-4">
-                            Invitación para cada Sábado</h2>
-                        <p class="text-sm sm:text-lg italic text-blue-100 mb-6 break-words">"Vengan a mí todos ustedes
-                            que están cansados y agobiados..."</p>
-                        <div
-                            class="bg-white/10 p-4 sm:p-5 rounded-2xl border border-white/20 inline-block w-full sm:w-auto">
-                            <p class="font-black text-adventist-gold text-lg sm:text-xl tracking-widest leading-none">
-                                SÁBADOS 09:30 AM</p>
-                        </div>
+                        class="bg-white/10 p-4 sm:p-5 rounded-2xl border border-white/20 inline-block w-full sm:w-auto">
+                        <p class="font-black text-adventist-gold text-lg sm:text-xl tracking-widest leading-none">
+                            SÁBADOS 09:30 AM</p>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section id="horarios" class="py-12 bg-gray-50 reveal">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-                    <div class="text-center mb-8">
-                        <h2
-                            class="text-2xl sm:text-3xl font-black text-adventist-blue uppercase italic tracking-tighter">
-                            Nuestra <span class="text-adventist-gold">Iglesia</span>
-                        </h2>
-                    </div>
-
-                    <div class="relative w-full mx-auto mb-12 group">
-                        <div class="relative overflow-hidden rounded-[2rem] sm:rounded-[3rem] shadow-2xl border-4 sm:border-8 border-white shimmer-effect cursor-zoom-in"
-                            onclick="ampliarImagen()">
-                            <img id="carousel" src="imagenes/fotos/foto1.jpg"
-                                class="w-full aspect-video object-cover transition-all duration-700 ease-in-out"
-                                style="opacity: 1; transform: scale(1);">
-                            <div
-                                class="absolute bottom-4 right-4 sm:right-6 bg-black/40 backdrop-blur-sm text-white text-[9px] px-3 py-1 rounded-full font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity">
-                                <i class="fas fa-search-plus mr-1"></i> Click para ampliar
-                            </div>
-                        </div>
-
-                        <button onclick="pasarFoto(-1)"
-                            class="absolute left-0 sm:left-4 top-1/2 -translate-y-1/2 bg-adventist-blue/60 hover:bg-adventist-blue text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full backdrop-blur-sm transition-all opacity-80 sm:opacity-0 group-hover:opacity-100 flex items-center justify-center z-10">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button onclick="pasarFoto(1)"
-                            class="absolute right-0 sm:right-4 top-1/2 -translate-y-1/2 bg-adventist-blue/60 hover:bg-adventist-blue text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full backdrop-blur-sm transition-all opacity-80 sm:opacity-0 group-hover:opacity-100 flex items-center justify-center z-10">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-                        <div
-                            class="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border-t-8 border-adventist-blue text-center shadow-md">
-                            <i class="fas fa-sun text-adventist-gold text-3xl sm:text-4xl mb-4"></i>
-                            <h3 class="font-black uppercase text-xs sm:text-sm mb-2 italic">Sábado Mañana</h3>
-                            <p class="font-bold text-sm sm:text-base">09:30 AM — Esc. Sabática</p>
-                        </div>
-                        <div
-                            class="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border-t-8 border-adventist-oro text-center shadow-md">
-                            <i class="fas fa-users text-adventist-blue text-3xl sm:text-4xl mb-4"></i>
-                            <h3 class="font-black uppercase text-xs sm:text-sm mb-2 italic">Sábado Tarde</h3>
-                            <p class="font-bold text-sm sm:text-base">16:00 PM — Oración Intercesora</p>
-                        </div>
-                        <div
-                            class="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border-t-8 border-adventist-blue text-center shadow-md">
-                            <i class="fas fa-moon text-adventist-gold text-3xl sm:text-4xl mb-4"></i>
-                            <h3 class="font-black uppercase text-xs sm:text-sm mb-2 italic">Miércoles</h3>
-                            <p class="font-bold text-sm sm:text-base">18:30 PM — Culto de Oración</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="ministerios" class="py-16 bg-gray-50 overflow-hidden">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl mb-10 text-center">
-                    <h2
-                        class="text-2xl sm:text-3xl md:text-4xl font-heading font-black text-adventist-blue uppercase italic inline-block border-b-4 border-adventist-gold pb-2 tracking-tight break-words">
-                        Nuestros Ministerios
+        <!-- NUESTRA IGLESIA Y HORARIOS -->
+        <section id="horarios" class="py-12 bg-gray-50 reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-black text-adventist-blue uppercase italic tracking-tighter">
+                        Nuestra <span class="text-adventist-gold">Iglesia</span>
                     </h2>
                 </div>
 
-                <div class="relative group w-full mx-auto container px-4 sm:px-6 lg:px-8 max-w-6xl">
-                    <button onclick="scrollMinisterios(-350)"
-                        class="absolute left-2 sm:left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 bg-white/90 text-adventist-blue p-3 sm:p-4 rounded-full shadow-lg hover:bg-adventist-gold hover:scale-110 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 flex items-center justify-center border border-gray-100">
-                        <i class="fas fa-chevron-left text-xl"></i>
-                    </button>
-
-                    <div id="scrollContainer"
-                        class="flex overflow-x-auto gap-4 sm:gap-5 pb-12 no-scrollbar scroll-smooth snap-x">
-                        <a href="Departamentos/jovenes.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/ja.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Jóvenes</h3>
-                                <div class="card-icon"><i class="fas fa-users"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/mujer.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/mujer.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Min. Mujer</h3>
-                                <div class="card-icon"><i class="fas fa-female"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/salud.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/salud.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Salud</h3>
-                                <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/infantil.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/infantil.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Infantil</h3>
-                                <div class="card-icon"><i class="fas fa-child"></i></div>
-                            </div>
-                        </a>
-                        <a href="GTEEN/index.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/gteen.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Adolescentes</h3>
-                                <div class="card-icon"><i class="fas fa-child"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/aventureros.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/avent.png">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Aventureros</h3>
-                                <div class="card-icon"><i class="fas fa-hiking"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/Mayordomia.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/mayor.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Mayordomía</h3>
-                                <div class="card-icon"><i class="fas fa-hand-holding-usd"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/Diaconos.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/diacono.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Diáconos</h3>
-                                <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/escuela-sabatica.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/sabatica.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Esc. Sabática</h3>
-                                <div class="card-icon"><i class="fas fa-book-open"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/personal.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/personal.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Min. Personal</h3>
-                                <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/asa.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/asa.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">ASA</h3>
-                                <div class="card-icon"><i class="fas fa-box-open"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/publicaciones.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/publicaciones.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Publicaciones</h3>
-                                <div class="card-icon"><i class="fas fa-atlas"></i></div>
-                            </div>
-                        </a>
-                        <a href="Departamentos/Dorcas.html" class="ministerio-card shimmer-auto snap-center">
-                            <img src="imagenes/dorcas.jpg">
-                            <div class="card-overlay">
-                                <h3 class="card-title">Dorcas</h3>
-                                <div class="card-icon"><i class="fas fa-mitten"></i></div>
-                            </div>
-                        </a>
+                <div class="relative w-full mx-auto mb-12 group">
+                    <div class="relative overflow-hidden rounded-[2rem] sm:rounded-[3rem] shadow-2xl border-4 sm:border-8 border-white shimmer-effect cursor-zoom-in"
+                        onclick="ampliarImagen()">
+                        <img id="carousel" src="imagenes/fotos/foto1.jpg"
+                            class="w-full aspect-video object-cover transition-all duration-700 ease-in-out"
+                            style="opacity: 1; transform: scale(1);" alt="Galería Iglesia">
+                        <div
+                            class="absolute bottom-4 right-4 sm:right-6 bg-black/40 backdrop-blur-sm text-white text-[9px] px-3 py-1 rounded-full font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-search-plus mr-1"></i> Click para ampliar
+                        </div>
                     </div>
 
-                    <button onclick="scrollMinisterios(350)"
-                        class="absolute right-2 sm:right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 bg-white/90 text-adventist-blue p-3 sm:p-4 rounded-full shadow-lg hover:bg-adventist-gold hover:scale-110 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 flex items-center justify-center border border-gray-100">
-                        <i class="fas fa-chevron-right text-xl"></i>
+                    <button onclick="pasarFoto(-1)"
+                        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-adventist-blue/60 hover:bg-adventist-blue text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full backdrop-blur-sm transition-all opacity-80 sm:opacity-0 group-hover:opacity-100 flex items-center justify-center z-10">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button onclick="pasarFoto(1)"
+                        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-adventist-blue/60 hover:bg-adventist-blue text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full backdrop-blur-sm transition-all opacity-80 sm:opacity-0 group-hover:opacity-100 flex items-center justify-center z-10">
+                        <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
-            </section>
 
-            <section id="escuela-vacaciones" class="py-12 sm:py-16 bg-white reveal">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
                     <div
-                        class="bg-gray-100 p-4 sm:p-6 md:p-8 rounded-[2rem] sm:rounded-[3.5rem] shadow-xl border border-gray-200">
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-                            <div
-                                class="hidden lg:block relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-lg group h-[400px]">
-                                <img src="imagenes/accion/ecv1.jpeg"
-                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                    alt="ECV Foto 1">
-                            </div>
-                            <div
-                                class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-lg group h-[250px] sm:h-[300px] md:h-auto lg:h-[400px]">
-                                <img src="imagenes/accion/ecv2.jpeg"
-                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                    alt="ECV Foto 2">
-                            </div>
-                            <div
-                                class="lg:col-span-1 bg-slate-900 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-center text-center text-white shadow-2xl relative overflow-hidden">
-                                <span
-                                    class="text-[#fec325] font-black text-[9px] uppercase mb-3 tracking-[0.2em] sm:tracking-[0.3em] block break-words">Aventuras
-                                    en el Desierto</span>
-                                <h3
-                                    class="text-2xl sm:text-3xl font-black mb-4 uppercase italic leading-tight break-words">
-                                    Escuela Cristiana <br><span class="text-[#fec325]">de Vacaciones 2026</span>
-                                </h3>
-                                <p class="text-slate-400 mb-6 italic text-xs leading-relaxed break-words">
-                                    Revive los momentos de nuestra escuela cristiana de vacaciones 2026, compartiendo la
-                                    fe con alegría.
-                                </p>
-                                <button onclick="playFullVideo()"
-                                    class="bg-[#fec325] text-[#00305e] px-4 sm:px-6 py-3 sm:py-4 rounded-full font-black text-[9px] sm:text-[10px] uppercase shadow-xl hover:scale-105 active:scale-95 transition-all tracking-widest flex items-center justify-center gap-2 w-full break-words">
-                                    <i class="fas fa-play-circle text-lg"></i> REPRODUCIR VIDEO LEMA
-                                </button>
-                            </div>
-                            <div
-                                class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-lg group h-[250px] sm:h-[300px] md:h-auto lg:h-[400px]">
-                                <img src="imagenes/accion/ecv3.jpeg"
-                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                    alt="ECV Foto 3">
-                            </div>
+                        class="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border-t-8 border-adventist-blue text-center shadow-md">
+                        <i class="fas fa-sun text-adventist-gold text-3xl sm:text-4xl mb-4"></i>
+                        <h3 class="font-black uppercase text-xs sm:text-sm mb-2 italic">Sábado Mañana</h3>
+                        <p class="font-bold text-sm sm:text-base">09:30 AM — Esc. Sabática</p>
+                    </div>
+                    <div
+                        class="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border-t-8 border-adventist-oro text-center shadow-md">
+                        <i class="fas fa-users text-adventist-blue text-3xl sm:text-4xl mb-4"></i>
+                        <h3 class="font-black uppercase text-xs sm:text-sm mb-2 italic">Sábado Tarde</h3>
+                        <p class="font-bold text-sm sm:text-base">16:00 PM — Oración Intercesora</p>
+                    </div>
+                    <div
+                        class="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border-t-8 border-adventist-blue text-center shadow-md">
+                        <i class="fas fa-moon text-adventist-gold text-3xl sm:text-4xl mb-4"></i>
+                        <h3 class="font-black uppercase text-xs sm:text-sm mb-2 italic">Miércoles</h3>
+                        <p class="font-bold text-sm sm:text-base">18:30 PM — Culto de Oración</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUESTROS MINISTERIOS -->
+        <section id="ministerios" class="py-16 bg-gray-50 overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl mb-10 text-center">
+                <h2
+                    class="text-2xl sm:text-3xl md:text-4xl font-heading font-black text-adventist-blue uppercase italic inline-block border-b-4 border-adventist-gold pb-2 tracking-tight break-words">
+                    Nuestros Ministerios
+                </h2>
+            </div>
+
+            <div class="relative group w-full mx-auto container px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <button onclick="scrollMinisterios(-350)"
+                    class="absolute left-2 sm:left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 bg-white/90 text-adventist-blue p-3 sm:p-4 rounded-full shadow-lg hover:bg-adventist-gold hover:scale-110 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 flex items-center justify-center border border-gray-100">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+
+                <div id="scrollContainer"
+                    class="flex overflow-x-auto gap-4 sm:gap-5 pb-12 no-scrollbar scroll-smooth snap-x">
+                    <a href="Departamentos/jovenes.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/ja.jpg" alt="Jóvenes">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Jóvenes</h3>
+                            <div class="card-icon"><i class="fas fa-users"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/mujer.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/mujer.jpg" alt="Ministerio de la Mujer">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Min. Mujer</h3>
+                            <div class="card-icon"><i class="fas fa-female"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/salud.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/salud.jpg" alt="Salud">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Salud</h3>
+                            <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/infantil.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/infantil.jpg" alt="Infantil">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Infantil</h3>
+                            <div class="card-icon"><i class="fas fa-child"></i></div>
+                        </div>
+                    </a>
+                    <a href="GTEEN/index.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/gteen.jpg" alt="Adolescentes">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Adolescentes</h3>
+                            <div class="card-icon"><i class="fas fa-child"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/aventureros.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/avent.png" alt="Aventureros">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Aventureros</h3>
+                            <div class="card-icon"><i class="fas fa-hiking"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/Mayordomia.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/mayor.jpg" alt="Mayordomía">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Mayordomía</h3>
+                            <div class="card-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/Diaconos.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/diacono.jpg" alt="Diáconos">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Diáconos</h3>
+                            <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/escuela-sabatica.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/sabatica.jpg" alt="Escuela Sabática">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Esc. Sabática</h3>
+                            <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/personal.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/personal.jpg" alt="Ministerio Personal">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Min. Personal</h3>
+                            <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/asa.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/asa.jpg" alt="ASA">
+                        <div class="card-overlay">
+                            <h3 class="card-title">ASA</h3>
+                            <div class="card-icon"><i class="fas fa-box-open"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/publicaciones.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/publicaciones.jpg" alt="Publicaciones">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Publicaciones</h3>
+                            <div class="card-icon"><i class="fas fa-atlas"></i></div>
+                        </div>
+                    </a>
+                    <a href="Departamentos/Dorcas.html" class="ministerio-card shimmer-auto snap-center">
+                        <img src="imagenes/dorcas.jpg" alt="Dorcas">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Dorcas</h3>
+                            <div class="card-icon"><i class="fas fa-mitten"></i></div>
+                        </div>
+                    </a>
+                </div>
+
+                <button onclick="scrollMinisterios(350)"
+                    class="absolute right-2 sm:right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 bg-white/90 text-adventist-blue p-3 sm:p-4 rounded-full shadow-lg hover:bg-adventist-gold hover:scale-110 transition-all opacity-100 md:opacity-0 group-hover:opacity-100 flex items-center justify-center border border-gray-100">
+                    <i class="fas fa-chevron-right text-xl"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ESCUELA CRISTIANA DE VACACIONES -->
+        <section id="escuela-vacaciones" class="py-12 sm:py-16 bg-white reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div
+                    class="bg-gray-100 p-4 sm:p-6 md:p-8 rounded-[2rem] sm:rounded-[3.5rem] shadow-xl border border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+                        <div
+                            class="hidden lg:block relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-lg group h-[400px]">
+                            <img src="imagenes/accion/ecv1.jpeg"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                alt="ECV Foto 1">
+                        </div>
+                        <div
+                            class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-lg group h-[250px] sm:h-[300px] md:h-auto lg:h-[400px]">
+                            <img src="imagenes/accion/ecv2.jpeg"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                alt="ECV Foto 2">
+                        </div>
+                        <div
+                            class="lg:col-span-1 bg-slate-900 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 flex flex-col justify-center text-center text-white shadow-2xl relative overflow-hidden">
+                            <span
+                                class="text-[#fec325] font-black text-[9px] uppercase mb-3 tracking-[0.2em] sm:tracking-[0.3em] block break-words">Aventuras
+                                en el Desierto</span>
+                            <h3 class="text-2xl sm:text-3xl font-black mb-4 uppercase italic leading-tight break-words">
+                                Escuela Cristiana <br><span class="text-[#fec325]">de Vacaciones 2026</span>
+                            </h3>
+                            <p class="text-slate-400 mb-6 italic text-xs leading-relaxed break-words">
+                                Revive los momentos de nuestra escuela cristiana de vacaciones 2026, compartiendo la
+                                fe con alegría.
+                            </p>
+                            <button onclick="playFullVideo()"
+                                class="bg-[#fec325] text-[#00305e] px-4 sm:px-6 py-3 sm:py-4 rounded-full font-black text-[9px] sm:text-[10px] uppercase shadow-xl hover:scale-105 active:scale-95 transition-all tracking-widest flex items-center justify-center gap-2 w-full break-words">
+                                <i class="fas fa-play-circle text-lg"></i> REPRODUCIR VIDEO LEMA
+                            </button>
+                        </div>
+                        <div
+                            class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-lg group h-[250px] sm:h-[300px] md:h-auto lg:h-[400px]">
+                            <img src="imagenes/accion/ecv3.jpeg"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                alt="ECV Foto 3">
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <header class="bg-blue-900 text-white py-12 sm:py-20 shadow-lg">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-center">
-                    <h1 class="text-2xl sm:text-4xl font-bold break-words">!!Envía tu anuncio hasta día Jueves de cada
-                        semana!!</h1>
-                    <p class="mt-4 text-lg sm:text-xl text-blue-200 break-words">Sirviendo con amor en este nuevo año
-                        2026</p>
-                    <div class="mt-8 sm:mt-10">
-                        <a href="Anuncios 2026.html"
-                            class="bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-black py-3 sm:py-4 px-6 sm:px-8 rounded-full text-sm sm:text-lg shadow-2xl transition-all transform hover:scale-110 inline-flex items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto break-words">
-                            <i class="fas fa-bullhorn animate-bounce"></i> MURO DE ANUNCIOS LÍDERES
-                        </a>
-                        <p class="text-[10px] sm:text-xs mt-3 text-blue-300 italic break-words">Acceso exclusivo para
-                            directores de departamentos</p>
-                    </div>
-                </div>
-            </header>
-
-            <div class="py-6 sm:py-12 flex justify-center w-full">
-                <!-- Contenedor Estandarizado -->
-                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl flex justify-center">
-                    <button onclick="abrirModalAncianos()"
-                        class="w-full max-w-[90%] sm:max-w-sm bg-slate-950 text-white py-5 sm:py-6 rounded-[2rem] sm:rounded-[2.5rem] flex items-center justify-center gap-3 sm:gap-4 active:scale-95 transition shadow-2xl shimmer-effect">
-                        <i class="fas fa-user-shield text-adventist-gold text-xl sm:text-2xl"></i>
-                        <span
-                            class="font-black uppercase text-[10px] sm:text-xs tracking-widest italic leading-none break-words">Acceso
-                            Ancianos</span>
-                    </button>
+        <!-- BANNER MURO DE ANUNCIOS LÍDERES -->
+        <section class="bg-blue-900 text-white py-12 sm:py-16 shadow-lg">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-center">
+                <h2 class="text-2xl sm:text-4xl font-bold break-words">¡¡Envía tu anuncio hasta día Jueves de cada
+                    semana!!</h2>
+                <p class="mt-3 text-base sm:text-xl text-blue-200 break-words">Sirviendo con amor en este nuevo año
+                    2026</p>
+                <div class="mt-8">
+                    <a href="Anuncios 2026.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-black py-3.5 sm:py-4 px-6 sm:px-8 rounded-full text-sm sm:text-lg shadow-2xl transition-all transform hover:scale-105 inline-flex items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto break-words">
+                        <i class="fas fa-bullhorn animate-bounce"></i> MURO DE ANUNCIOS LÍDERES
+                    </a>
+                    <p class="text-[10px] sm:text-xs mt-3 text-blue-300 italic break-words">Acceso exclusivo para
+                        directores de departamentos</p>
                 </div>
             </div>
-        </main>
+        </section>
 
-        <footer class="bg-adventist-dark text-white pt-12 sm:pt-16 pb-8">
-            <!-- Contenedor Estandarizado -->
+        <!-- PANEL UNIFICADO: MÉTRICA ASISTENCIA QR + ACCESOS ANCIANOS Y TESORERÍA -->
+        <section id="gestion-sabatica" class="py-14 sm:py-16 bg-slate-100 border-t border-slate-200 reveal">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-                <div class="flex flex-col items-center text-center">
-                    <img src="imagenes/logo.jpg"
-                        class="h-16 w-16 rounded-full mb-4 sm:mb-6 grayscale hover:grayscale-0 transition duration-700">
-                    <h2 class="text-adventist-gold font-bold break-words">Iglesia Adventista del Séptimo día</h2><br>
-
-                    <div class="flex justify-center space-x-6 sm:space-x-8 mb-6 sm:mb-8">
-                        <a href="https://www.facebook.com/profile.php?id=61586113753680&__tn__=-UC*F"
-                            class="text-adventist-blue hover:text-adventist-gold transition-transform hover:-translate-y-1"><i
-                                class="fab fa-facebook-f fa-2xl"></i></a>
-                        <a href="#"
-                            class="text-adventist-blue hover:text-adventist-gold transition-transform hover:-translate-y-1"><i
-                                class="fab fa-instagram fa-2xl"></i></a>
-                        <a href="https://www.youtube.com/channel/UCI3YIgU41Ue-d_yCYj20Klg"
-                            class="text-adventist-blue hover:text-adventist-gold transition-transform hover:-translate-y-1"><i
-                                class="fab fa-youtube fa-2xl"></i></a>
-                    </div>
-
-                    <div class="pt-6 sm:pt-8 border-t border-white/5 w-full">
-                        <p
-                            class="text-slate-600 text-[9px] sm:text-[10px] uppercase tracking-widest sm:tracking-[0.3em] break-words">
-                            © 2026 iasd San Francisco de Limache</p>
-                    </div>
-
-                    <div class="mt-4 w-full sm:w-auto">
-                        <a href="https://mgserviciosweb.netlify.app" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center gap-2 bg-adventist-surface text-adventist-blue px-4 py-3 rounded-lg border border-adventist-blue hover:bg-adventist-blue hover:text-white transition duration-300 text-[10px] sm:text-xs w-full sm:w-auto break-words whitespace-normal text-center">
-                            <i class="fas fa-globe"></i> MG Servicios - Visitar sitio oficial
-                        </a>
-                    </div>
-                    <p class="text-xs text-slate-400 mt-3 max-w-xs mx-auto">
-                        Creado por <span class="font-bold text-adventist-blue">MG</span> - 2026. Todos los derechos
-                        reservados.
-                    </p>
+                <div class="text-center mb-8 sm:mb-10">
+                    <span class="text-[10px] font-black uppercase tracking-[0.25em] text-adventist-oro block mb-1">
+                        Administración y Registro
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-heading font-black text-adventist-blue uppercase italic tracking-tight">
+                        Control Sabático <span class="text-adventist-gold">y Liderazgo</span>
+                    </h2>
                 </div>
 
-                <div style="text-align: center; margin: 20px 0;" class="w-full sm:w-auto px-4 sm:px-0">
-                    <a href="tesoreria/index.html"
-                        style="background-color: #0a192f; color: #c5a059; padding: 12px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 1px solid #c5a059; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"
-                        class="w-full sm:w-auto">
-                        <i class="fas fa-lock"></i> Acceso Tesorería
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                    <!-- TARJETA ANCHA: MÉTRICA Y ESCANEO QR DE ASISTENCIA SABÁTICA -->
+                    <a href="Departamentos/secretaria.html"
+                        class="lg:col-span-8 group relative overflow-hidden bg-gradient-to-br from-[#00305e] via-[#002447] to-[#001529] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#fec325]/30 hover:border-[#fec325] transition-all duration-300 flex flex-col justify-between">
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#fec325]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center relative z-10 my-auto">
+                            <!-- Bloque Izquierdo: Contador en vivo -->
+                            <div class="bg-white rounded-[1.5rem] p-5 sm:p-6 border-l-8 border-adventist-gold shadow-xl text-center sm:text-left flex flex-col items-center sm:items-start justify-center h-full">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="bg-adventist-blue/10 w-10 h-10 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-users text-adventist-blue text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[9px] font-black uppercase tracking-widest text-adventist-oro block">Último Registro</span>
+                                        <h3 id="ultimoConteo" class="text-xs sm:text-sm font-black uppercase tracking-wider text-gray-500">
+                                            Cargando...
+                                        </h3>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-baseline gap-2 my-2">
+                                    <span id="numeroGrande" class="text-5xl sm:text-6xl font-black text-adventist-blue tracking-tight">--</span>
+                                    <span class="text-xs sm:text-sm font-black text-adventist-oro uppercase tracking-wider">Hermanos</span>
+                                </div>
+
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                                    Asistencia Total Escuela Sabática
+                                </p>
+                            </div>
+
+                            <!-- Bloque Derecho: Código QR de Escaneo -->
+                            <div class="flex flex-col items-center justify-center text-center bg-white/5 rounded-[1.5rem] p-5 border border-white/10">
+                                <div class="p-1.5 bg-gradient-to-tr from-[#fec325] via-yellow-200 to-[#fec325] rounded-2xl shadow-lg transform transition-transform group-hover:scale-105 duration-300">
+                                    <div class="bg-white p-2 rounded-xl">
+                                        <img src="imagenes/qr.jpg" alt="QR Registro Asistencia"
+                                            class="w-28 h-28 sm:w-32 sm:h-32 rounded-lg object-cover">
+                                    </div>
+                                </div>
+                                <p class="text-white font-black text-xs sm:text-sm uppercase tracking-widest mt-3">
+                                    Escanea y Registra
+                                </p>
+                                <p class="text-[#fec325] font-bold text-[10px] uppercase tracking-wider mt-0.5 opacity-90">
+                                    Asistencia cada Sábado
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pie de tarjeta con estado de sincronización -->
+                        <div class="w-full h-px bg-white/10 my-5 relative z-10"></div>
+                        <div class="flex items-center justify-between relative z-10 gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="relative flex h-2.5 w-2.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                                </span>
+                                <span class="text-[10px] font-bold text-white/70 uppercase tracking-widest">
+                                    Sincronización Activa · Secretaría
+                                </span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black text-[#fec325] uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                                Ver Detalles <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- COLUMNA DERECHA: ACCESO ANCIANOS Y ACCESO TESORERÍA -->
+                    <div class="lg:col-span-4 flex flex-col gap-5 justify-between">
+
+                        <!-- Tarjeta Acceso Ancianos -->
+                        <button onclick="abrirModalAncianos()"
+                            class="flex-1 w-full bg-slate-950 hover:bg-slate-900 text-white p-6 rounded-[2rem] border-2 border-slate-800 hover:border-adventist-gold shadow-xl transition-all duration-300 flex items-center justify-between gap-4 text-left group shimmer-effect active:scale-[0.98]">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-adventist-gold/15 border border-adventist-gold/40 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fas fa-user-shield text-adventist-gold text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[9px] font-black uppercase tracking-widest text-adventist-gold block mb-0.5">
+                                        Orden del Culto
+                                    </span>
+                                    <h3 class="font-heading font-black uppercase text-base sm:text-lg italic tracking-tight text-white">
+                                        Acceso Ancianos
+                                    </h3>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Panel de dirección y plataforma</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-adventist-gold text-sm group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+
+                        <!-- Tarjeta Acceso Tesorería -->
+                        <a href="tesoreria/index.html"
+                            class="flex-1 w-full bg-[#0a192f] hover:bg-[#0f2342] text-white p-6 rounded-[2rem] border-2 border-[#c5a059]/40 hover:border-[#c5a059] shadow-xl transition-all duration-300 flex items-center justify-between gap-4 text-left group shimmer-effect active:scale-[0.98]">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-[#c5a059]/15 border border-[#c5a059]/40 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fas fa-lock text-[#c5a059] text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[9px] font-black uppercase tracking-widest text-[#c5a059] block mb-0.5">
+                                        Mayordomía y Finanzas
+                                    </span>
+                                    <h3 class="font-heading font-black uppercase text-base sm:text-lg italic tracking-tight text-white">
+                                        Acceso Tesorería
+                                    </h3>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Control de diezmos, ofrendas y proyectos</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[#c5a059] text-sm group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER CORREGIDO CON FONDO AZUL OSCURO Y ALTO CONTRASTE -->
+    <footer class="bg-adventist-dark text-white pt-12 sm:pt-16 pb-10 border-t-4 border-adventist-gold">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+            <div class="flex flex-col items-center text-center">
+                <div class="h-20 w-20 rounded-full overflow-hidden border-[3px] border-adventist-gold shadow-lg mb-4 bg-white flex items-center justify-center">
+                    <img src="imagenes/logo.jpg" alt="Logo IASD"
+                        class="h-full w-full object-cover !rounded-full">
+                </div>
+                <h2 class="text-adventist-gold font-bold text-lg sm:text-xl mb-5">Iglesia Adventista del Séptimo Día</h2>
+
+                <div class="flex justify-center space-x-6 sm:space-x-8 mb-8">
+                    <a href="https://www.facebook.com/profile.php?id=61586113753680&__tn__=-UC*F" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-adventist-gold hover:text-adventist-blue transition-all hover:-translate-y-1">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#"
+                        class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-adventist-gold hover:text-adventist-blue transition-all hover:-translate-y-1">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCI3YIgU41Ue-d_yCYj20Klg" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-adventist-gold hover:text-adventist-blue transition-all hover:-translate-y-1">
+                        <i class="fab fa-youtube text-xl"></i>
                     </a>
                 </div>
+
+                <div class="w-full sm:w-auto mb-6">
+                    <a href="https://mgserviciosweb.netlify.app" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 bg-white/10 text-adventist-gold px-5 py-3 rounded-xl border border-adventist-gold/40 hover:bg-adventist-gold hover:text-adventist-blue transition duration-300 text-xs font-bold w-full sm:w-auto">
+                        <i class="fas fa-globe"></i> MG Servicios - Visitar sitio oficial
+                    </a>
+                </div>
+
+                <div class="pt-6 border-t border-white/10 w-full space-y-1.5">
+                    <p class="text-slate-300 text-[10px] sm:text-xs uppercase tracking-[0.25em]">
+                        © 2026 IASD San Francisco de Limache · Carrera #131
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        Creado por <span class="font-bold text-adventist-gold">MG Servicios</span> - 2026. Todos los derechos reservados.
+                    </p>
+                </div>
             </div>
+        </div>
 
-            <button id="btnTop"
-                class="hidden fixed bottom-[90px] sm:bottom-6 right-4 sm:right-6 bg-adventist-surface text-adventist-blue p-3 sm:p-4 rounded-full shadow-lg hover:scale-110 transition z-[60]">
-                <i class="fas fa-chevron-up"></i>
-            </button>
-        </footer>
-    </div>
+        <button id="btnTop"
+            class="hidden fixed bottom-[90px] sm:bottom-6 right-4 sm:right-6 bg-adventist-surface text-adventist-blue p-3 sm:p-4 rounded-full shadow-lg hover:scale-110 transition z-[60]">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
 
+    <!-- MODALES -->
     <div id="modalAncianos"
         class="fixed inset-0 bg-black/80 hidden flex items-center justify-center z-[11000] p-4 sm:p-6 backdrop-blur-sm">
         <div
@@ -1179,71 +1131,28 @@
         <i class="fab fa-whatsapp text-2xl sm:text-3xl"></i>
     </a>
 
-    <!-- SECCIÓN REGISTRO Y ESCANEO -->
-    <div class="p-4 mx-auto max-w-[95%] sm:max-w-md">
-        <a href="Departamentos/secretaria.html"
-            class="group block relative overflow-hidden bg-[#00305e] rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-7 shadow-2xl transition-all hover:scale-[1.01] border border-white/10 text-center">
-            <div class="absolute -top-24 -left-24 w-48 h-48 bg-[#fec325]/10 rounded-full blur-2xl"></div>
-            <div
-                class="glass-modal p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] border-l-4 border-adventist-gold shadow-2xl bg-white relative overflow-hidden">
-                <div class="flex flex-col items-center text-center">
-                    <div class="bg-adventist-blue/10 p-2 sm:p-3 rounded-xl sm:rounded-2xl mb-2 sm:mb-3">
-                        <i class="fas fa-users text-adventist-blue text-lg sm:text-xl"></i>
-                    </div>
-                    <h3 id="ultimoConteo"
-                        class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.2em] text-gray-400 break-words">
-                        Cargando...</h3>
-                    <div class="flex items-baseline gap-1 mt-1">
-                        <span id="numeroGrande" class="text-4xl sm:text-5xl font-black text-adventist-blue">--</span>
-                        <span class="text-[10px] sm:text-xs font-bold text-adventist-gold uppercase">Hnos</span>
-                    </div>
-                    <p class="text-[8px] sm:text-[9px] font-bold text-gray-400 mt-1 sm:mt-2 uppercase tracking-tighter">
-                        Asistencia Total Sabática</p>
-                </div>
-            </div>
-
-            <div class="relative z-10 py-3 sm:py-4 flex flex-col items-center justify-center">
-                <div
-                    class="relative p-1 bg-gradient-to-tr from-[#fec325] via-yellow-200 to-[#fec325] rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_25px_rgba(254,195,37,0.3)] transform transition-transform group-hover:scale-105 duration-500">
-                    <div class="bg-white p-2 sm:p-3 rounded-[1.3rem] sm:rounded-[1.8rem]">
-                        <img src="imagenes/qr.jpg" alt="QR Registro"
-                            class="w-24 h-24 sm:w-36 sm:h-36 rounded-xl sm:rounded-2xl border border-gray-100 shadow-inner object-cover">
-                    </div>
-                </div>
-                <div class="mt-4 sm:mt-5 space-y-1">
-                    <p
-                        class="text-white font-black text-[10px] sm:text-xs uppercase tracking-widest sm:tracking-[0.3em] break-words">
-                        Escanea y Registra</p>
-                    <p
-                        class="text-[#fec325] font-bold text-[8px] sm:text-[9px] uppercase opacity-60 tracking-wider sm:tracking-widest break-words">
-                        Ingresa Datos Fidedignos</p>
-                </div>
-            </div>
-
-            <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent my-4 sm:my-6"></div>
-            <div class="flex items-center justify-between relative z-10 w-full overflow-hidden gap-2">
-                <div class="flex items-center gap-1 sm:gap-2.5 min-w-0">
-                    <span class="relative flex h-2 sm:h-2.5 w-2 sm:w-2.5 flex-shrink-0">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                        <span
-                            class="relative inline-flex rounded-full h-2 sm:h-2.5 w-2 sm:w-2.5 bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
-                    </span>
-                    <span
-                        class="text-[8px] sm:text-[10px] font-bold text-white/40 uppercase tracking-tighter sm:tracking-[0.1em] truncate">Sincronización
-                        Activa</span>
-                </div>
-                <div
-                    class="flex items-center gap-1 sm:gap-2 text-[#fec325] opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all flex-shrink-0">
-                    <span class="text-[7px] sm:text-[8px] font-black uppercase tracking-tighter whitespace-nowrap">Ver
-                        Detalles</span>
-                    <i class="fas fa-chevron-right text-xs sm:text-sm"></i>
-                </div>
-            </div>
-        </a>
-    </div>
-
+    <!-- SCRIPTS -->
     <script>
+        // Fecha automática en la marquesina (próximo sábado)
+        document.addEventListener('DOMContentLoaded', () => {
+            const meses = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+            const hoy = new Date();
+            const sabado = new Date(hoy);
+            sabado.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
+
+            const dia = String(sabado.getDate()).padStart(2, '0');
+            const mes = meses[sabado.getMonth()];
+            const anio = sabado.getFullYear();
+
+            const elFecha = document.getElementById('fecha-marquee');
+            if (elFecha) {
+                elFecha.textContent = `Sábado ${dia} de ${mes} ${anio}`;
+            }
+        });
+
         // --- FUNCIÓN GLOBAL DE MOVIMIENTO PARA LOS MINISTERIOS ---
         window.scrollMinisterios = function (direccion) {
             const container = document.getElementById('scrollContainer');
@@ -1252,7 +1161,6 @@
             }
         };
 
-        let timerCierreAutomatico;
         let timerCierreJesus;
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -1314,12 +1222,10 @@
         }
 
         function abrirModalAncianos() {
-            const modals = document.querySelectorAll('#modalAncianos');
-            modals.forEach(m => m.classList.remove('hidden'));
+            document.querySelectorAll('#modalAncianos').forEach(m => m.classList.remove('hidden'));
         }
         function cerrarModalAncianos() {
-            const modals = document.querySelectorAll('#modalAncianos');
-            modals.forEach(m => m.classList.add('hidden'));
+            document.querySelectorAll('#modalAncianos').forEach(m => m.classList.add('hidden'));
         }
         function validarAncianos() {
             const inputs = document.querySelectorAll('#claveAncianos');
@@ -1482,26 +1388,6 @@
         }
         actualizarEstadoBiblico();
         setInterval(actualizarEstadoBiblico, 60000);
-    </script>
-
-    <script>
-        const scriptURL = 'TU_URL_DE_GOOGLE_APPS_SCRIPT'
-        const form = document.getElementById('formAvisosLideres')
-        if (form) {
-            form.addEventListener('submit', e => {
-                e.preventDefault()
-                const dept = document.getElementById('departamento').value;
-                const clave = document.getElementById('clave').value;
-                if (clave === dept) {
-                    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-                        .then(response => {
-                            alert('Anuncio enviado al sistema de pantallas.');
-                            actualizarVistaPrevia();
-                        })
-                        .catch(error => console.error('Error!', error.message))
-                }
-            })
-        }
     </script>
 
     <script>
@@ -1691,35 +1577,8 @@
             });
         }
 
-        window.validarYEnviarAviso = async function () {
-            const depto = document.getElementById('departamento').value;
-            const pass = document.getElementById('passLider').value;
-            const mensaje = document.getElementById('mensajeAviso').value;
-            const lider = document.getElementById('nombreLider').value;
-
-            if (pass === depto) {
-                try {
-                    await addDoc(collection(db, "avisos"), {
-                        departamento: depto, mensaje: mensaje, lider: lider,
-                        fecha: new Date().toLocaleDateString('es-CL'), timestamp: serverTimestamp(), expira: null
-                    });
-                    alert("✅ Aviso publicado exitosamente en el muro.");
-                } catch (error) { alert("❌ Error de conexión."); }
-            } else { alert("❌ Clave incorrecta."); }
-        };
-
-        function renderAvisos() {
-            const q = query(collection(db, "avisos"), orderBy("timestamp", "desc"));
-            onSnapshot(q, (snapshot) => {
-                const cont = document.getElementById("contenedor-avisos-dinamicos");
-                if (!cont) return;
-                cont.innerHTML = "";
-            });
-        }
-
         cargarUltimaMetrica();
         gestionarMuroFrontal();
-        renderAvisos();
     </script>
 
     <div id="modalHimnario" class="fixed inset-0 bg-black z-[20000] hidden flex-col">
@@ -1734,6 +1593,7 @@
         <iframe id="iframeHimnario" src="" class="w-full h-full border-none" allow="fullscreen; autoplay"
             allowfullscreen></iframe>
     </div>
+
 </body>
 
 </html>
