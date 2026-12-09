@@ -835,6 +835,66 @@
         transform: none !important;
       }
     }
+
+    /* Botón fijo Volver a Inicio (Superior Izquierda) */
+    .back-home {
+      position: fixed;
+      top: calc(1rem + env(safe-area-inset-top, 0px));
+      left: .9rem;
+      z-index: 130;
+      background: rgba(13, 20, 36, .94);
+      color: var(--ivory);
+      font: 700 .95rem 'Source Sans 3', sans-serif;
+      text-decoration: none;
+      border: 2px solid var(--gold2);
+      border-radius: 999px;
+      padding: .46rem .95rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      transition: transform .15s ease, background .2s ease, color .2s ease;
+    }
+
+    .back-home i {
+      color: var(--gold);
+    }
+
+    .back-home:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .back-home:hover i {
+      color: var(--ink);
+    }
+
+    /* Ajuste en celulares muy angostos para no chocar con los botones derechos */
+    @media (max-width: 430px) {
+
+      .back-home,
+      .tools button {
+        padding: .42rem .72rem;
+        font-size: .86rem;
+      }
+
+      .tools {
+        gap: .35rem;
+        right: .6rem;
+      }
+
+      .back-home {
+        left: .6rem;
+      }
+    }
+
+    /* Asegurar que la barra inferior móvil no quede tapada por barras de WhatsApp/QR */
+    .mnav {
+      z-index: 130;
+      bottom: calc(.85rem + env(safe-area-inset-bottom, 12px));
+    }
   </style>
 </head>
 
@@ -842,6 +902,12 @@
 
   <div class="ambient-glow" aria-hidden="true"></div>
 
+  <!-- Botón fijo volver a Inicio -->
+  <a href="index.html" class="back-home ui" aria-label="Volver a la página principal">
+    <i class="fas fa-arrow-left"></i> <span>Inicio</span>
+  </a>
+
+  
   <div class="tools ui">
     <button id="bMusic" type="button" aria-label="Música ambiental" aria-pressed="false">
       <i class="fas fa-volume-xmark"></i> <span>Música</span>
