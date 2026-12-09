@@ -62,6 +62,35 @@ body::before{
   right:-10vmax;
 }
 
+/* Botón Volver a Inicio (Superior Izquierda) */
+.back-home{
+  position:fixed;
+  top:calc(1rem + env(safe-area-inset-top,0px));
+  left:.9rem;
+  z-index:120;
+  background:rgba(13,20,36,.92);
+  color:var(--ivory);
+  font:700 .95rem 'Source Sans 3',sans-serif;
+  text-decoration:none;
+  border:2px solid var(--gold2);
+  border-radius:999px;
+  padding:.45rem 1rem;
+  box-shadow:0 8px 25px rgba(0,0,0,.55);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  transition:transform .15s ease,background .2s ease,color .2s ease;
+}
+.back-home i{color:var(--gold);transition:color .2s ease}
+.back-home:hover{
+  background:var(--gold);
+  color:var(--ink);
+}
+.back-home:hover i{color:var(--ink)}
+.back-home:active{transform:scale(.96)}
+
 /* Barra de herramientas superior */
 .tools{
   position:fixed;
@@ -460,7 +489,7 @@ button:focus-visible,a:focus-visible{
     background:#fff !important;
     color:#111 !important;
   }
-  body::before,.ambient-glow,.tools,.filters,.mnav,.foot{display:none !important}
+  body::before,.ambient-glow,.back-home,.tools,.filters,.mnav,.foot{display:none !important}
   .container{
     padding:0 !important;
     max-width:100% !important;
@@ -494,6 +523,11 @@ button:focus-visible,a:focus-visible{
 
 <div class="ambient-glow" aria-hidden="true"></div>
 
+<!-- BOTÓN VOLVER A INICIO -->
+<a href="../index.html" class="back-home" aria-label="Volver a la página principal">
+  <i class="fas fa-arrow-left"></i> <span>Inicio</span>
+</a>
+
 <div class="tools">
   <button id="bPrint" type="button" aria-label="Imprimir o guardar en PDF">
     <i class="fas fa-print"></i> <span>Imprimir / PDF</span>
@@ -515,7 +549,7 @@ button:focus-visible,a:focus-visible{
   <!-- RESUMEN DEL MES: ANCIANO + HORARIOS -->
   <section class="summary-grid" aria-label="Resumen del mes">
     <div class="card key elder-box">
-      <img id="foto-anciano" class="elder-avatar" src="imagenes/anciano.jpg" alt="Anciano de turno"
+      <img id="foto-anciano" class="elder-avatar" src="../imagenes/anciano.jpg" alt="Anciano de turno"
            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300'">
       <div>
         <p class="lbl">Anciano de Turno</p>
@@ -563,18 +597,18 @@ button:focus-visible,a:focus-visible{
 <footer class="foot">
   <span class="foot-item"><i class="fas fa-location-dot"></i>Carrera #131 · San Francisco de Limache</span>
   <div class="foot-links">
-    <a href="index.html">Inicio</a>
-    <a href="avisos.html">Avisos</a>
-    <a href="cronograma.html" class="active">Ruta</a>
+    <a href="../index.html">Inicio</a>
+    <a href="../avisos.html">Avisos</a>
+    <a href="cronogramaavisos.html" class="active">Ruta</a>
     <a href="contactoaviso.html">Contacto</a>
   </div>
 </footer>
 
 <!-- Navegación móvil -->
 <nav class="mnav" aria-label="Navegación principal">
-  <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
-  <a href="avisos.html"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
-  <a href="cronograma.html" class="on"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
+  <a href="../index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+  <a href="../avisos.html"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+  <a href="cronogramaavisos.html" class="on"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
   <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
 </nav>
 
@@ -607,9 +641,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Rotación mensual de Ancianos (Base: Septiembre 2026)
   const listaAncianos = [
-    { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
+    { nombre: "Víctor Recabarren", foto: "../imagenes/anciano_victor.jpeg" },
     { nombre: "Mauricio Galaz", foto: "" },
-    { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
+    { nombre: "Guillermo Vera", foto: "../imagenes/anciano_guillermo.jpeg" }
   ];
   const mt = (anio - 2026) * 12 + (mes - 8);
   const anciano = listaAncianos[((mt % listaAncianos.length) + listaAncianos.length) % listaAncianos.length];

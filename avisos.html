@@ -697,7 +697,6 @@
       letter-spacing: .05em;
       background: linear-gradient(to top, rgba(6, 10, 18, .92) 0%, rgba(6, 10, 18, .55) 70%, transparent 100%);
       border-top: 1px solid rgba(229, 190, 112, .14);
-      pointer-events: none;
     }
 
     .foot .foot-item {
@@ -717,6 +716,31 @@
       border-radius: 999px;
       color: var(--ivory);
       font-weight: 700;
+    }
+
+    .foot-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold2);
+      background: rgba(229, 190, 112, .12);
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      transition: background .2s ease, color .2s ease, transform .15s ease;
+    }
+
+    .foot-home-link:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .foot-home-link:hover i {
+      color: var(--ink);
     }
 
     @media(min-width:1024px) {
@@ -930,7 +954,7 @@
               comunidad local.</p>
             <div class="card key">
               <p class="lbl">Prioridad urgente este mes</p>
-              <p class="t">Legumbres y Café</p>
+              <p class="t">Alimentos No Perecibles</p>
             </div>
           </div>
           <div class="pic">
@@ -971,7 +995,7 @@
       </section>
 
       <!-- 07. CONCIERTO -->
-      <section class="swiper-slide" style="--a:#2e1f5a">
+      <!-- <section class="swiper-slide" style="--a:#2e1f5a">
         <div class="wrap c">
           <div class="txt">
             <div class="eyebrow"><i class="fas fa-music"></i> Ministerio de Música</div>
@@ -995,7 +1019,7 @@
             </p>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <!-- 08. PROYECTO BUTACAS (VISUAL) -->
       <section class="swiper-slide" style="--a:#123d2a">
@@ -1026,7 +1050,7 @@
             <div class="g2">
               <div class="card">
                 <p class="lbl">Acumulado</p>
-                <p class="money acc">$1.119.455</p>
+                <p class="money acc">$1.500.000</p>
               </div>
               <div class="card">
                 <p class="lbl">Meta</p>
@@ -1034,14 +1058,14 @@
               </div>
             </div>
             <div style="width:100%;text-align:left">
-              <p class="t" style="font-size:var(--h1);margin-bottom:.15em">37,31% <span class="lbl">Logrado</span></p>
-              <div class="bar" role="progressbar" aria-valuenow="37.31" aria-valuemin="0" aria-valuemax="100">
-                <i style="width:37.31%"></i>
+              <p class="t" style="font-size:var(--h1);margin-bottom:.15em">50,00% <span class="lbl">Logrado</span></p>
+              <div class="bar" role="progressbar" aria-valuenow="50.00" aria-valuemin="0" aria-valuemax="100">
+                <i style="width:50.00%"></i>
               </div>
             </div>
             <div class="card key">
               <p class="t">
-                <i class="fas fa-circle-exclamation ic" style="font-size:1em;width:auto"></i> Faltan: $1.880.545
+                <i class="fas fa-circle-exclamation ic" style="font-size:1em;width:auto"></i> Faltan: $1.500.000
               </p>
             </div>
             <div class="verse">
@@ -1149,252 +1173,233 @@
     <span class="foot-item"><span id="slide-title" style="color:var(--gold)">Portada</span> <span class="foot-pill"
         id="count" aria-live="polite">1 / 12</span></span>
 
-    <!-- FOOTER -->
+    <a href="index.html" class="foot-home-link" aria-label="Volver a la página principal">
+      <i class="fas fa-house"></i> Inicio
+    </a>
+  </footer>
 
+  <!-- Navegación móvil -->
+  <nav class="mnav" aria-label="Navegación principal">
+    <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+    <a href="javascript:void(0)" class="on" onclick="sw.slideTo(0)"><i
+        class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+    <a href="cronograma.html"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
+    <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
+  </nav>
 
+  <!-- Reproductor YouTube Oculto -->
+  <div id="youtube-player" style="display:none;position:absolute;width:0;height:0;left:-9999px;" aria-hidden="true">
+  </div>
 
-    <div class="pt-8 border-t border-white/5">
-      <p class="text-slate-600 text-[10px] uppercase tracking-[0.3em]">© 2026 iasd San Francisco de
-        Limache </p>
-    </div>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const root = document.documentElement;
+    const setH = () => root.style.setProperty('--h', `${window.innerHeight}px`);
+    window.addEventListener('resize', setH, { passive: true });
+    window.addEventListener('orientationchange', setH, { passive: true });
+    setH();
 
-    <div class="mt-3">
-      <a href="https://mgserviciosweb.netlify.app" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 bg-adventist-surface text-adventist-blue px-4 py-2 rounded-lg 
-                        border border-adventist-blue hover:bg-adventist-blue hover:text-white transition duration-300 text-xs">
+    // Nombres cortos para el indicador del footer
+    const titulosSlides = [
+      "Portada",
+      "Aventureros",
+      "Jóvenes",
+      "Miércoles de Oración",
+      "Ministerio ASA",
+      "Ministerio Dorcas",
+      "Concierto de Esperanza",
+      "Visión Butacas",
+      "Avance Butacas",
+      "Diezmos y Ofrendas",
+      "Anciano de Turno",
+      "Cierre"
+    ];
 
-        <i class="fas fa-globe"></i>
-        MG Servicios - Visitar sitio oficial
-      </a>
-    </div>
-    <p class="mt-4 text-slate-400 text-xs uppercase tracking-[0.2em]">
-      <span class="text-adventist-gold font-bold">Maranata</span>
-    </p>
-    </div>
-    </>
+    const count = document.getElementById('count');
+    const slideTitle = document.getElementById('slide-title');
 
-    <!-- Navegación móvil -->
-    <nav class="mnav" aria-label="Navegación principal">
-      <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
-      <a href="javascript:void(0)" class="on" onclick="sw.slideTo(0)"><i
-          class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
-      <a href="cronograma.html"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
-      <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
-    </nav>
-
-    <!-- Reproductor YouTube Oculto -->
-    <div id="youtube-player" style="display:none;position:absolute;width:0;height:0;left:-9999px;" aria-hidden="true">
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-      const root = document.documentElement;
-      const setH = () => root.style.setProperty('--h', `${window.innerHeight}px`);
-      window.addEventListener('resize', setH, { passive: true });
-      window.addEventListener('orientationchange', setH, { passive: true });
-      setH();
-
-      // Nombres cortos para el indicador del footer
-      const titulosSlides = [
-        "Portada",
-        "Aventureros",
-        "Jóvenes",
-        "Miércoles de Oración",
-        "Ministerio ASA",
-        "Ministerio Dorcas",
-        "Concierto de Esperanza",
-        "Visión Butacas",
-        "Avance Butacas",
-        "Diezmos y Ofrendas",
-        "Anciano de Turno",
-        "Cierre"
-      ];
-
-      const count = document.getElementById('count');
-      const slideTitle = document.getElementById('slide-title');
-
-      const sw = new Swiper('.mySwiper', {
-        speed: 700,
-        rewind: true,
-        grabCursor: true,
-        keyboard: { enabled: true },
-        pagination: { el: '.swiper-pagination', type: 'progressbar' },
-        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-        autoplay: { delay: 12000, disableOnInteraction: false },
-        on: {
-          init() {
-            this.autoplay.stop();
-            count.textContent = `1 / ${this.slides.length}`;
-            if (slideTitle) slideTitle.textContent = titulosSlides[0];
-          },
-          slideChange() {
-            count.textContent = `${this.activeIndex + 1} / ${this.slides.length}`;
-            if (slideTitle) slideTitle.textContent = titulosSlides[this.activeIndex] || "";
-          }
-        }
-      });
-
-      // Control de tamaño de letra (Normal / Grande / Muy grande)
-      const zs = [1, 1.18, 1.36];
-      let zi = 0;
-      document.getElementById('bZoom').addEventListener('click', () => {
-        zi = (zi + 1) % zs.length;
-        root.style.setProperty('--z', zs[zi]);
-      });
-
-      // Modo Proyector: Pantalla completa + Autoplay (12s) + Wake Lock (pantalla siempre encendida)
-      let wakeLock = null;
-      async function requestWakeLock() {
-        try {
-          if ('wakeLock' in navigator) {
-            wakeLock = await navigator.wakeLock.request('screen');
-          }
-        } catch (_) { }
-      }
-      function releaseWakeLock() {
-        if (wakeLock) {
-          wakeLock.release().catch(() => { });
-          wakeLock = null;
+    const sw = new Swiper('.mySwiper', {
+      speed: 700,
+      rewind: true,
+      grabCursor: true,
+      keyboard: { enabled: true },
+      pagination: { el: '.swiper-pagination', type: 'progressbar' },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      autoplay: { delay: 12000, disableOnInteraction: false },
+      on: {
+        init() {
+          this.autoplay.stop();
+          count.textContent = `1 / ${this.slides.length}`;
+          if (slideTitle) slideTitle.textContent = titulosSlides[0];
+        },
+        slideChange() {
+          count.textContent = `${this.activeIndex + 1} / ${this.slides.length}`;
+          if (slideTitle) slideTitle.textContent = titulosSlides[this.activeIndex] || "";
         }
       }
+    });
 
-      function projOn() {
-        document.body.classList.add('proj');
-        const reqFs = root.requestFullscreen || root.webkitRequestFullscreen;
-        if (reqFs) reqFs.call(root).catch(() => { });
-        sw.autoplay.start();
-        requestWakeLock();
-      }
+    // Control de tamaño de letra (Normal / Grande / Muy grande)
+    const zs = [1, 1.18, 1.36];
+    let zi = 0;
+    document.getElementById('bZoom').addEventListener('click', () => {
+      zi = (zi + 1) % zs.length;
+      root.style.setProperty('--z', zs[zi]);
+    });
 
-      function projOff() {
-        document.body.classList.remove('proj');
-        sw.autoplay.stop();
-        releaseWakeLock();
-      }
-
-      document.getElementById('bProj').addEventListener('click', projOn);
-      document.addEventListener('fullscreenchange', () => {
-        if (!document.fullscreenElement) projOff();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'p' || e.key === 'P') {
-          if (document.body.classList.contains('proj')) {
-            if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen();
-            projOff();
-          } else {
-            projOn();
-          }
+    // Modo Proyector: Pantalla completa + Autoplay (12s) + Wake Lock (pantalla siempre encendida)
+    let wakeLock = null;
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
         }
-        if (e.code === 'Space' && document.body.classList.contains('proj')) {
-          e.preventDefault();
-          sw.autoplay.running ? sw.autoplay.stop() : sw.autoplay.start();
-        }
-      });
-
-      // Copiar datos bancarios al portapapeles
-      const bCopyBank = document.getElementById('bCopyBank');
-      if (bCopyBank) {
-        bCopyBank.addEventListener('click', async () => {
-          const datos = "Banco de Chile\nCuenta Corriente: 927 4507\nTitular: IASD San Francisco Limache\nRUT: 65.002.737-K";
-          try {
-            await navigator.clipboard.writeText(datos);
-            const span = bCopyBank.querySelector('span');
-            const icon = bCopyBank.querySelector('i');
-            span.textContent = "¡Datos copiados!";
-            icon.className = "fas fa-check";
-            setTimeout(() => {
-              span.textContent = "Copiar datos bancarios";
-              icon.className = "fa-regular fa-copy";
-            }, 2500);
-          } catch (_) { }
-        });
+      } catch (_) { }
+    }
+    function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release().catch(() => { });
+        wakeLock = null;
       }
+    }
 
-      // Reproductor YouTube bajo demanda (solo carga la API al pulsar "Música")
-      let ytPlayer = null;
-      let musicPlaying = false;
-      const bMusic = document.getElementById('bMusic');
+    function projOn() {
+      document.body.classList.add('proj');
+      const reqFs = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (reqFs) reqFs.call(root).catch(() => { });
+      sw.autoplay.start();
+      requestWakeLock();
+    }
 
-      window.onYouTubeIframeAPIReady = function () {
-        ytPlayer = new YT.Player('youtube-player', {
-          height: '0',
-          width: '0',
-          videoId: '4tvmk5lKjhg',
-          playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: '4tvmk5lKjhg' },
-          events: {
-            onReady: (e) => {
-              e.target.playVideo();
-              musicPlaying = true;
-              updateMusicBtn();
-            }
-          }
-        });
-      };
+    function projOff() {
+      document.body.classList.remove('proj');
+      sw.autoplay.stop();
+      releaseWakeLock();
+    }
 
-      function updateMusicBtn() {
-        const icon = bMusic.querySelector('i');
-        bMusic.setAttribute('aria-pressed', String(musicPlaying));
-        bMusic.classList.toggle('active', musicPlaying);
-        icon.className = musicPlaying ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
-      }
-
-      bMusic.addEventListener('click', () => {
-        if (!ytPlayer) {
-          const tag = document.createElement('script');
-          tag.src = "https://www.youtube.com/iframe_api";
-          document.body.appendChild(tag);
-          return;
-        }
-        if (musicPlaying) {
-          ytPlayer.pauseVideo();
-          musicPlaying = false;
+    document.getElementById('bProj').addEventListener('click', projOn);
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) projOff();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'p' || e.key === 'P') {
+        if (document.body.classList.contains('proj')) {
+          if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen();
+          projOff();
         } else {
-          ytPlayer.playVideo();
-          musicPlaying = true;
+          projOn();
         }
-        updateMusicBtn();
+      }
+      if (e.code === 'Space' && document.body.classList.contains('proj')) {
+        e.preventDefault();
+        sw.autoplay.running ? sw.autoplay.stop() : sw.autoplay.start();
+      }
+    });
+
+    // Copiar datos bancarios al portapapeles
+    const bCopyBank = document.getElementById('bCopyBank');
+    if (bCopyBank) {
+      bCopyBank.addEventListener('click', async () => {
+        const datos = "Banco de Chile\nCuenta Corriente: 927 4507\nTitular: IASD San Francisco Limache\nRUT: 65.002.737-K";
+        try {
+          await navigator.clipboard.writeText(datos);
+          const span = bCopyBank.querySelector('span');
+          const icon = bCopyBank.querySelector('i');
+          span.textContent = "¡Datos copiados!";
+          icon.className = "fas fa-check";
+          setTimeout(() => {
+            span.textContent = "Copiar datos bancarios";
+            icon.className = "fa-regular fa-copy";
+          }, 2500);
+        } catch (_) { }
       });
+    }
 
-      // Actualización automática de fechas y rotación mensual de ancianos
-      document.addEventListener('DOMContentLoaded', () => {
-        const meses = [
-          "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-          "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
-        ];
-        const hoy = new Date();
+    // Reproductor YouTube bajo demanda (solo carga la API al pulsar "Música")
+    let ytPlayer = null;
+    let musicPlaying = false;
+    const bMusic = document.getElementById('bMusic');
 
-        // 1. Fecha del próximo sábado
-        const sab = new Date(hoy);
-        sab.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
-        const diaStr = String(sab.getDate()).padStart(2, '0');
-        const elemFecha = document.getElementById('fecha-programa');
-        if (elemFecha) {
-          elemFecha.textContent = `Sábado ${diaStr} ${meses[sab.getMonth()]}, ${sab.getFullYear()}`;
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('youtube-player', {
+        height: '0',
+        width: '0',
+        videoId: '4tvmk5lKjhg',
+        playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: '4tvmk5lKjhg' },
+        events: {
+          onReady: (e) => {
+            e.target.playVideo();
+            musicPlaying = true;
+            updateMusicBtn();
+          }
         }
-
-        // 2. Rotación mensual de ancianos (Base: Septiembre 2026)
-        const listaAncianos = [
-          { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
-          { nombre: "Mauricio Galaz", foto: "" },
-          { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
-        ];
-        const mt = (hoy.getFullYear() - 2026) * 12 + (hoy.getMonth() - 8);
-        const anciano = listaAncianos[((mt % listaAncianos.length) + listaAncianos.length) % listaAncianos.length];
-
-        const elemNombre = document.getElementById('nombre-anciano');
-        if (elemNombre) elemNombre.textContent = anciano.nombre;
-
-        const elemFoto = document.getElementById('foto-anciano');
-        if (elemFoto && anciano.foto) elemFoto.src = anciano.foto;
-
-        const elemMes = document.getElementById('mes-anciano');
-        if (elemMes) elemMes.textContent = `${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
-
-        // 3. Año dinámico en footer
-        const elemAnio = document.getElementById('anio-footer');
-        if (elemAnio) elemAnio.textContent = hoy.getFullYear();
       });
-    </script>
+    };
+
+    function updateMusicBtn() {
+      const icon = bMusic.querySelector('i');
+      bMusic.setAttribute('aria-pressed', String(musicPlaying));
+      bMusic.classList.toggle('active', musicPlaying);
+      icon.className = musicPlaying ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
+    }
+
+    bMusic.addEventListener('click', () => {
+      if (!ytPlayer) {
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.body.appendChild(tag);
+        return;
+      }
+      if (musicPlaying) {
+        ytPlayer.pauseVideo();
+        musicPlaying = false;
+      } else {
+        ytPlayer.playVideo();
+        musicPlaying = true;
+      }
+      updateMusicBtn();
+    });
+
+    // Actualización automática de fechas y rotación mensual de ancianos
+    document.addEventListener('DOMContentLoaded', () => {
+      const meses = [
+        "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+      ];
+      const hoy = new Date();
+
+      // 1. Fecha del próximo sábado
+      const sab = new Date(hoy);
+      sab.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
+      const diaStr = String(sab.getDate()).padStart(2, '0');
+      const elemFecha = document.getElementById('fecha-programa');
+      if (elemFecha) {
+        elemFecha.textContent = `Sábado ${diaStr} ${meses[sab.getMonth()]}, ${sab.getFullYear()}`;
+      }
+
+      // 2. Rotación mensual de ancianos (Base: Septiembre 2026)
+      const listaAncianos = [
+        { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
+        { nombre: "Mauricio Galaz", foto: "" },
+        { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
+      ];
+      const mt = (hoy.getFullYear() - 2026) * 12 + (hoy.getMonth() - 8);
+      const anciano = listaAncianos[((mt % listaAncianos.length) + listaAncianos.length) % listaAncianos.length];
+
+      const elemNombre = document.getElementById('nombre-anciano');
+      if (elemNombre) elemNombre.textContent = anciano.nombre;
+
+      const elemFoto = document.getElementById('foto-anciano');
+      if (elemFoto && anciano.foto) elemFoto.src = anciano.foto;
+
+      const elemMes = document.getElementById('mes-anciano');
+      if (elemMes) elemMes.textContent = `${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
+
+      // 3. Año dinámico en footer
+      const elemAnio = document.getElementById('anio-footer');
+      if (elemAnio) elemAnio.textContent = hoy.getFullYear();
+    });
+  </script>
 </body>
 
 </html>
