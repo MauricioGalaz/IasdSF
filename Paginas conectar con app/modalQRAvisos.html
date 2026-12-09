@@ -143,6 +143,17 @@ body::before{
   word-break:break-all;
   max-width:22rem;
 }
+.qr-local-note{
+  display:none;
+  font-size:.84rem;
+  font-weight:600;
+  color:#7c2d12;
+  background:#ffedd5;
+  border:1px solid #fdba74;
+  border-radius:.65rem;
+  padding:.5rem .75rem;
+  max-width:23rem;
+}
 .qr-actions{
   display:flex;
   flex-wrap:wrap;
@@ -201,6 +212,7 @@ body::before{
   <div id="qrCanvas" class="qr-frame" aria-label="Código QR de los avisos"></div>
   <p id="qrUrlText" class="qr-url"></p>
 
+
   <div class="qr-actions">
     <button id="bCopyUrl" type="button" class="qr-copy">
       <i class="fa-regular fa-copy"></i> <span>Copiar enlace</span>
@@ -216,9 +228,16 @@ body::before{
 document.addEventListener('DOMContentLoaded', () => {
   const qrCanvas = document.getElementById('qrCanvas');
   const qrUrlText = document.getElementById('qrUrlText');
-  const targetAvisosUrl = new URL('../avisos.html', window.location.href).href;
+  const qrLocalNote = document.getElementById('qrLocalNote');
+
+  // Genera automáticamente la URL pública real de avisos.html según el dominio donde esté alojada (Netlify / GitHub)
+  const targetAvisosUrl = "https://iasdsflim.netlify.app/avisos.html";
 
   qrUrlText.textContent = targetAvisosUrl;
+
+  if (['127.0.0.1', 'localhost'].includes(window.location.hostname) && qrLocalNote) {
+    qrLocalNote.style.display = 'block';
+  }
 
   if (typeof QRCode !== 'undefined') {
     new QRCode(qrCanvas, {

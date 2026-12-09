@@ -641,45 +641,6 @@
       }
     }
 
-    /* Botón fijo Volver a Inicio (siempre visible en móvil y escritorio) */
-    .back-home {
-      position: fixed;
-      top: calc(1rem + env(safe-area-inset-top, 0px));
-      left: .9rem;
-      z-index: 130;
-      background: rgba(13, 20, 36, .95);
-      color: var(--ivory);
-      font: 700 .95rem 'Source Sans 3', sans-serif;
-      text-decoration: none;
-      border: 2px solid var(--gold2);
-      border-radius: 999px;
-      padding: .48rem 1.05rem;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, .6);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      transition: transform .15s ease, background .2s ease, color .2s ease;
-    }
-
-    .back-home i {
-      color: var(--gold);
-    }
-
-    .back-home:hover {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    .back-home:hover i {
-      color: var(--ink);
-    }
-
-    .back-home:active {
-      transform: scale(.96);
-    }
-
     /* Footer persistente de escritorio */
     .foot {
       display: none;
@@ -823,11 +784,6 @@
 <body>
 
   <div class="ambient-glow" aria-hidden="true"></div>
-
-  <!-- Botón fijo volver a Inicio (siempre visible) -->
-  <a href="index.html" class="back-home" aria-label="Volver a la página principal">
-    <i class="fas fa-arrow-left"></i> <span>Inicio</span>
-  </a>
 
   <main class="swiper mySwiper">
     <div class="swiper-wrapper">
