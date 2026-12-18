@@ -6,33 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Avisos Semanales · IASD San Francisco de Limache</title>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <meta name="theme-color" content="#060a12">
+  <meta name="theme-color" content="#02040a">
 
   <style>
     :root {
-      --ink: #060a12;
-      --ink-soft: #0d1424;
-      --ivory: #f7f1e3;
-      --gold: #e5be70;
-      --gold2: #b8893a;
-      --mute: #cfc7b4;
+      --ink: #02040a;          /* Fondo base negro azulado profundo */
+      --ink-soft: #070d1c;
+      --ivory: #ffffff;        /* Texto principal blanco puro para máximo contraste */
+      --gold: #f5ce73;         /* Dorado más luminoso */
+      --gold-bright: #ffeaad;
+      --gold2: #c9963b;
+      --mute: #dce2ec;         /* Textos secundarios más claros y legibles */
       --z: 1;
       --safe: env(safe-area-inset-bottom, 10px);
       --h: 100vh;
-      --hero: clamp(calc(2.6rem*var(--z)), calc(9.2vmin*var(--z)), calc(8.6rem*var(--z)));
-      --h1: clamp(calc(2.35rem*var(--z)), calc(7.8vmin*var(--z)), calc(7.2rem*var(--z)));
-      --h2: clamp(calc(1.65rem*var(--z)), calc(4.8vmin*var(--z)), calc(4.4rem*var(--z)));
-      --body: clamp(calc(1.25rem*var(--z)), calc(3vmin*var(--z)), calc(2.85rem*var(--z)));
-      --lbl: clamp(calc(1.05rem*var(--z)), calc(2.2vmin*var(--z)), calc(2.05rem*var(--z)));
-      --time: clamp(calc(4.2rem*var(--z)), calc(19vmin*var(--z)), calc(16.5rem*var(--z)));
-      --money: clamp(calc(2.2rem*var(--z)), calc(7.8vmin*var(--z)), calc(6.8rem*var(--z)));
+      --hero: clamp(calc(2.3rem*var(--z)), calc(8.4vmin*var(--z)), calc(7.4rem*var(--z)));
+      --h1: clamp(calc(2rem*var(--z)), calc(6.8vmin*var(--z)), calc(6rem*var(--z)));
+      --h2: clamp(calc(1.35rem*var(--z)), calc(3.8vmin*var(--z)), calc(3.2rem*var(--z)));
+      --body: clamp(calc(1.05rem*var(--z)), calc(2.45vmin*var(--z)), calc(2.15rem*var(--z)));
+      --lbl: clamp(calc(.9rem*var(--z)), calc(1.85vmin*var(--z)), calc(1.55rem*var(--z)));
+      --time: clamp(calc(3.1rem*var(--z)), calc(13vmin*var(--z)), calc(11.5rem*var(--z)));
+      --money: clamp(calc(2rem*var(--z)), calc(6.8vmin*var(--z)), calc(5.8rem*var(--z)));
     }
 
     * {
@@ -45,21 +46,24 @@
       height: 100%;
       background: var(--ink);
       color: var(--ivory);
-      font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Textura sutil de fondo y luz ambiental GPU */
+    /* Fondo estelar sutil y luz ambiental */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: .035;
-      background-image: radial-gradient(#f7f1e3 1px, transparent 1px);
-      background-size: 28px 28px;
+      opacity: .05;
+      background-image:
+        radial-gradient(var(--gold-bright) 1px, transparent 1px),
+        radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 42px 42px, 68px 68px;
+      background-position: 0 0, 21px 21px;
     }
 
     .ambient-glow {
@@ -69,22 +73,17 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      opacity: .22;
-      filter: blur(90px);
-      background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
-      top: -18vmax;
-      right: -12vmax;
+      opacity: .16;
+      filter: blur(110px);
+      background: radial-gradient(circle, var(--gold) 0%, transparent 68%);
+      top: -22vmax;
+      right: -15vmax;
       animation: driftGlow 16s ease-in-out infinite alternate;
     }
 
     @keyframes driftGlow {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-
-      100% {
-        transform: translate3d(-6vmax, 5vmax, 0) scale(1.12);
-      }
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-7vmax, 6vmax, 0) scale(1.12); }
     }
 
     .swiper {
@@ -94,20 +93,19 @@
       z-index: 2;
     }
 
+    /* Degradado de fondo más sutil para no opacar los textos */
     .swiper-slide {
       height: 100%;
       overflow-y: auto;
       scrollbar-width: none;
       overscroll-behavior-y: contain;
       background:
-        radial-gradient(85% 65% at 50% 0%, color-mix(in srgb, var(--a) 90%, transparent), transparent 76%),
-        radial-gradient(65% 55% at 85% 100%, color-mix(in srgb, var(--a) 40%, transparent), transparent 72%),
+        radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--a, #14284f) 52%, transparent), transparent 72%),
+        radial-gradient(60% 45% at 88% 100%, color-mix(in srgb, var(--a, #14284f) 28%, transparent), transparent 70%),
         var(--ink);
     }
 
-    .swiper-slide::-webkit-scrollbar {
-      display: none;
-    }
+    .swiper-slide::-webkit-scrollbar { display: none; }
 
     .wrap {
       min-height: 100%;
@@ -120,29 +118,27 @@
     .txt {
       display: flex;
       flex-direction: column;
-      gap: 2.2vmin;
+      gap: 2vmin;
       justify-content: center;
-      padding: clamp(1.25rem, 4.5vmin, 4rem);
+      padding: clamp(1.25rem, 4vmin, 3.6rem);
     }
 
-    .c {
-      align-content: center;
-    }
+    .c { align-content: center; }
 
     .c .txt {
       align-items: center;
       text-align: center;
-      max-width: 82rem;
+      max-width: 84rem;
       width: 100%;
       margin: auto;
     }
 
-    /* Animación escalonada de entrada */
+    /* Animaciones de entrada */
     .swiper-slide .txt>*,
     .swiper-slide .pic {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+      transform: translateY(18px);
+      transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1);
     }
 
     .swiper-slide-active .txt>*,
@@ -151,117 +147,82 @@
       transform: translateY(0);
     }
 
-    .swiper-slide-active .txt>*:nth-child(1) {
-      transition-delay: .04s;
-    }
+    .swiper-slide-active .txt>*:nth-child(1) { transition-delay: .04s; }
+    .swiper-slide-active .txt>*:nth-child(2) { transition-delay: .10s; }
+    .swiper-slide-active .txt>*:nth-child(3) { transition-delay: .16s; }
+    .swiper-slide-active .txt>*:nth-child(4) { transition-delay: .22s; }
+    .swiper-slide-active .txt>*:nth-child(5) { transition-delay: .28s; }
+    .swiper-slide-active .txt>*:nth-child(6) { transition-delay: .34s; }
+    .swiper-slide-active .txt>*:nth-child(7) { transition-delay: .40s; }
 
-    .swiper-slide-active .txt>*:nth-child(2) {
-      transition-delay: .10s;
-    }
-
-    .swiper-slide-active .txt>*:nth-child(3) {
-      transition-delay: .16s;
-    }
-
-    .swiper-slide-active .txt>*:nth-child(4) {
-      transition-delay: .22s;
-    }
-
-    .swiper-slide-active .txt>*:nth-child(5) {
-      transition-delay: .28s;
-    }
-
-    .swiper-slide-active .txt>*:nth-child(6) {
-      transition-delay: .34s;
-    }
-
+    /* Etiqueta superior moderna */
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: .7em;
-      color: var(--gold);
+      gap: .6em;
+      color: var(--gold-bright);
+      background: rgba(7, 13, 28, .85);
+      border: 1.5px solid rgba(245, 206, 115, .5);
+      padding: .38em 1.05em;
+      border-radius: 999px;
       font-weight: 700;
-      font-size: var(--lbl);
-      letter-spacing: .08em;
+      font-size: calc(var(--lbl) * .92);
+      letter-spacing: .09em;
       text-transform: uppercase;
+      backdrop-filter: blur(8px);
     }
 
-    .eyebrow:before {
-      content: "";
-      width: 2.2em;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-
-    .c .eyebrow:after {
-      content: "";
-      width: 2.2em;
-      height: 1px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-    }
-
-    h1,
-    h2,
-    .t,
-    .time,
-    .money,
-    .verse p {
+    h1, h2, .t, .time, .money, .verse p {
       font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     h1 {
       font-size: var(--hero);
-      line-height: 1.03;
+      line-height: 1.04;
       letter-spacing: -.01em;
       text-wrap: balance;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, .45);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, .7);
     }
 
     h2 {
       font-size: var(--h1);
-      line-height: 1.05;
+      line-height: 1.06;
       text-wrap: balance;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, .4);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, .65);
     }
 
     .acc {
       color: var(--gold);
-      background: linear-gradient(180deg, #f6dc9c 0%, var(--gold) 65%, #c99844 100%);
+      background: linear-gradient(180deg, #fff4cc 0%, var(--gold) 58%, #c9963b 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    h1 .acc,
-    h2 .acc {
-      display: block;
-    }
+    h1 .acc, h2 .acc { display: block; }
 
     .orn {
       display: flex;
       align-items: center;
       gap: 1rem;
       color: var(--gold);
-      width: min(100%, 21rem);
+      width: min(100%, 20rem);
       font-size: var(--lbl);
     }
 
-    .orn:before,
-    .orn:after {
+    .orn:before, .orn:after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold2));
+      background: linear-gradient(90deg, transparent, var(--gold));
     }
 
-    .orn:after {
-      transform: scaleX(-1);
-    }
+    .orn:after { transform: scaleX(-1); }
 
     .body {
       font-size: var(--body);
-      line-height: 1.46;
+      line-height: 1.48;
       font-weight: 500;
       color: var(--ivory);
       text-wrap: balance;
@@ -274,108 +235,105 @@
       letter-spacing: .02em;
     }
 
-    .t {
-      font-size: var(--h2);
-      line-height: 1.12;
-    }
+    .t { font-size: var(--h2); line-height: 1.14; }
 
+    /* Versículo con alto contraste */
     .verse {
       position: relative;
-      padding-left: clamp(1.2rem, 4vmin, 3rem);
-      border-left: 2px solid var(--gold2);
+      padding: .85rem 1.4rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(5, 10, 22, .85);
+      border-radius: 0 .85rem .85rem 0;
       text-align: left;
     }
 
     .c .verse {
-      border: 0;
-      padding: 0;
+      border-left: 0;
+      border-top: 1.5px solid rgba(245, 206, 115, .45);
+      border-bottom: 1.5px solid rgba(245, 206, 115, .45);
+      border-radius: .9rem;
+      padding: .95rem 1.8rem;
       text-align: center;
+      max-width: 64rem;
+      background: rgba(5, 10, 22, .85);
     }
 
     .verse p {
       font-style: italic;
       font-weight: 600;
-      font-size: calc(var(--body)*1.08);
-      line-height: 1.42;
-      text-wrap: balance;
-      color: #fbf6ec;
+      font-size: calc(var(--body) * 1.02);
+      line-height: 1.4;
+      color: #ffffff;
     }
 
     .verse cite {
       display: block;
-      margin-top: .55em;
-      font: 700 var(--lbl) 'Source Sans 3', sans-serif;
-      color: var(--gold);
+      margin-top: .45em;
+      font: 700 calc(var(--lbl) * .9) 'Plus Jakarta Sans', sans-serif;
+      color: var(--gold-bright);
       font-style: normal;
-      letter-spacing: .08em;
+      letter-spacing: .1em;
     }
 
+    /* Tarjetas más sólidas y con borde nítido */
     .card {
       width: 100%;
-      background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
-      border: 1px solid rgba(229, 190, 112, .45);
-      border-radius: .95rem;
-      padding: clamp(1.05rem, 3vmin, 2.2rem);
+      background: rgba(7, 13, 28, .88);
+      border: 1.5px solid rgba(245, 206, 115, .55);
+      border-radius: 1.15rem;
+      padding: clamp(.95rem, 2.5vmin, 1.9rem);
       display: flex;
       flex-direction: column;
-      gap: .3em;
+      gap: .35em;
       text-align: left;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .card.row {
       flex-direction: row;
       align-items: center;
-      gap: 1.3rem;
+      gap: 1.2rem;
     }
 
     .card.key {
-      background: linear-gradient(160deg, #fbf6ec 0%, var(--ivory) 100%);
-      color: var(--ink);
+      background: #ffffff;
+      color: #050914;
       border: 0;
-      outline: 1px solid var(--gold2);
-      outline-offset: -.5rem;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, .5);
+      outline: 2.5px solid var(--gold2);
+      outline-offset: -.45rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, .75);
     }
 
-    .key .lbl,
-    .key .body {
-      color: #2c2518;
+    .key .lbl, .key .body { color: #1e2430; }
+    .key .acc, .key .ic {
+      color: #8f5c0c;
+      -webkit-text-fill-color: #8f5c0c;
     }
 
-    .key .acc,
-    .key .ic {
-      color: #8a5a12;
-      -webkit-text-fill-color: #8a5a12;
-    }
-
-    .mid {
-      text-align: center;
-      align-items: center;
-    }
+    .mid { text-align: center; align-items: center; }
 
     .ic {
-      font-size: calc(var(--h2)*1.08);
+      font-size: calc(var(--h2) * 1.05);
       color: var(--gold);
       flex-shrink: 0;
-      width: 1.25em;
+      width: 1.3em;
       text-align: center;
     }
 
     .time {
       font-size: var(--time);
-      line-height: .95;
+      line-height: .96;
       font-variant-numeric: lining-nums;
     }
 
     .time small {
-      font-size: .25em;
-      margin-left: .2em;
-      font-family: 'Source Sans 3', sans-serif;
-      font-weight: 700;
-      letter-spacing: .09em;
+      font-size: .26em;
+      margin: 0 .15em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: .08em;
     }
 
     .money {
@@ -388,36 +346,141 @@
     .g2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2.2vmin;
+      gap: 2vmin;
       width: 100%;
     }
 
+    /* --- ESTILO PÓSTER MODERNO (VIGILIA / EVENTOS) --- */
+    .poster-date-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .25rem;
+      padding: .85rem 2.2rem;
+      border-radius: 1rem;
+      background: rgba(5, 11, 24, .94);
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, .7), 0 0 22px rgba(245, 206, 115, .25);
+    }
+
+    .poster-date-badge strong {
+      font-size: clamp(1.25rem, 3.3vmin, 2.5rem);
+      color: #ffffff;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .poster-date-badge span {
+      font-size: clamp(.95rem, 2.2vmin, 1.65rem);
+      color: var(--gold-bright);
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    .feature-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      background: rgba(7, 14, 30, .92);
+      border: 1.5px solid rgba(245, 206, 115, .6);
+      border-radius: 1.15rem;
+      padding: clamp(.9rem, 2.2vmin, 1.5rem);
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .65);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.05rem, 2.3vmin, 1.7rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .feature-card p {
+      font-size: clamp(.9rem, 1.85vmin, 1.35rem);
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .feature-thumb {
+      width: clamp(4.8rem, 11vmin, 8.2rem);
+      height: clamp(4.8rem, 11vmin, 8.2rem);
+      border-radius: .85rem;
+      object-fit: cover;
+      border: 1.5px solid rgba(245, 206, 115, .65);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
+    }
+
+    .tags-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem;
+      width: 100%;
+    }
+
+    .tag-pill {
+      background: rgba(7, 13, 28, .9);
+      border: 1px solid rgba(245, 206, 115, .45);
+      color: #ffffff;
+      padding: .38rem .95rem;
+      border-radius: 999px;
+      font-size: calc(var(--lbl) * .88);
+      font-weight: 600;
+    }
+
+    .loc-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem 1.8rem;
+      border-radius: .95rem;
+      background: rgba(7, 13, 28, .92);
+      border: 1.5px solid var(--gold);
+      font-size: clamp(1rem, 2.3vmin, 1.75rem);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .loc-banner i { color: var(--gold-bright); }
+
+    /* Barra de progreso */
     .bar {
       width: 100%;
-      height: clamp(1.35rem, 3.6vmin, 2.8rem);
+      height: clamp(1.35rem, 3.4vmin, 2.5rem);
       border-radius: 999px;
-      background: rgba(0, 0, 0, .45);
-      border: 1px solid var(--gold2);
+      background: rgba(0, 0, 0, .65);
+      border: 1.5px solid var(--gold2);
       padding: 4px;
       overflow: hidden;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, .6);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75);
     }
 
     .bar i {
       display: block;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold2), #f6dc9c, var(--gold));
-      box-shadow: 0 0 20px rgba(229, 190, 112, .55);
+      background: linear-gradient(90deg, var(--gold2), var(--gold-bright), var(--gold));
+      box-shadow: 0 0 20px rgba(245, 206, 115, .6);
+      transition: width .8s ease;
     }
 
+    /* Imágenes */
     .pic {
       position: relative;
       order: -1;
       height: 30vh;
       min-height: 12rem;
-      background: #0f172a;
+      background: #0b1222;
       overflow: hidden;
+      border-radius: 0;
     }
 
     .pic img {
@@ -429,15 +492,14 @@
       transition: transform .9s cubic-bezier(.22, 1, .36, 1);
     }
 
-    .swiper-slide-active .pic img {
-      transform: scale(1.03);
-    }
+    .swiper-slide-active .pic img { transform: scale(1.03); }
 
     .pic:before {
       content: "";
       position: absolute;
       inset: .75rem;
-      border: 1px solid rgba(247, 241, 227, .68);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: .45rem;
       z-index: 2;
       pointer-events: none;
     }
@@ -446,13 +508,13 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(6, 10, 18, .82), transparent 58%);
+      background: linear-gradient(to top, rgba(2, 4, 10, .88), transparent 58%);
     }
 
     .cap {
       position: absolute;
-      left: 1.6rem;
-      bottom: 1.3rem;
+      left: 1.5rem;
+      bottom: 1.2rem;
       z-index: 3;
       font: 700 var(--h2)/1.05 'Playfair Display', serif;
       text-align: left;
@@ -460,188 +522,140 @@
 
     .cap small {
       display: block;
-      font: 700 var(--lbl) 'Source Sans 3', sans-serif;
-      color: var(--gold);
+      font: 700 var(--lbl) 'Plus Jakarta Sans', sans-serif;
+      color: var(--gold-bright);
       margin-bottom: .2rem;
       text-transform: uppercase;
       letter-spacing: .06em;
     }
 
     .avatar {
-      width: clamp(9rem, 25vmin, 17rem);
+      width: clamp(8.5rem, 23vmin, 16rem);
       aspect-ratio: 1;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--gold);
       outline: 1px solid var(--gold2);
-      outline-offset: .55rem;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, .7), 0 0 35px rgba(229, 190, 112, .18);
+      outline-offset: .5rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .75), 0 0 35px rgba(245, 206, 115, .25);
     }
 
-    .soc {
-      display: flex;
-      gap: 1.3rem;
-    }
+    .soc { display: flex; gap: 1.2rem; }
 
     .soc a {
-      width: 4.6rem;
-      height: 4.6rem;
+      width: 4.3rem;
+      height: 4.3rem;
       border-radius: 50%;
-      border: 1px solid var(--gold);
+      border: 1.5px solid var(--gold);
       display: grid;
       place-items: center;
-      font-size: 1.9rem;
-      color: var(--ivory);
-      background: rgba(255, 255, 255, .06);
+      font-size: 1.75rem;
+      color: #ffffff;
+      background: rgba(7, 13, 28, .85);
       text-decoration: none;
-      transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
     }
 
     .soc a:hover {
       background: var(--gold);
       color: var(--ink);
       transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(229, 190, 112, .35);
     }
 
     .logo {
-      width: clamp(8rem, 21vmin, 14.5rem);
+      width: clamp(7.5rem, 19vmin, 13.5rem);
       border-radius: 1.3rem;
       background: #fff;
       padding: .55rem;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, .65), 0 0 30px rgba(255, 255, 255, .12);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .75);
     }
 
     .copy-btn {
-      margin-top: .85rem;
+      margin-top: .75rem;
       align-self: flex-start;
       background: var(--ink);
-      color: var(--ivory);
+      color: #ffffff;
       border: 1px solid var(--gold2);
       border-radius: 999px;
-      padding: .55rem 1.25rem;
-      font: 700 1rem 'Source Sans 3', sans-serif;
+      padding: .55rem 1.2rem;
+      font: 700 .95rem 'Plus Jakarta Sans', sans-serif;
       display: inline-flex;
       align-items: center;
       gap: .5rem;
       cursor: pointer;
-      transition: background .2s ease, transform .15s ease;
     }
 
-    .copy-btn:hover {
-      background: #151f33;
-    }
-
-    .copy-btn:active {
-      transform: scale(.97);
-    }
-
-    /* Footer de cierre en diapositiva final */
     .closing-footer {
       width: 100%;
       max-width: 44rem;
-      margin-top: 1.2vmin;
-      padding-top: 2vmin;
-      border-top: 1px solid rgba(229, 190, 112, .28);
+      margin-top: 1vmin;
+      padding-top: 1.8vmin;
+      border-top: 1px solid rgba(245, 206, 115, .3);
       display: flex;
       flex-direction: column;
-      gap: .45rem;
+      gap: .4rem;
       align-items: center;
     }
 
     @media (min-aspect-ratio:5/4) {
-      .wrap {
-        padding: 0 9vmin 8.5vmin;
-      }
-
+      .wrap { padding: 0 8.5vmin 8vmin; }
       .two {
-        grid-template-columns: 1.1fr .9fr;
+        grid-template-columns: 1.08fr .92fr;
         align-content: center;
-        column-gap: 6vmin;
+        column-gap: 5.5vmin;
       }
-
       .two .pic {
         order: 0;
         height: 66vh;
-        border-radius: .55rem;
+        border-radius: 1rem;
         align-self: center;
-        margin-top: 3vh;
-        box-shadow: 0 28px 65px rgba(0, 0, 0, .65);
+        margin-top: 2vh;
+        box-shadow: 0 28px 65px rgba(0, 0, 0, .75);
       }
-
-      .two.rev .pic {
-        order: -1;
-      }
-
-      .two .txt,
-      .c .txt {
-        padding: 4vmin 0;
-      }
-
-      .g2 {
-        grid-template-columns: 1fr 1fr;
-      }
+      .two.rev .pic { order: -1; }
+      .two .txt, .c .txt { padding: 3.5vmin 0; }
+      .g2 { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (min-aspect-ratio:5/4) and (max-width:1023px) {
-      .wrap {
-        padding-bottom: 5.8rem;
-      }
-    }
-
-    /* Controles superiores */
+    /* Controles Swiper */
     .swiper-pagination {
       top: 0 !important;
       bottom: auto !important;
       height: .42rem !important;
-      background: rgba(255, 255, 255, .1) !important;
+      background: rgba(255, 255, 255, .12) !important;
     }
 
     .swiper-pagination-progressbar-fill {
-      background: linear-gradient(90deg, var(--gold2), #f6dc9c) !important;
+      background: linear-gradient(90deg, var(--gold2), var(--gold-bright)) !important;
     }
 
-    .swiper-button-next,
-    .swiper-button-prev {
-      width: 4.4rem !important;
-      height: 4.4rem !important;
+    .swiper-button-next, .swiper-button-prev {
+      width: 4.2rem !important;
+      height: 4.2rem !important;
       border-radius: 50%;
-      background: var(--ivory);
+      background: #ffffff;
       border: 2px solid var(--gold2);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .65);
-      transition: transform .2s ease, background .2s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .75);
+      transition: transform .2s ease;
     }
 
-    .swiper-button-next:hover,
-    .swiper-button-prev:hover {
-      transform: scale(1.06);
-      background: #fff;
-    }
+    .swiper-button-next:hover, .swiper-button-prev:hover { transform: scale(1.07); }
 
-    .swiper-button-next:after,
-    .swiper-button-prev:after {
+    .swiper-button-next:after, .swiper-button-prev:after {
       font-family: 'Font Awesome 6 Free';
       font-weight: 900;
-      font-size: 1.55rem !important;
+      font-size: 1.45rem !important;
       color: var(--ink);
     }
 
-    .swiper-button-next:after {
-      content: '\f061' !important;
-    }
-
-    .swiper-button-prev:after {
-      content: '\f060' !important;
-    }
+    .swiper-button-next:after { content: '\f061' !important; }
+    .swiper-button-prev:after { content: '\f060' !important; }
 
     @media(max-width:1023px) {
-      .swiper-button-next,
-      .swiper-button-prev {
-        display: none !important;
-      }
+      .swiper-button-next, .swiper-button-prev { display: none !important; }
     }
 
-    /* Footer persistente de escritorio */
+    /* Footer escritorio */
     .foot {
       display: none;
       position: fixed;
@@ -649,65 +663,70 @@
       right: 0;
       bottom: 0;
       z-index: 90;
-      padding: .85rem 3.5vmin;
+      padding: .8rem 3vmin;
       justify-content: space-between;
       align-items: center;
       color: var(--mute);
-      font: 600 .98rem 'Source Sans 3', sans-serif;
-      letter-spacing: .05em;
-      background: linear-gradient(to top, rgba(6, 10, 18, .92) 0%, rgba(6, 10, 18, .55) 70%, transparent 100%);
-      border-top: 1px solid rgba(229, 190, 112, .14);
+      font: 600 .95rem 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(to top, rgba(2, 4, 10, .96) 0%, rgba(2, 4, 10, .75) 75%, transparent 100%);
+      border-top: 1px solid rgba(245, 206, 115, .2);
     }
 
-    .foot .foot-item {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-    }
-
-    .foot i {
-      color: var(--gold);
-    }
+    .foot-group { display: inline-flex; align-items: center; gap: .75rem; }
+    .foot i { color: var(--gold); }
 
     .foot-pill {
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(229, 190, 112, .3);
-      padding: .25rem .85rem;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(245, 206, 115, .35);
+      padding: .25rem .8rem;
       border-radius: 999px;
-      color: var(--ivory);
+      color: #ffffff;
       font-weight: 700;
     }
 
-    .foot-home-link {
+    .foot-btn {
       display: inline-flex;
       align-items: center;
       gap: .45rem;
-      padding: .35rem 1rem;
+      padding: .38rem .95rem;
       border-radius: 999px;
       border: 1px solid var(--gold2);
-      background: rgba(229, 190, 112, .12);
-      color: var(--gold);
+      background: rgba(245, 206, 115, .14);
+      color: var(--gold-bright);
       text-decoration: none;
-      font-weight: 700;
+      font: 700 .85rem 'Plus Jakarta Sans', sans-serif;
       text-transform: uppercase;
-      letter-spacing: .08em;
-      transition: background .2s ease, color .2s ease, transform .15s ease;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
     }
 
-    .foot-home-link:hover {
-      background: var(--gold);
-      color: var(--ink);
+    .foot-btn:hover { background: var(--gold); color: var(--ink); }
+    .foot-btn:hover i { color: var(--ink); }
+
+    @media(min-width:1024px) { .foot { display: flex; } }
+
+    /* Botón flotante de edición en móvil */
+    .fab-edit {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 120;
+      width: 2.9rem;
+      height: 2.9rem;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(7, 13, 28, .92);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .65);
     }
 
-    .foot-home-link:hover i {
-      color: var(--ink);
-    }
-
-    @media(min-width:1024px) {
-      .foot {
-        display: flex;
-      }
-    }
+    @media(min-width:1024px) { .fab-edit { display: none; } }
 
     /* Navegación móvil */
     .mnav {
@@ -715,17 +734,16 @@
       left: 50%;
       transform: translateX(-50%);
       bottom: calc(.85rem + env(safe-area-inset-bottom, 12px));
-      width: 97%;
+      width: 96%;
       max-width: 460px;
       z-index: 130;
       display: flex;
-      background: rgba(13, 20, 36, .95);
+      background: rgba(7, 13, 28, .96);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--gold2);
       border-radius: 999px;
       padding: .35rem;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, .9);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .95);
     }
 
     .mnav a {
@@ -737,486 +755,1053 @@
       border-radius: 999px;
       color: var(--mute);
       font-weight: 700;
-      font-size: .85rem;
+      font-size: .8rem;
       text-decoration: none;
-      transition: background .2s ease, color .2s ease;
     }
 
-    .mnav i {
-      font-size: 1.45rem;
-      margin-bottom: .1rem;
+    .mnav i { font-size: 1.35rem; margin-bottom: .1rem; }
+    .mnav a.on { background: var(--gold); color: var(--ink); }
+
+    @media(min-width:1024px) { .mnav { display: none; } }
+
+    /* ================= MODAL EDITOR REUTILIZABLE ================= */
+    .editor-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(2, 4, 10, .86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
     }
 
-    .mnav a.on {
+    .editor-backdrop.open { display: flex; }
+
+    .editor-modal {
+      width: min(1100px, 100%);
+      height: min(88vh, 820px);
+      background: #080f20;
+      border: 1.5px solid rgba(245, 206, 115, .5);
+      border-radius: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .9);
+      color: #ffffff;
+    }
+
+    .ed-head {
+      padding: 1rem 1.4rem;
+      background: #040812;
+      border-bottom: 1px solid rgba(245, 206, 115, .25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ed-head h3 {
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .ed-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    .ed-btn {
+      padding: .48rem .9rem;
+      border-radius: .6rem;
+      border: 1px solid rgba(245, 206, 115, .4);
+      background: rgba(255, 255, 255, .07);
+      color: #fff;
+      font: 700 .82rem 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .ed-btn:hover { background: rgba(255, 255, 255, .15); }
+    .ed-btn.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    .ed-btn.primary:hover { background: var(--gold-bright); }
+    .ed-btn.danger { border-color: #ef4444; color: #fca5a5; }
+
+    .ed-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+    }
+
+    @media(max-width:780px) {
+      .ed-body { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
+    }
+
+    .ed-list {
+      border-right: 1px solid rgba(245, 206, 115, .2);
+      overflow-y: auto;
+      padding: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      background: #050a16;
+    }
+
+    .ed-item {
+      padding: .65rem .75rem;
+      border-radius: .7rem;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: rgba(255, 255, 255, .04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      cursor: pointer;
+      font-size: .85rem;
+    }
+
+    .ed-item.active {
+      border-color: var(--gold);
+      background: rgba(245, 206, 115, .16);
+    }
+
+    .ed-item.hidden-slide { opacity: .45; }
+
+    .ed-item-title {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .ed-mini-btns { display: flex; gap: .25rem; align-items: center; }
+
+    .ed-mini {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: .4rem;
+      border: 0;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      cursor: pointer;
+      font-size: .75rem;
+    }
+
+    .ed-form {
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .95rem;
+    }
+
+    .ed-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+
+    @media(max-width:640px) { .ed-row { grid-template-columns: 1fr; } }
+
+    .ed-field { display: flex; flex-direction: column; gap: .32rem; }
+    .ed-field label { font-size: .78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; }
+
+    .ed-field input, .ed-field textarea, .ed-field select {
+      width: 100%;
+      padding: .62rem .8rem;
+      border-radius: .6rem;
+      border: 1px solid rgba(245, 206, 115, .3);
+      background: #03060f;
+      color: #fff;
+      font: 500 .9rem 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .ed-field textarea { min-height: 70px; resize: vertical; }
+
+    .ed-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
       background: var(--gold);
       color: var(--ink);
+      padding: .65rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .9rem;
+      z-index: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .6);
     }
 
-    @media(min-width:1024px) {
-      .mnav {
-        display: none;
-      }
-    }
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: 4px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-
-      .swiper-slide .txt>*,
-      .swiper-slide .pic {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
+    .ed-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 
 <body>
-
   <div class="ambient-glow" aria-hidden="true"></div>
 
+  <!-- Botón flotante móvil para editar -->
+  <button class="fab-edit" id="btnOpenEditorMobile" title="Editar avisos" aria-label="Editar avisos">
+    <i class="fas fa-pen-to-square"></i>
+  </button>
+
   <main class="swiper mySwiper">
-    <div class="swiper-wrapper">
-
-      <!-- 01. PORTADA -->
-      <section class="swiper-slide" style="--a:#14284f">
-        <div class="wrap c">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-cross"></i> Avisos de la semana</div>
-            <h1>Iglesia Adventista <span class="acc">San Francisco de Limache</span></h1>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <p class="body">Bienvenidos a nuestra casa de adoración. Desliza para explorar los ministerios, programas y
-              anuncios preparados para esta semana.</p>
-            <div class="card key row" style="max-width:44rem">
-              <i class="fa-regular fa-calendar-days ic"></i>
-              <div>
-                <p class="lbl">Programa semanal</p>
-                <p id="fecha-programa" class="t">Cargando fecha...</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02. AVENTUREROS -->
-      <section class="swiper-slide" style="--a:#3f1a22">
-        <div class="wrap two">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-campground"></i> Aventureros</div>
-            <h2>Gedeones <span class="acc">de Limache</span></h2>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <p class="body">Formando pequeños líderes para Cristo a través de la naturaleza, el servicio y el amor a
-              Dios. Un ministerio dedicado a los más pequeños.</p>
-            <div class="card row">
-              <i class="fab fa-whatsapp ic"></i>
-              <div>
-                <p class="lbl">Canal oficial</p>
-                <p class="body" style="font-weight:700">Información vía WhatsApp comunitario y grupo de Aventureros.</p>
-              </div>
-            </div>
-          </div>
-          <div class="pic">
-            <img src="imagenes/avent.png" alt="Club de Aventureros Gedeones">
-          </div>
-        </div>
-      </section>
-
-      <!-- 03. JÓVENES -->
-      <section class="swiper-slide" style="--a:#4a3a10">
-        <div class="wrap two rev">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-users"></i> Ministerio Joven</div>
-            <h2>Sociedad de <span class="acc">Jóvenes</span></h2>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <div class="verse">
-              <p>"Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes..."</p>
-              <cite>1 TIMOTEO 4:12</cite>
-            </div>
-            <div class="card row">
-              <i class="fab fa-whatsapp ic"></i>
-              <p class="body" style="font-weight:700">Coordinación en grupo JA</p>
-            </div>
-          </div>
-          <div class="pic">
-            <img src="imagenes/ja.jpg" alt="Sociedad de Jóvenes" loading="lazy">
-          </div>
-        </div>
-      </section>
-
-      <!-- 04. MIÉRCOLES DE ORACIÓN -->
-      <section class="swiper-slide" style="--a:#0f3550">
-        <div class="wrap c">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-hands-praying"></i> Culto de semana</div>
-            <h1>Miércoles <span class="acc">de Oración</span></h1>
-            <div class="card key mid" style="max-width:56rem">
-              <p class="lbl">Todos los miércoles en el templo</p>
-              <p class="time">18:30<small>HRS</small></p>
-              <p class="t" style="font-size:var(--body)">
-                <i class="fas fa-location-dot ic" style="font-size:1em;width:auto"></i> Carrera #131, Limache
-              </p>
-            </div>
-            <div class="verse">
-              <p>"Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces."</p>
-              <cite>JEREMÍAS 33:3</cite>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05. ASA -->
-      <section class="swiper-slide" style="--a:#4a2410">
-        <div class="wrap two rev">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-hand-holding-heart"></i> Acción solidaria</div>
-            <h2>Ministerio <span class="acc">ASA</span></h2>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <p class="body">Colabora con alimentos no perecibles para apoyar a quienes más lo necesitan en nuestra
-              comunidad local.</p>
-            <div class="card key">
-              <p class="lbl">Prioridad urgente este mes</p>
-              <p class="t">Alimentos No Perecibles</p>
-            </div>
-          </div>
-          <div class="pic">
-            <img src="imagenes/asa.jpg" alt="Ministerio Acción Solidaria Adventista" loading="lazy"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=900'">
-          </div>
-        </div>
-      </section>
-
-      <!-- 06. DORCAS -->
-      <section class="swiper-slide" style="--a:#4a1a3a">
-        <div class="wrap two">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-scissors"></i> Tejidos de amor</div>
-            <h2>Ministerio <span class="acc">Dorcas</span></h2>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <p class="body">Abrigando corazones y extendiendo el amor de Jesús con cada puntada. Te invitamos a ser
-              parte de esta hermosa obra manual y espiritual.</p>
-            <div class="card row">
-              <i class="fas fa-calendar-day ic"></i>
-              <div>
-                <p class="lbl">Reunión semanal</p>
-                <p class="body" style="font-weight:700">Martes 16:00 h</p>
-              </div>
-            </div>
-            <div class="card row">
-              <i class="fas fa-location-dot ic"></i>
-              <div>
-                <p class="lbl">Ubicación</p>
-                <p class="body" style="font-weight:700">Sala Multiuso · Templo Central</p>
-              </div>
-            </div>
-          </div>
-          <div class="pic">
-            <img src="imagenes/dorcas.jpg" alt="Ministerio Dorcas" loading="lazy">
-          </div>
-        </div>
-      </section>
-
-      <!-- 07. PROYECTO BUTACAS (VISUAL) -->
-      <section class="swiper-slide" style="--a:#123d2a">
-        <div class="wrap c">
-          <div class="txt" style="max-width:none">
-            <div class="eyebrow"><i class="fas fa-eye"></i> Visión del proyecto</div>
-            <h2>Campaña <span class="acc">Nuevas Butacas</span></h2>
-            <div class="g2">
-              <div class="pic" style="height:36vh;order:0">
-                <img src="imagenes/templo1.jpeg" alt="Estado actual de las bancas de madera" loading="lazy">
-                <p class="cap"><small>Estado actual</small>Bancas de Madera</p>
-              </div>
-              <div class="pic" style="height:36vh;order:0">
-                <img src="imagenes/templo3.jpeg" alt="Visualización del proyecto de nuevas butacas" loading="lazy">
-                <p class="cap"><small>Proyecto visualizado</small>Nuevas Butacas</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 08. PROYECTO BUTACAS (FINANZAS) -->
-      <section class="swiper-slide" style="--a:#0f3d33">
-        <div class="wrap c">
-          <div class="txt" style="max-width:80rem">
-            <div class="eyebrow"><i class="fas fa-chart-pie"></i> Avance financiero</div>
-            <h2>Proyecto Butacas <span class="acc">para el Templo</span></h2>
-            <div class="g2">
-              <div class="card">
-                <p class="lbl">Acumulado</p>
-                <p class="money acc">$1.500.000</p>
-              </div>
-              <div class="card">
-                <p class="lbl">Meta</p>
-                <p class="money">$3.000.000</p>
-              </div>
-            </div>
-            <div style="width:100%;text-align:left">
-              <p class="t" style="font-size:var(--h1);margin-bottom:.15em">50,00% <span class="lbl">Logrado</span></p>
-              <div class="bar" role="progressbar" aria-valuenow="50.00" aria-valuemin="0" aria-valuemax="100">
-                <i style="width:50.00%"></i>
-              </div>
-            </div>
-            <div class="card key">
-              <p class="t">
-                <i class="fas fa-circle-exclamation ic" style="font-size:1em;width:auto"></i> Faltan: $1.500.000
-              </p>
-            </div>
-            <div class="verse">
-              <p>"Cada uno dé como propuso en su corazón..."</p>
-              <cite>2 CORINTIOS 9:7</cite>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 09. DIEZMOS Y OFRENDAS
-      <section class="swiper-slide" style="--a:#4a3512">
-        <div class="wrap c">
-          <div class="txt" style="max-width:82rem">
-            <h2>Diezmos y <span class="acc">Ofrendas</span></h2>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <p class="body">Datos oficiales para transferencias electrónicas.</p>
-            <div class="g2" style="align-items:stretch">
-              <div class="card key">
-                <p class="t"><i class="fas fa-university ic" style="font-size:1em;width:auto"></i> Banco de Chile</p>
-                <p class="lbl">Cuenta Corriente</p>
-                <p class="time" style="font-size:calc(var(--time)*.45);letter-spacing:.04em">927 4507</p>
-                <p class="lbl">Titular</p>
-                <p class="body" style="font-weight:700">IASD San Francisco Limache</p>
-                <p class="lbl">RUT</p>
-                <p class="body" style="font-weight:700">65.002.737-K</p>
-                <button id="bCopyBank" type="button" class="copy-btn">
-                  <i class="fa-regular fa-copy"></i> <span>Copiar datos bancarios</span>
-                </button>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:2.2vmin">
-                <div class="card row">
-                  <span class="t acc">1</span>
-                  <div>
-                    <p class="body" style="font-weight:700">Transferencia</p>
-                    <p class="lbl">Usa estos datos desde tu banco.</p>
-                  </div>
-                </div>
-                <div class="card row">
-                  <span class="t acc">2</span>
-                  <div>
-                    <p class="body" style="font-weight:700">Comprobante</p>
-                    <p class="lbl">Envía el recibo a Tesorería (<b>Hna. Viviana</b>) especificando el destino.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> -->
-
-      <!-- VIGILIA DE AÑO NUEVO 2027 -->
-      <section class="swiper-slide" style="--a:#131b3a">
-        <div class="wrap c">
-          <div class="txt">
-            <div class="eyebrow"><i class="fas fa-moon"></i> IASD San Francisco de Limache</div>
-            <h1>Vigilia <span class="acc">Año Nuevo 2027</span></h1>
-            <div class="card key mid" style="max-width:56rem">
-              <p class="lbl">Sábado 2 de Enero · ¡Comencemos el año en oración!</p>
-              <p class="time">22:00 <small>A</small> 05:00<small>HRS</small></p>
-              <p class="t" style="font-size:var(--body); margin-bottom:.6rem">
-                <i class="fas fa-mug-hot ic" style="font-size:1em;width:auto"></i> Tendremos <strong>2 breaks</strong> durante la noche y cerraremos con un <strong>rico desayuno</strong>.
-              </p>
-              <p class="t" style="font-size:var(--body)">
-                <i class="fas fa-location-dot ic" style="font-size:1em;width:auto"></i> Carrera #131, Limache
-              </p>
-            </div>
-            <div class="verse">
-              <p>"Por la misericordia de Jehová no hemos sido consumidos... Nuevas son cada mañana; grande es tu fidelidad."</p>
-              <cite>LAMENTACIONES 3:22-23</cite>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. ANCIANO DE TURNO -->
-      <section class="swiper-slide" style="--a:#1f2a3d">
-        <div class="wrap c">
-          <div class="txt">
-            <img id="foto-anciano" class="avatar" src="imagenes/anciano.jpg" alt="Anciano de turno"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400'">
-            <div class="eyebrow">Anciano de turno · <span id="mes-anciano">Mes actual</span></div>
-            <h1 id="nombre-anciano">Víctor Recabarren</h1>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <div class="verse" style="max-width:60rem">
-              <p>"Obedeced a vuestros pastores, y sujetaos a ellos; porque ellos velan por vuestras almas, como quienes
-                han de dar cuenta."</p>
-              <cite>HEBREOS 13:17</cite>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 11. CIERRE Y FOOTER -->
-      <section class="swiper-slide" style="--a:#14284f">
-        <div class="wrap c">
-          <div class="txt">
-            <img class="logo" src="imagenes/logo.jpg" alt="Emblema oficial" loading="lazy"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=400'">
-            <h2>¡Feliz Sábado <span class="acc">y Bendecida Semana!</span></h2>
-            <div class="orn"><i class="fas fa-cross"></i></div>
-            <p class="body">Síguenos y comparte nuestras transmisiones en vivo</p>
-            <div class="soc">
-              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-              <a href="https://www.youtube.com/@iasdsanfranciscodelimache" target="_blank" rel="noopener noreferrer"
-                aria-label="YouTube">
-                <i class="fab fa-youtube"></i>
-              </a>
-            </div>
-            <footer class="closing-footer">
-              <p class="lbl"><i class="fas fa-location-dot acc"></i> Carrera #131 · San Francisco de Limache</p>
-              <p class="lbl" style="font-size:calc(var(--lbl)*.88)">&copy; <span id="anio-footer">2026</span> Todos los
-                derechos reservados · Diseñado por <b class="acc">MG Servicios</b></p>
-            </footer>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
+    <div class="swiper-wrapper" id="slides-container"></div>
     <div class="swiper-pagination"></div>
     <div class="swiper-button-prev" aria-label="Aviso anterior"></div>
     <div class="swiper-button-next" aria-label="Siguiente aviso"></div>
   </main>
 
-  <!-- Footer persistente de escritorio -->
+  <!-- Footer escritorio -->
   <footer class="foot" aria-label="Información del pie de página">
-    <span class="foot-item"><i class="fas fa-location-dot"></i>Carrera #131 · Limache</span>
-    <span class="foot-item"><span id="slide-title" style="color:var(--gold)">Portada</span> <span class="foot-pill"
-        id="count" aria-live="polite">1 / 11</span></span>
-
-    <a href="index.html" class="foot-home-link" aria-label="Volver a la página principal">
-      <i class="fas fa-house"></i> Inicio
-    </a>
+    <span class="foot-group"><i class="fas fa-location-dot"></i> Carrera #131 · Limache</span>
+    <span class="foot-group">
+      <span id="slide-title" style="color:var(--gold-bright);font-weight:700">Portada</span>
+      <span class="foot-pill" id="count" aria-live="polite">1 / 1</span>
+    </span>
+    <span class="foot-group">
+      <button type="button" class="foot-btn" id="btnOpenEditor">
+        <i class="fas fa-pen-to-square"></i> Editar Avisos
+      </button>
+      <a href="index.html" class="foot-btn" aria-label="Volver a la página principal">
+        <i class="fas fa-house"></i> Inicio
+      </a>
+    </span>
   </footer>
 
   <!-- Navegación móvil -->
   <nav class="mnav" aria-label="Navegación principal">
     <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
-    <a href="javascript:void(0)" class="on" onclick="sw.slideTo(0)"><i
-        class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+    <a href="javascript:void(0)" class="on" onclick="sw && sw.slideTo(0)"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
     <a href="cronograma.html"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
     <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
   </nav>
 
+  <!-- MODAL EDITOR VISUAL -->
+  <div class="editor-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-label="Editor de avisos">
+    <div class="editor-modal">
+      <div class="ed-head">
+        <h3><i class="fas fa-sliders"></i> Editor de Avisos · IASD San Francisco</h3>
+        <div class="ed-actions">
+          <button type="button" class="ed-btn" id="btnAddSlide"><i class="fas fa-plus"></i> Nuevo Aviso</button>
+          <button type="button" class="ed-btn" id="btnCopyConfig" title="Copia la configuración para pegarla en el código HTML"><i class="fas fa-code"></i> Copiar Código</button>
+          <button type="button" class="ed-btn danger" id="btnResetSlides"><i class="fas fa-rotate-left"></i> Restaurar</button>
+          <button type="button" class="ed-btn primary" id="btnSaveClose"><i class="fas fa-check"></i> Guardar y Ver</button>
+        </div>
+      </div>
+      <div class="ed-body">
+        <aside class="ed-list" id="editorList"></aside>
+        <section class="ed-form" id="editorForm"></section>
+      </div>
+    </div>
+  </div>
+
+  <div class="ed-toast" id="edToast"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script>
+    const STORAGE_KEY = 'iasd_limache_avisos_v3';
+
+    /* =====================================================================
+       CONFIGURACIÓN REUTILIZABLE DE AVISOS (Puedes editar aquí o en pantalla)
+       ===================================================================== */
+    const DEFAULT_SLIDES = [
+      {
+        id: 'portada',
+        type: 'portada',
+        visible: true,
+        navTitle: 'Portada',
+        color: '#14284f',
+        eyebrow: 'Avisos de la semana',
+        icon: 'fas fa-cross',
+        title: 'Iglesia Adventista',
+        accent: 'San Francisco de Limache',
+        body: 'Bienvenidos a nuestra casa de adoración. Desliza para explorar los ministerios, programas y anuncios preparados para esta semana.',
+        cardLabel: 'Programa semanal'
+      },
+      {
+        id: 'vigilia-2027',
+        type: 'evento_destacado',
+        visible: true,
+        navTitle: 'Vigilia Año Nuevo 2027',
+        color: '#0e1d40',
+        eyebrow: 'IASD San Francisco de Limache',
+        icon: 'fas fa-moon',
+        title: 'Gran Vigilia',
+        accent: 'de Año Nuevo 2027',
+        body: 'Iniciando el año en oración, adoración y comunión fraternal.',
+        dateMain: 'Sábado 2 de Enero, 2027',
+        timeRange: 'Desde las 22:00 HRS hasta las 05:00 AM',
+        feat1Title: '¡Tendremos 2 Breaks!',
+        feat1Icon: 'fas fa-mug-hot',
+        feat1Text: 'Momentos de pausa, conversación y refrigerio durante la noche.',
+        feat1Img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=400',
+        feat2Title: 'Cerramos con un Rico Desayuno',
+        feat2Icon: 'fas fa-utensils',
+        feat2Text: 'Al amanecer compartiremos un delicioso desayuno juntos.',
+        feat2Img: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&q=80&w=400',
+        tags: 'Alabanza, Oración Intercesora, Mensaje Especial, Testimonios, Comunión',
+        location: 'Carrera #131, Limache · Templo IASD San Francisco',
+        verse: 'Por la misericordia de Jehová no hemos sido consumidos... Nuevas son cada mañana; grande es tu fidelidad.',
+        cite: 'LAMENTACIONES 3:22-23'
+      },
+      {
+        id: 'aventureros',
+        type: 'split',
+        visible: true,
+        reverse: false,
+        navTitle: 'Aventureros',
+        color: '#3f1a22',
+        eyebrow: 'Aventureros',
+        icon: 'fas fa-campground',
+        title: 'Gedeones',
+        accent: 'de Limache',
+        body: 'Formando pequeños líderes para Cristo a través de la naturaleza, el servicio y el amor a Dios. Un ministerio dedicado a los más pequeños.',
+        cardIcon: 'fab fa-whatsapp',
+        cardLabel: 'Canal oficial',
+        cardText: 'Información vía WhatsApp comunitario y grupo de Aventureros.',
+        image: 'imagenes/avent.png',
+        fallback: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&q=80&w=900'
+      },
+      {
+        id: 'jovenes',
+        type: 'split',
+        visible: true,
+        reverse: true,
+        navTitle: 'Jóvenes',
+        color: '#4a3a10',
+        eyebrow: 'Ministerio Joven',
+        icon: 'fas fa-users',
+        title: 'Sociedad de',
+        accent: 'Jóvenes',
+        verse: 'Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes...',
+        cite: '1 TIMOTEO 4:12',
+        cardIcon: 'fab fa-whatsapp',
+        cardLabel: 'Coordinación',
+        cardText: 'Coordinación en grupo JA',
+        image: 'imagenes/ja.jpg',
+        fallback: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=900'
+      },
+      {
+        id: 'miercoles',
+        type: 'horario',
+        visible: true,
+        navTitle: 'Miércoles de Oración',
+        color: '#0f3550',
+        eyebrow: 'Culto de semana',
+        icon: 'fas fa-hands-praying',
+        title: 'Miércoles',
+        accent: 'de Oración',
+        cardLabel: 'Todos los miércoles en el templo',
+        timeMain: '18:30',
+        timeSuffix: 'HRS',
+        location: 'Carrera #131, Limache',
+        verse: 'Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces.',
+        cite: 'JEREMÍAS 33:3'
+      },
+      {
+        id: 'oracion-intercesora',
+        type: 'horario',
+        visible: true,
+        navTitle: 'Oración Intercesora',
+        color: '#24184a',
+        eyebrow: 'Ministerio de Oración',
+        icon: 'fas fa-hands-praying',
+        title: 'Oración',
+        accent: 'Intercesora',
+        cardLabel: 'Todos los sábados en el templo',
+        timeMain: '16:00',
+        timeSuffix: 'HRS',
+        location: 'Carrera #131, Limache',
+        verse: 'Orando en todo tiempo con toda oración y súplica en el Espíritu, y velando en ello con toda perseverancia y súplica por todos los santos.',
+        cite: 'EFESIOS 6:18'
+      },
+      {
+        id: 'asa',
+        type: 'split',
+        visible: true,
+        reverse: true,
+        navTitle: 'Ministerio ASA',
+        color: '#4a2410',
+        eyebrow: 'Acción solidaria',
+        icon: 'fas fa-hand-holding-heart',
+        title: 'Ministerio',
+        accent: 'ASA',
+        body: 'Colabora con alimentos no perecibles para apoyar a quienes más lo necesitan en nuestra comunidad local.',
+        highlightCard: true,
+        cardLabel: 'Prioridad urgente este mes',
+        cardText: 'Alimentos No Perecibles',
+        image: 'imagenes/asa.jpg',
+        fallback: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=900'
+      },
+      {
+        id: 'dorcas',
+        type: 'split',
+        visible: true,
+        reverse: false,
+        navTitle: 'Ministerio Dorcas',
+        color: '#4a1a3a',
+        eyebrow: 'Tejidos de amor',
+        icon: 'fas fa-scissors',
+        title: 'Ministerio',
+        accent: 'Dorcas',
+        body: 'Abrigando corazones y extendiendo el amor de Jesús con cada puntada. Te invitamos a ser parte de esta hermosa obra manual y espiritual.',
+        cardIcon: 'fas fa-calendar-day',
+        cardLabel: 'Reunión semanal',
+        cardText: 'Martes 16:00 h · Sala Multiuso Templo Central',
+        image: 'imagenes/dorcas.jpg',
+        fallback: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&q=80&w=900'
+      },
+      {
+        id: 'butacas-vision',
+        type: 'comparativa',
+        visible: true,
+        navTitle: 'Visión Butacas',
+        color: '#123d2a',
+        eyebrow: 'Visión del proyecto',
+        icon: 'fas fa-eye',
+        title: 'Campaña',
+        accent: 'Nuevas Butacas',
+        img1: 'imagenes/templo1.jpeg',
+        cap1Small: 'Estado actual',
+        cap1Title: 'Bancas de Madera',
+        img2: 'imagenes/templo3.jpeg',
+        cap2Small: 'Proyecto visualizado',
+        cap2Title: 'Nuevas Butacas'
+      },
+      {
+        id: 'butacas-finanzas',
+        type: 'finanzas',
+        visible: true,
+        navTitle: 'Avance Butacas',
+        color: '#0f3d33',
+        eyebrow: 'Avance financiero',
+        icon: 'fas fa-chart-pie',
+        title: 'Proyecto Butacas',
+        accent: 'para el Templo',
+        acumulado: 1500000,
+        meta: 3000000,
+        verse: 'Cada uno dé como propuso en su corazón...',
+        cite: '2 CORINTIOS 9:7'
+      },
+      {
+        id: 'diezmos',
+        type: 'banco',
+        visible: false, // Actívalo con un clic en el Editor cuando lo necesites
+        navTitle: 'Diezmos y Ofrendas',
+        color: '#4a3512',
+        eyebrow: 'Mayordomía',
+        icon: 'fas fa-university',
+        title: 'Diezmos y',
+        accent: 'Ofrendas',
+        body: 'Datos oficiales para transferencias electrónicas.',
+        banco: 'Banco de Chile',
+        tipoCuenta: 'Cuenta Corriente',
+        numeroCuenta: '927 4507',
+        titular: 'IASD San Francisco Limache',
+        rut: '65.002.737-K',
+        tesorera: 'Hna. Viviana'
+      },
+      {
+        id: 'anciano',
+        type: 'anciano',
+        visible: true,
+        navTitle: 'Anciano de Turno',
+        color: '#1f2a3d',
+        verse: 'Obedeced a vuestros pastores, y sujetaos a ellos; porque ellos velan por vuestras almas, como quienes han de dar cuenta.',
+        cite: 'HEBREOS 13:17'
+      },
+      {
+        id: 'cierre',
+        type: 'cierre',
+        visible: true,
+        navTitle: 'Cierre',
+        color: '#14284f',
+        title: '¡Feliz Sábado',
+        accent: 'y Bendecida Semana!',
+        body: 'Síguenos y comparte nuestras transmisiones en vivo',
+        logo: 'imagenes/logo.jpg',
+        facebook: '#',
+        youtube: 'https://www.youtube.com/@iasdsanfranciscodelimache',
+        location: 'Carrera #131 · San Francisco de Limache'
+      }
+    ];
+
+    /* ================= UTILIDADES Y ESTADO ================= */
     const root = document.documentElement;
     const setH = () => root.style.setProperty('--h', `${window.innerHeight}px`);
     window.addEventListener('resize', setH, { passive: true });
     window.addEventListener('orientationchange', setH, { passive: true });
     setH();
 
-    const titulosSlides = [
-      "Portada",
-      "Aventureros",
-      "Jóvenes",
-      "Miércoles de Oración",
-      "Ministerio ASA",
-      "Ministerio Dorcas",
-      "Visión Butacas",
-      "Avance Butacas",
-      "Diezmos y Ofrendas",
-      "Anciano de Turno",
-      "Cierre"
+    const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    const LISTA_ANCIANOS = [
+      { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
+      { nombre: "Mauricio Galaz", foto: "" },
+      { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
     ];
 
-    const count = document.getElementById('count');
-    const slideTitle = document.getElementById('slide-title');
+    const fmtCLP = (n) => '$' + Number(n || 0).toLocaleString('es-CL');
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
-    const sw = new Swiper('.mySwiper', {
-      speed: 700,
-      rewind: true,
-      grabCursor: true,
-      keyboard: { enabled: true },
-      pagination: { el: '.swiper-pagination', type: 'progressbar' },
-      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-      on: {
-        init() {
-          count.textContent = `1 / ${this.slides.length}`;
-          if (slideTitle) slideTitle.textContent = titulosSlides[0];
-        },
-        slideChange() {
-          count.textContent = `${this.activeIndex + 1} / ${this.slides.length}`;
-          if (slideTitle) slideTitle.textContent = titulosSlides[this.activeIndex] || "";
-        }
+    function getProximoSabado() {
+      const hoy = new Date();
+      const sab = new Date(hoy);
+      sab.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
+      return `Sábado ${String(sab.getDate()).padStart(2, '0')} ${MESES[sab.getMonth()]}, ${sab.getFullYear()}`;
+    }
+
+    function getAncianoActual() {
+      const hoy = new Date();
+      const mt = (hoy.getFullYear() - 2026) * 12 + (hoy.getMonth() - 8);
+      const anciano = LISTA_ANCIANOS[((mt % LISTA_ANCIANOS.length) + LISTA_ANCIANOS.length) % LISTA_ANCIANOS.length];
+      return { ...anciano, mes: `${MESES[hoy.getMonth()]} ${hoy.getFullYear()}` };
+    }
+
+    function loadSlides() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (_) { }
+      return structuredClone(DEFAULT_SLIDES);
+    }
+
+    let slidesData = loadSlides();
+    let sw = null;
+    let selectedEditIdx = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('edToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* ================= RENDERIZADO DE SLIDES ================= */
+    function renderSlideHTML(s) {
+      const color = esc(s.color || '#14284f');
+
+      if (s.type === 'portada') {
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt">
+              <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-cross')}"></i> ${esc(s.eyebrow)}</div>
+              <h1>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h1>
+              <div class="orn"><i class="fas fa-cross"></i></div>
+              <p class="body">${esc(s.body)}</p>
+              <div class="card key row" style="max-width:44rem">
+                <i class="fa-regular fa-calendar-days ic"></i>
+                <div>
+                  <p class="lbl">${esc(s.cardLabel || 'Programa semanal')}</p>
+                  <p class="t">${getProximoSabado()}</p>
+                </div>
+              </div>
+            </div></div>
+          </section>`;
       }
-    });
 
-    // Copiar datos bancarios al portapapeles
-    const bCopyBank = document.getElementById('bCopyBank');
-    if (bCopyBank) {
-      bCopyBank.addEventListener('click', async () => {
-        const datos = "Banco de Chile\nCuenta Corriente: 927 4507\nTitular: IASD San Francisco Limache\nRUT: 65.002.737-K";
-        try {
-          await navigator.clipboard.writeText(datos);
-          const span = bCopyBank.querySelector('span');
-          const icon = bCopyBank.querySelector('i');
-          span.textContent = "¡Datos copiados!";
-          icon.className = "fas fa-check";
-          setTimeout(() => {
-            span.textContent = "Copiar datos bancarios";
-            icon.className = "fa-regular fa-copy";
-          }, 2500);
-        } catch (_) { }
+      if (s.type === 'evento_destacado') {
+        const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt" style="gap:1.7vmin">
+              <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-sparkles')}"></i> ${esc(s.eyebrow)}</div>
+              <h1>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h1>
+              ${s.body ? `<p class="body" style="max-width:56rem">${esc(s.body)}</p>` : ''}
+              <div class="poster-date-badge">
+                <strong>${esc(s.dateMain)}</strong>
+                <span><i class="far fa-clock"></i> ${esc(s.timeRange)}</span>
+              </div>
+              <div class="g2" style="max-width:72rem">
+                <div class="feature-card">
+                  <div>
+                    <h3><i class="${esc(s.feat1Icon || 'fas fa-mug-hot')}"></i> ${esc(s.feat1Title)}</h3>
+                    <p>${esc(s.feat1Text)}</p>
+                  </div>
+                  ${s.feat1Img ? `<img class="feature-thumb" src="${esc(s.feat1Img)}" alt="" loading="lazy">` : ''}
+                </div>
+                <div class="feature-card">
+                  <div>
+                    <h3><i class="${esc(s.feat2Icon || 'fas fa-utensils')}"></i> ${esc(s.feat2Title)}</h3>
+                    <p>${esc(s.feat2Text)}</p>
+                  </div>
+                  ${s.feat2Img ? `<img class="feature-thumb" src="${esc(s.feat2Img)}" alt="" loading="lazy">` : ''}
+                </div>
+              </div>
+              ${tags.length ? `<div class="tags-strip">${tags.map(t => `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>` : ''}
+              ${s.location ? `<div class="loc-banner"><i class="fas fa-location-dot"></i> ${esc(s.location)}</div>` : ''}
+              ${s.verse ? `<div class="verse"><p>"${esc(s.verse)}"</p><cite>${esc(s.cite)}</cite></div>` : ''}
+            </div></div>
+          </section>`;
+      }
+
+      if (s.type === 'split') {
+        const fb = esc(s.fallback || 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=900');
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap two ${s.reverse ? 'rev' : ''}">
+              <div class="txt">
+                <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-star')}"></i> ${esc(s.eyebrow)}</div>
+                <h2>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h2>
+                <div class="orn"><i class="fas fa-cross"></i></div>
+                ${s.body ? `<p class="body">${esc(s.body)}</p>` : ''}
+                ${s.verse ? `<div class="verse"><p>"${esc(s.verse)}"</p><cite>${esc(s.cite)}</cite></div>` : ''}
+                ${s.cardText ? `
+                  <div class="card ${s.highlightCard ? 'key' : 'row'}">
+                    ${!s.highlightCard && s.cardIcon ? `<i class="${esc(s.cardIcon)} ic"></i>` : ''}
+                    <div>
+                      ${s.cardLabel ? `<p class="lbl">${esc(s.cardLabel)}</p>` : ''}
+                      <p class="${s.highlightCard ? 't' : 'body'}" style="${s.highlightCard ? '' : 'font-weight:700'}">${esc(s.cardText)}</p>
+                    </div>
+                  </div>` : ''}
+              </div>
+              <div class="pic">
+                <img src="${esc(s.image || fb)}" alt="${esc(s.navTitle)}" loading="lazy" onerror="this.onerror=null;this.src='${fb}'">
+              </div>
+            </div>
+          </section>`;
+      }
+
+      if (s.type === 'horario') {
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt">
+              <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-hands-praying')}"></i> ${esc(s.eyebrow)}</div>
+              <h1>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h1>
+              <div class="card key mid" style="max-width:56rem">
+                <p class="lbl">${esc(s.cardLabel)}</p>
+                <p class="time">${esc(s.timeMain)}<small>${esc(s.timeSuffix || 'HRS')}</small></p>
+                <p class="t" style="font-size:var(--body)"><i class="fas fa-location-dot ic" style="font-size:1em;width:auto"></i> ${esc(s.location)}</p>
+              </div>
+              ${s.verse ? `<div class="verse"><p>"${esc(s.verse)}"</p><cite>${esc(s.cite)}</cite></div>` : ''}
+            </div></div>
+          </section>`;
+      }
+
+      if (s.type === 'comparativa') {
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt" style="max-width:none">
+              <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-eye')}"></i> ${esc(s.eyebrow)}</div>
+              <h2>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h2>
+              <div class="g2">
+                <div class="pic" style="height:36vh;order:0;border-radius:1rem">
+                  <img src="${esc(s.img1)}" alt="${esc(s.cap1Title)}" loading="lazy">
+                  <p class="cap"><small>${esc(s.cap1Small)}</small>${esc(s.cap1Title)}</p>
+                </div>
+                <div class="pic" style="height:36vh;order:0;border-radius:1rem">
+                  <img src="${esc(s.img2)}" alt="${esc(s.cap2Title)}" loading="lazy">
+                  <p class="cap"><small>${esc(s.cap2Small)}</small>${esc(s.cap2Title)}</p>
+                </div>
+              </div>
+            </div></div>
+          </section>`;
+      }
+
+      if (s.type === 'finanzas') {
+        const acum = Number(s.acumulado || 0);
+        const meta = Math.max(1, Number(s.meta || 1));
+        const pct = Math.min(100, (acum / meta) * 100);
+        const falta = Math.max(0, meta - acum);
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt" style="max-width:80rem">
+              <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-chart-pie')}"></i> ${esc(s.eyebrow)}</div>
+              <h2>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h2>
+              <div class="g2">
+                <div class="card"><p class="lbl">Acumulado</p><p class="money acc">${fmtCLP(acum)}</p></div>
+                <div class="card"><p class="lbl">Meta</p><p class="money">${fmtCLP(meta)}</p></div>
+              </div>
+              <div style="width:100%;text-align:left">
+                <p class="t" style="font-size:var(--h1);margin-bottom:.15em">${pct.toFixed(1).replace('.', ',')}% <span class="lbl">Logrado</span></p>
+                <div class="bar"><i style="width:${pct.toFixed(2)}%"></i></div>
+              </div>
+              <div class="card key">
+                <p class="t"><i class="fas fa-circle-exclamation ic" style="font-size:1em;width:auto"></i> Faltan: ${fmtCLP(falta)}</p>
+              </div>
+              ${s.verse ? `<div class="verse"><p>"${esc(s.verse)}"</p><cite>${esc(s.cite)}</cite></div>` : ''}
+            </div></div>
+          </section>`;
+      }
+
+      if (s.type === 'banco') {
+        const bankText = `${s.banco}\n${s.tipoCuenta}: ${s.numeroCuenta}\nTitular: ${s.titular}\nRUT: ${s.rut}`;
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt" style="max-width:82rem">
+              <div class="eyebrow"><i class="${esc(s.icon || 'fas fa-university')}"></i> ${esc(s.eyebrow)}</div>
+              <h2>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h2>
+              <p class="body">${esc(s.body)}</p>
+              <div class="g2" style="align-items:stretch">
+                <div class="card key">
+                  <p class="t"><i class="fas fa-university ic" style="font-size:1em;width:auto"></i> ${esc(s.banco)}</p>
+                  <p class="lbl">${esc(s.tipoCuenta)}</p>
+                  <p class="time" style="font-size:calc(var(--time)*.52);letter-spacing:.04em">${esc(s.numeroCuenta)}</p>
+                  <p class="lbl">Titular</p>
+                  <p class="body" style="font-weight:700">${esc(s.titular)}</p>
+                  <p class="lbl">RUT</p>
+                  <p class="body" style="font-weight:700">${esc(s.rut)}</p>
+                  <button type="button" class="copy-btn" data-copy="${esc(bankText)}">
+                    <i class="fa-regular fa-copy"></i> <span>Copiar datos bancarios</span>
+                  </button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:2vmin">
+                  <div class="card row"><span class="t acc">1</span><div><p class="body" style="font-weight:700">Transferencia</p><p class="lbl">Usa estos datos desde tu banco.</p></div></div>
+                  <div class="card row"><span class="t acc">2</span><div><p class="body" style="font-weight:700">Comprobante</p><p class="lbl">Envía el recibo a Tesorería (<b>${esc(s.tesorera)}</b>) especificando el destino.</p></div></div>
+                </div>
+              </div>
+            </div></div>
+          </section>`;
+      }
+
+      if (s.type === 'anciano') {
+        const anc = getAncianoActual();
+        const fb = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400';
+        return `
+          <section class="swiper-slide" style="--a:${color}">
+            <div class="wrap c"><div class="txt">
+              <img class="avatar" src="${esc(anc.foto || fb)}" alt="Anciano de turno" onerror="this.onerror=null;this.src='${fb}'">
+              <div class="eyebrow">Anciano de turno · ${esc(anc.mes)}</div>
+              <h1>${esc(anc.nombre)}</h1>
+              <div class="orn"><i class="fas fa-cross"></i></div>
+              <div class="verse"><p>"${esc(s.verse)}"</p><cite>${esc(s.cite)}</cite></div>
+            </div></div>
+          </section>`;
+      }
+
+      const fbLogo = 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=400';
+      return `
+        <section class="swiper-slide" style="--a:${color}">
+          <div class="wrap c"><div class="txt">
+            <img class="logo" src="${esc(s.logo || fbLogo)}" alt="Emblema oficial" loading="lazy" onerror="this.onerror=null;this.src='${fbLogo}'">
+            <h2>${esc(s.title)} <span class="acc">${esc(s.accent)}</span></h2>
+            <div class="orn"><i class="fas fa-cross"></i></div>
+            <p class="body">${esc(s.body)}</p>
+            <div class="soc">
+              <a href="${esc(s.facebook || '#')}" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="${esc(s.youtube || '#')}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <footer class="closing-footer">
+              <p class="lbl"><i class="fas fa-location-dot acc"></i> ${esc(s.location)}</p>
+              <p class="lbl" style="font-size:calc(var(--lbl)*.88)">&copy; ${new Date().getFullYear()} Todos los derechos reservados · Diseñado por <b class="acc">MG Servicios</b></p>
+            </footer>
+          </div></div>
+        </section>`;
+    }
+
+    function renderPresentation(keepIndex = 0) {
+      const visibles = slidesData.filter(s => s.visible !== false);
+      const container = document.getElementById('slides-container');
+      container.innerHTML = visibles.map(renderSlideHTML).join('');
+
+      if (sw) sw.destroy(true, true);
+
+      const countEl = document.getElementById('count');
+      const titleEl = document.getElementById('slide-title');
+
+      sw = new Swiper('.mySwiper', {
+        speed: 650,
+        rewind: true,
+        grabCursor: true,
+        initialSlide: Math.min(keepIndex, Math.max(0, visibles.length - 1)),
+        keyboard: { enabled: true },
+        pagination: { el: '.swiper-pagination', type: 'progressbar' },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        on: {
+          init() {
+            countEl.textContent = `${this.activeIndex + 1} / ${this.slides.length}`;
+            titleEl.textContent = visibles[this.activeIndex]?.navTitle || '';
+          },
+          slideChange() {
+            countEl.textContent = `${this.activeIndex + 1} / ${this.slides.length}`;
+            titleEl.textContent = visibles[this.activeIndex]?.navTitle || '';
+          }
+        }
+      });
+
+      container.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            showToast('¡Datos bancarios copiados!');
+          } catch (_) { }
+        });
       });
     }
 
-    // Actualización automática de fechas y rotación mensual de ancianos
-    document.addEventListener('DOMContentLoaded', () => {
-      const meses = [
-        "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
-      ];
-      const hoy = new Date();
+    /* ================= EDITOR VISUAL ================= */
+    const modal = document.getElementById('editorModal');
+    const edList = document.getElementById('editorList');
+    const edForm = document.getElementById('editorForm');
 
-      // 1. Fecha del próximo sábado
-      const sab = new Date(hoy);
-      sab.setDate(hoy.getDate() + ((6 - hoy.getDay() + 7) % 7));
-      const diaStr = String(sab.getDate()).padStart(2, '0');
-      const elemFecha = document.getElementById('fecha-programa');
-      if (elemFecha) {
-        elemFecha.textContent = `Sábado ${diaStr} ${meses[sab.getMonth()]}, ${sab.getFullYear()}`;
+    function openEditor() {
+      modal.classList.add('open');
+      renderEditorList();
+      renderEditorForm();
+    }
+
+    function renderEditorList() {
+      edList.innerHTML = slidesData.map((s, idx) => `
+        <div class="ed-item ${idx === selectedEditIdx ? 'active' : ''} ${s.visible === false ? 'hidden-slide' : ''}" data-idx="${idx}">
+          <span class="ed-item-title">${idx + 1}. ${esc(s.navTitle || s.title || 'Sin título')}</span>
+          <div class="ed-mini-btns">
+            <button type="button" class="ed-mini" data-act="toggle" data-idx="${idx}" title="${s.visible === false ? 'Mostrar' : 'Ocultar'}">
+              <i class="fas ${s.visible === false ? 'fa-eye-slash' : 'fa-eye'}"></i>
+            </button>
+            <button type="button" class="ed-mini" data-act="up" data-idx="${idx}" title="Subir"><i class="fas fa-arrow-up"></i></button>
+            <button type="button" class="ed-mini" data-act="down" data-idx="${idx}" title="Bajar"><i class="fas fa-arrow-down"></i></button>
+          </div>
+        </div>
+      `).join('');
+
+      edList.querySelectorAll('.ed-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const btn = e.target.closest('button');
+          const idx = Number(el.dataset.idx);
+          if (btn) {
+            const act = btn.dataset.act;
+            if (act === 'toggle') slidesData[idx].visible = slidesData[idx].visible === false ? true : false;
+            if (act === 'up' && idx > 0) {
+              [slidesData[idx - 1], slidesData[idx]] = [slidesData[idx], slidesData[idx - 1]];
+              selectedEditIdx = idx - 1;
+            }
+            if (act === 'down' && idx < slidesData.length - 1) {
+              [slidesData[idx + 1], slidesData[idx]] = [slidesData[idx], slidesData[idx + 1]];
+              selectedEditIdx = idx + 1;
+            }
+            renderEditorList();
+            return;
+          }
+          selectedEditIdx = idx;
+          renderEditorList();
+          renderEditorForm();
+        });
+      });
+    }
+
+    function fieldHTML(label, key, val = '', type = 'text') {
+      if (type === 'textarea') {
+        return `<div class="ed-field"><label>${label}</label><textarea data-key="${key}">${esc(val)}</textarea></div>`;
+      }
+      if (type === 'color') {
+        return `<div class="ed-field"><label>${label}</label><input type="color" data-key="${key}" value="${esc(val || '#14284f')}" style="height:42px;padding:4px"></div>`;
+      }
+      return `<div class="ed-field"><label>${label}</label><input type="${type}" data-key="${key}" value="${esc(val)}"></div>`;
+    }
+
+    function renderEditorForm() {
+      const s = slidesData[selectedEditIdx];
+      if (!s) return;
+
+      let html = `
+        <div class="ed-row">
+          ${fieldHTML('Nombre en menú / pie', 'navTitle', s.navTitle)}
+          ${fieldHTML('Color de fondo', 'color', s.color, 'color')}
+        </div>`;
+
+      if (s.type === 'evento_destacado') {
+        html += `
+          <div class="ed-row">
+            ${fieldHTML('Etiqueta superior', 'eyebrow', s.eyebrow)}
+            ${fieldHTML('Ícono (FontAwesome)', 'icon', s.icon)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Título principal', 'title', s.title)}
+            ${fieldHTML('Título dorado', 'accent', s.accent)}
+          </div>
+          ${fieldHTML('Subtítulo / Descripción', 'body', s.body, 'textarea')}
+          <div class="ed-row">
+            ${fieldHTML('Fecha destacada', 'dateMain', s.dateMain)}
+            ${fieldHTML('Horario', 'timeRange', s.timeRange)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Tarjeta 1 · Título', 'feat1Title', s.feat1Title)}
+            ${fieldHTML('Tarjeta 1 · Imagen URL', 'feat1Img', s.feat1Img)}
+          </div>
+          ${fieldHTML('Tarjeta 1 · Texto', 'feat1Text', s.feat1Text)}
+          <div class="ed-row">
+            ${fieldHTML('Tarjeta 2 · Título', 'feat2Title', s.feat2Title)}
+            ${fieldHTML('Tarjeta 2 · Imagen URL', 'feat2Img', s.feat2Img)}
+          </div>
+          ${fieldHTML('Tarjeta 2 · Texto', 'feat2Text', s.feat2Text)}
+          ${fieldHTML('Etiquetas de actividades (separadas por coma)', 'tags', s.tags)}
+          ${fieldHTML('Dirección / Lugar', 'location', s.location)}
+          <div class="ed-row">
+            ${fieldHTML('Versículo', 'verse', s.verse)}
+            ${fieldHTML('Cita bíblica', 'cite', s.cite)}
+          </div>`;
+      } else if (s.type === 'finanzas') {
+        html += `
+          <div class="ed-row">
+            ${fieldHTML('Título', 'title', s.title)}
+            ${fieldHTML('Título dorado', 'accent', s.accent)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Monto acumulado (solo números)', 'acumulado', s.acumulado, 'number')}
+            ${fieldHTML('Meta total (solo números)', 'meta', s.meta, 'number')}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Versículo', 'verse', s.verse)}
+            ${fieldHTML('Cita bíblica', 'cite', s.cite)}
+          </div>`;
+      } else if (s.type === 'horario') {
+        html += `
+          <div class="ed-row">
+            ${fieldHTML('Etiqueta superior', 'eyebrow', s.eyebrow)}
+            ${fieldHTML('Subtítulo tarjeta', 'cardLabel', s.cardLabel)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Título', 'title', s.title)}
+            ${fieldHTML('Título dorado', 'accent', s.accent)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Hora (ej: 16:00)', 'timeMain', s.timeMain)}
+            ${fieldHTML('Dirección', 'location', s.location)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Versículo', 'verse', s.verse)}
+            ${fieldHTML('Cita bíblica', 'cite', s.cite)}
+          </div>`;
+      } else if (s.type === 'banco') {
+        html += `
+          <div class="ed-row">
+            ${fieldHTML('Banco', 'banco', s.banco)}
+            ${fieldHTML('Tipo de cuenta', 'tipoCuenta', s.tipoCuenta)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Número de cuenta', 'numeroCuenta', s.numeroCuenta)}
+            ${fieldHTML('RUT', 'rut', s.rut)}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Titular', 'titular', s.titular)}
+            ${fieldHTML('Tesorería (contacto)', 'tesorera', s.tesorera)}
+          </div>`;
+      } else {
+        html += `
+          <div class="ed-row">
+            ${fieldHTML('Etiqueta superior', 'eyebrow', s.eyebrow || '')}
+            ${fieldHTML('Título', 'title', s.title || '')}
+          </div>
+          <div class="ed-row">
+            ${fieldHTML('Título dorado', 'accent', s.accent || '')}
+            ${s.image !== undefined ? fieldHTML('Imagen (ruta o URL)', 'image', s.image) : fieldHTML('Cita bíblica', 'cite', s.cite || '')}
+          </div>
+          ${s.body !== undefined ? fieldHTML('Texto principal', 'body', s.body, 'textarea') : ''}
+          ${s.cardText !== undefined ? fieldHTML('Texto tarjeta destacada', 'cardText', s.cardText) : ''}
+          ${s.verse !== undefined ? fieldHTML('Versículo', 'verse', s.verse, 'textarea') : ''}`;
       }
 
-      // 2. Rotación mensual de ancianos (Base: Septiembre 2026)
-      const listaAncianos = [
-        { nombre: "Víctor Recabarren", foto: "imagenes/anciano_victor.jpeg" },
-        { nombre: "Mauricio Galaz", foto: "" },
-        { nombre: "Guillermo Vera", foto: "imagenes/anciano_guillermo.jpeg" }
-      ];
-      const mt = (hoy.getFullYear() - 2026) * 12 + (hoy.getMonth() - 8);
-      const anciano = listaAncianos[((mt % listaAncianos.length) + listaAncianos.length) % listaAncianos.length];
+      if (!['portada', 'cierre', 'anciano'].includes(s.type)) {
+        html += `<div><button type="button" class="ed-btn danger" id="btnDeleteSlide"><i class="fas fa-trash"></i> Eliminar este aviso</button></div>`;
+      }
 
-      const elemNombre = document.getElementById('nombre-anciano');
-      if (elemNombre) elemNombre.textContent = anciano.nombre;
+      edForm.innerHTML = html;
 
-      const elemFoto = document.getElementById('foto-anciano');
-      if (elemFoto && anciano.foto) elemFoto.src = anciano.foto;
+      edForm.querySelectorAll('[data-key]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.key;
+          s[k] = inp.type === 'number' ? Number(inp.value) : inp.value;
+          if (k === 'navTitle') renderEditorList();
+        });
+      });
 
-      const elemMes = document.getElementById('mes-anciano');
-      if (elemMes) elemMes.textContent = `${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
+      const delBtn = document.getElementById('btnDeleteSlide');
+      if (delBtn) {
+        delBtn.addEventListener('click', () => {
+          if (confirm('¿Eliminar este aviso de la presentación?')) {
+            slidesData.splice(selectedEditIdx, 1);
+            selectedEditIdx = Math.max(0, selectedEditIdx - 1);
+            renderEditorList();
+            renderEditorForm();
+          }
+        });
+      }
+    }
 
-      // 3. Año dinámico en footer
-      const elemAnio = document.getElementById('anio-footer');
-      if (elemAnio) elemAnio.textContent = hoy.getFullYear();
+    document.getElementById('btnOpenEditor').addEventListener('click', openEditor);
+    document.getElementById('btnOpenEditorMobile').addEventListener('click', openEditor);
+
+    document.getElementById('btnAddSlide').addEventListener('click', () => {
+      slidesData.splice(1, 0, {
+        id: 'nuevo-' + Date.now(),
+        type: 'evento_destacado',
+        visible: true,
+        navTitle: 'Nuevo Evento Especial',
+        color: '#13274f',
+        eyebrow: 'IASD San Francisco de Limache',
+        icon: 'fas fa-star',
+        title: 'Título del',
+        accent: 'Evento Especial',
+        body: 'Descripción breve del programa o actividad especial.',
+        dateMain: 'Sábado XX de Mes',
+        timeRange: '18:00 HRS',
+        feat1Title: 'Detalle Destacado 1',
+        feat1Icon: 'fas fa-calendar-check',
+        feat1Text: 'Información importante para la hermandad.',
+        feat1Img: '',
+        feat2Title: 'Detalle Destacado 2',
+        feat2Icon: 'fas fa-users',
+        feat2Text: 'Invita a tu familia y amigos.',
+        feat2Img: '',
+        tags: 'Alabanza, Palabra de Dios, Comunión',
+        location: 'Carrera #131, Limache',
+        verse: 'Todo lo puedo en Cristo que me fortalece.',
+        cite: 'FILIPENSES 4:13'
+      });
+      selectedEditIdx = 1;
+      renderEditorList();
+      renderEditorForm();
+      showToast('Nuevo aviso agregado');
     });
+
+    document.getElementById('btnSaveClose').addEventListener('click', () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(slidesData));
+      modal.classList.remove('open');
+      renderPresentation(sw ? sw.activeIndex : 0);
+      showToast('Cambios guardados y aplicados');
+    });
+
+    document.getElementById('btnCopyConfig').addEventListener('click', async () => {
+      const code = `const DEFAULT_SLIDES = ${JSON.stringify(slidesData, null, 2)};`;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('Configuración copiada · Pégala en tu HTML');
+      } catch (_) {
+        showToast('No se pudo copiar automáticamente');
+      }
+    });
+
+    document.getElementById('btnResetSlides').addEventListener('click', () => {
+      if (confirm('¿Restaurar los avisos a la versión original del código?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        slidesData = structuredClone(DEFAULT_SLIDES);
+        selectedEditIdx = 0;
+        renderEditorList();
+        renderEditorForm();
+        renderPresentation(0);
+        showToast('Avisos restaurados');
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        openEditor();
+      } else if (e.key === 'Escape' && modal.classList.contains('open')) {
+        modal.classList.remove('open');
+      }
+    });
+
+    renderPresentation(0);
   </script>
 </body>
 
