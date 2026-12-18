@@ -943,6 +943,20 @@
     }
 
     .ed-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* Ocultar editor al público; solo visible con ?editar=1 */
+    #btnOpenEditor,
+    #btnOpenEditorMobile {
+      display: none !important;
+    }
+
+    body.modo-editor #btnOpenEditor {
+      display: inline-flex !important;
+    }
+
+    body.modo-editor #btnOpenEditorMobile {
+      display: grid !important;
+    }
+
   </style>
 </head>
 
@@ -1178,7 +1192,42 @@
         cap2Small: 'Proyecto visualizado',
         cap2Title: 'Nuevas Butacas'
       },
-            {
+          
+
+      {
+        id: 'butacas-finanzas',
+        type: 'finanzas',
+        visible: true,
+        navTitle: 'Avance Butacas',
+        color: '#0f3d33',
+        eyebrow: 'Avance financiero',
+        icon: 'fas fa-chart-pie',
+        title: 'Proyecto Butacas',
+        accent: 'para el Templo',
+        acumulado: 1500000,
+        meta: 3000000,
+        verse: 'Cada uno dé como propuso en su corazón...',
+        cite: '2 CORINTIOS 9:7'
+      },
+      {
+        id: 'diezmos',
+        type: 'banco',
+        visible: false, // Actívalo con un clic en el Editor cuando lo necesites
+        navTitle: 'Diezmos y Ofrendas',
+        color: '#4a3512',
+        eyebrow: 'Mayordomía',
+        icon: 'fas fa-university',
+        title: 'Diezmos y',
+        accent: 'Ofrendas',
+        body: 'Datos oficiales para transferencias electrónicas.',
+        banco: 'Banco de Chile',
+        tipoCuenta: 'Cuenta Corriente',
+        numeroCuenta: '927 4507',
+        titular: 'IASD San Francisco Limache',
+        rut: '65.002.737-K',
+        tesorera: 'Hna. Viviana'
+      },
+        {
         id: 'cena-mas-amor-navidad',
         type: 'split',
         visible: true,
@@ -1215,40 +1264,6 @@
         cardText: 'Sábado 26 de diciembre · Carrera #131, Limache.',
         image: 'imagenes/accion-gracias.jpg',
         fallback: 'logoigl.jpg'
-      },
-
-      {
-        id: 'butacas-finanzas',
-        type: 'finanzas',
-        visible: true,
-        navTitle: 'Avance Butacas',
-        color: '#0f3d33',
-        eyebrow: 'Avance financiero',
-        icon: 'fas fa-chart-pie',
-        title: 'Proyecto Butacas',
-        accent: 'para el Templo',
-        acumulado: 1500000,
-        meta: 3000000,
-        verse: 'Cada uno dé como propuso en su corazón...',
-        cite: '2 CORINTIOS 9:7'
-      },
-      {
-        id: 'diezmos',
-        type: 'banco',
-        visible: false, // Actívalo con un clic en el Editor cuando lo necesites
-        navTitle: 'Diezmos y Ofrendas',
-        color: '#4a3512',
-        eyebrow: 'Mayordomía',
-        icon: 'fas fa-university',
-        title: 'Diezmos y',
-        accent: 'Ofrendas',
-        body: 'Datos oficiales para transferencias electrónicas.',
-        banco: 'Banco de Chile',
-        tipoCuenta: 'Cuenta Corriente',
-        numeroCuenta: '927 4507',
-        titular: 'IASD San Francisco Limache',
-        rut: '65.002.737-K',
-        tesorera: 'Hna. Viviana'
       },
       {
         id: 'anciano',
