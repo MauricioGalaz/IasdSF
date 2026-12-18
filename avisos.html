@@ -17,13 +17,17 @@
 
   <style>
     :root {
-      --ink: #02040a;          /* Fondo base negro azulado profundo */
+      --ink: #02040a;
+      /* Fondo base negro azulado profundo */
       --ink-soft: #070d1c;
-      --ivory: #ffffff;        /* Texto principal blanco puro para máximo contraste */
-      --gold: #f5ce73;         /* Dorado más luminoso */
+      --ivory: #ffffff;
+      /* Texto principal blanco puro para máximo contraste */
+      --gold: #f5ce73;
+      /* Dorado más luminoso */
       --gold-bright: #ffeaad;
       --gold2: #c9963b;
-      --mute: #dce2ec;         /* Textos secundarios más claros y legibles */
+      --mute: #dce2ec;
+      /* Textos secundarios más claros y legibles */
       --z: 1;
       --safe: env(safe-area-inset-bottom, 10px);
       --h: 100vh;
@@ -82,8 +86,13 @@
     }
 
     @keyframes driftGlow {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-7vmax, 6vmax, 0) scale(1.12); }
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate3d(-7vmax, 6vmax, 0) scale(1.12);
+      }
     }
 
     .swiper {
@@ -105,7 +114,9 @@
         var(--ink);
     }
 
-    .swiper-slide::-webkit-scrollbar { display: none; }
+    .swiper-slide::-webkit-scrollbar {
+      display: none;
+    }
 
     .wrap {
       min-height: 100%;
@@ -123,7 +134,9 @@
       padding: clamp(1.25rem, 4vmin, 3.6rem);
     }
 
-    .c { align-content: center; }
+    .c {
+      align-content: center;
+    }
 
     .c .txt {
       align-items: center;
@@ -147,13 +160,33 @@
       transform: translateY(0);
     }
 
-    .swiper-slide-active .txt>*:nth-child(1) { transition-delay: .04s; }
-    .swiper-slide-active .txt>*:nth-child(2) { transition-delay: .10s; }
-    .swiper-slide-active .txt>*:nth-child(3) { transition-delay: .16s; }
-    .swiper-slide-active .txt>*:nth-child(4) { transition-delay: .22s; }
-    .swiper-slide-active .txt>*:nth-child(5) { transition-delay: .28s; }
-    .swiper-slide-active .txt>*:nth-child(6) { transition-delay: .34s; }
-    .swiper-slide-active .txt>*:nth-child(7) { transition-delay: .40s; }
+    .swiper-slide-active .txt>*:nth-child(1) {
+      transition-delay: .04s;
+    }
+
+    .swiper-slide-active .txt>*:nth-child(2) {
+      transition-delay: .10s;
+    }
+
+    .swiper-slide-active .txt>*:nth-child(3) {
+      transition-delay: .16s;
+    }
+
+    .swiper-slide-active .txt>*:nth-child(4) {
+      transition-delay: .22s;
+    }
+
+    .swiper-slide-active .txt>*:nth-child(5) {
+      transition-delay: .28s;
+    }
+
+    .swiper-slide-active .txt>*:nth-child(6) {
+      transition-delay: .34s;
+    }
+
+    .swiper-slide-active .txt>*:nth-child(7) {
+      transition-delay: .40s;
+    }
 
     /* Etiqueta superior moderna */
     .eyebrow {
@@ -172,7 +205,12 @@
       backdrop-filter: blur(8px);
     }
 
-    h1, h2, .t, .time, .money, .verse p {
+    h1,
+    h2,
+    .t,
+    .time,
+    .money,
+    .verse p {
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 800;
     }
@@ -200,7 +238,10 @@
       -webkit-text-fill-color: transparent;
     }
 
-    h1 .acc, h2 .acc { display: block; }
+    h1 .acc,
+    h2 .acc {
+      display: block;
+    }
 
     .orn {
       display: flex;
@@ -211,14 +252,17 @@
       font-size: var(--lbl);
     }
 
-    .orn:before, .orn:after {
+    .orn:before,
+    .orn:after {
       content: "";
       flex: 1;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold));
     }
 
-    .orn:after { transform: scaleX(-1); }
+    .orn:after {
+      transform: scaleX(-1);
+    }
 
     .body {
       font-size: var(--body);
@@ -235,7 +279,10 @@
       letter-spacing: .02em;
     }
 
-    .t { font-size: var(--h2); line-height: 1.14; }
+    .t {
+      font-size: var(--h2);
+      line-height: 1.14;
+    }
 
     /* Versículo con alto contraste */
     .verse {
@@ -306,13 +353,21 @@
       box-shadow: 0 24px 55px rgba(0, 0, 0, .75);
     }
 
-    .key .lbl, .key .body { color: #1e2430; }
-    .key .acc, .key .ic {
+    .key .lbl,
+    .key .body {
+      color: #1e2430;
+    }
+
+    .key .acc,
+    .key .ic {
       color: #8f5c0c;
       -webkit-text-fill-color: #8f5c0c;
     }
 
-    .mid { text-align: center; align-items: center; }
+    .mid {
+      text-align: center;
+      align-items: center;
+    }
 
     .ic {
       font-size: calc(var(--h2) * 1.05);
@@ -449,7 +504,9 @@
       color: #ffffff;
     }
 
-    .loc-banner i { color: var(--gold-bright); }
+    .loc-banner i {
+      color: var(--gold-bright);
+    }
 
     /* Barra de progreso */
     .bar {
@@ -492,7 +549,9 @@
       transition: transform .9s cubic-bezier(.22, 1, .36, 1);
     }
 
-    .swiper-slide-active .pic img { transform: scale(1.03); }
+    .swiper-slide-active .pic img {
+      transform: scale(1.03);
+    }
 
     .pic:before {
       content: "";
@@ -540,7 +599,10 @@
       box-shadow: 0 22px 50px rgba(0, 0, 0, .75), 0 0 35px rgba(245, 206, 115, .25);
     }
 
-    .soc { display: flex; gap: 1.2rem; }
+    .soc {
+      display: flex;
+      gap: 1.2rem;
+    }
 
     .soc a {
       width: 4.3rem;
@@ -598,12 +660,16 @@
     }
 
     @media (min-aspect-ratio:5/4) {
-      .wrap { padding: 0 8.5vmin 8vmin; }
+      .wrap {
+        padding: 0 8.5vmin 8vmin;
+      }
+
       .two {
         grid-template-columns: 1.08fr .92fr;
         align-content: center;
         column-gap: 5.5vmin;
       }
+
       .two .pic {
         order: 0;
         height: 66vh;
@@ -612,9 +678,19 @@
         margin-top: 2vh;
         box-shadow: 0 28px 65px rgba(0, 0, 0, .75);
       }
-      .two.rev .pic { order: -1; }
-      .two .txt, .c .txt { padding: 3.5vmin 0; }
-      .g2 { grid-template-columns: 1fr 1fr; }
+
+      .two.rev .pic {
+        order: -1;
+      }
+
+      .two .txt,
+      .c .txt {
+        padding: 3.5vmin 0;
+      }
+
+      .g2 {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     /* Controles Swiper */
@@ -629,7 +705,8 @@
       background: linear-gradient(90deg, var(--gold2), var(--gold-bright)) !important;
     }
 
-    .swiper-button-next, .swiper-button-prev {
+    .swiper-button-next,
+    .swiper-button-prev {
       width: 4.2rem !important;
       height: 4.2rem !important;
       border-radius: 50%;
@@ -639,20 +716,33 @@
       transition: transform .2s ease;
     }
 
-    .swiper-button-next:hover, .swiper-button-prev:hover { transform: scale(1.07); }
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      transform: scale(1.07);
+    }
 
-    .swiper-button-next:after, .swiper-button-prev:after {
+    .swiper-button-next:after,
+    .swiper-button-prev:after {
       font-family: 'Font Awesome 6 Free';
       font-weight: 900;
       font-size: 1.45rem !important;
       color: var(--ink);
     }
 
-    .swiper-button-next:after { content: '\f061' !important; }
-    .swiper-button-prev:after { content: '\f060' !important; }
+    .swiper-button-next:after {
+      content: '\f061' !important;
+    }
+
+    .swiper-button-prev:after {
+      content: '\f060' !important;
+    }
 
     @media(max-width:1023px) {
-      .swiper-button-next, .swiper-button-prev { display: none !important; }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        display: none !important;
+      }
     }
 
     /* Footer escritorio */
@@ -672,8 +762,15 @@
       border-top: 1px solid rgba(245, 206, 115, .2);
     }
 
-    .foot-group { display: inline-flex; align-items: center; gap: .75rem; }
-    .foot i { color: var(--gold); }
+    .foot-group {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .foot i {
+      color: var(--gold);
+    }
 
     .foot-pill {
       background: rgba(255, 255, 255, .1);
@@ -701,10 +798,20 @@
       transition: background .2s ease, color .2s ease;
     }
 
-    .foot-btn:hover { background: var(--gold); color: var(--ink); }
-    .foot-btn:hover i { color: var(--ink); }
+    .foot-btn:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
 
-    @media(min-width:1024px) { .foot { display: flex; } }
+    .foot-btn:hover i {
+      color: var(--ink);
+    }
+
+    @media(min-width:1024px) {
+      .foot {
+        display: flex;
+      }
+    }
 
     /* Botón flotante de edición en móvil */
     .fab-edit {
@@ -726,7 +833,11 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, .65);
     }
 
-    @media(min-width:1024px) { .fab-edit { display: none; } }
+    @media(min-width:1024px) {
+      .fab-edit {
+        display: none;
+      }
+    }
 
     /* Navegación móvil */
     .mnav {
@@ -759,10 +870,21 @@
       text-decoration: none;
     }
 
-    .mnav i { font-size: 1.35rem; margin-bottom: .1rem; }
-    .mnav a.on { background: var(--gold); color: var(--ink); }
+    .mnav i {
+      font-size: 1.35rem;
+      margin-bottom: .1rem;
+    }
 
-    @media(min-width:1024px) { .mnav { display: none; } }
+    .mnav a.on {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    @media(min-width:1024px) {
+      .mnav {
+        display: none;
+      }
+    }
 
     /* ================= MODAL EDITOR REUTILIZABLE ================= */
     .editor-backdrop {
@@ -777,7 +899,9 @@
       padding: 1rem;
     }
 
-    .editor-backdrop.open { display: flex; }
+    .editor-backdrop.open {
+      display: flex;
+    }
 
     .editor-modal {
       width: min(1100px, 100%);
@@ -811,7 +935,11 @@
       gap: .5rem;
     }
 
-    .ed-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .ed-actions {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
 
     .ed-btn {
       padding: .48rem .9rem;
@@ -826,10 +954,24 @@
       gap: .4rem;
     }
 
-    .ed-btn:hover { background: rgba(255, 255, 255, .15); }
-    .ed-btn.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-    .ed-btn.primary:hover { background: var(--gold-bright); }
-    .ed-btn.danger { border-color: #ef4444; color: #fca5a5; }
+    .ed-btn:hover {
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .ed-btn.primary {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .ed-btn.primary:hover {
+      background: var(--gold-bright);
+    }
+
+    .ed-btn.danger {
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
 
     .ed-body {
       flex: 1;
@@ -839,7 +981,10 @@
     }
 
     @media(max-width:780px) {
-      .ed-body { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
+      .ed-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 190px 1fr;
+      }
     }
 
     .ed-list {
@@ -870,7 +1015,9 @@
       background: rgba(245, 206, 115, .16);
     }
 
-    .ed-item.hidden-slide { opacity: .45; }
+    .ed-item.hidden-slide {
+      opacity: .45;
+    }
 
     .ed-item-title {
       flex: 1;
@@ -880,7 +1027,11 @@
       font-weight: 600;
     }
 
-    .ed-mini-btns { display: flex; gap: .25rem; align-items: center; }
+    .ed-mini-btns {
+      display: flex;
+      gap: .25rem;
+      align-items: center;
+    }
 
     .ed-mini {
       width: 1.7rem;
@@ -907,12 +1058,29 @@
       gap: .85rem;
     }
 
-    @media(max-width:640px) { .ed-row { grid-template-columns: 1fr; } }
+    @media(max-width:640px) {
+      .ed-row {
+        grid-template-columns: 1fr;
+      }
+    }
 
-    .ed-field { display: flex; flex-direction: column; gap: .32rem; }
-    .ed-field label { font-size: .78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; }
+    .ed-field {
+      display: flex;
+      flex-direction: column;
+      gap: .32rem;
+    }
 
-    .ed-field input, .ed-field textarea, .ed-field select {
+    .ed-field label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .ed-field input,
+    .ed-field textarea,
+    .ed-field select {
       width: 100%;
       padding: .62rem .8rem;
       border-radius: .6rem;
@@ -922,7 +1090,10 @@
       font: 500 .9rem 'Plus Jakarta Sans', sans-serif;
     }
 
-    .ed-field textarea { min-height: 70px; resize: vertical; }
+    .ed-field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
 
     .ed-toast {
       position: fixed;
@@ -942,8 +1113,12 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, .6);
     }
 
-    .ed-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-        /* Ocultar editor al público; solo visible con ?editar=1 */
+    .ed-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Ocultar editor al público; solo visible con ?editar=1 */
     #btnOpenEditor,
     #btnOpenEditorMobile {
       display: none !important;
@@ -956,11 +1131,13 @@
     body.modo-editor #btnOpenEditorMobile {
       display: grid !important;
     }
-        /* ============================================================
+
+    /* ============================================================
        AJUSTES RESPONSIVOS PARA CELULARES Y CUALQUIER PANTALLA
        ============================================================ */
     :root {
-      --h: 100dvh; /* Evita recortes con la barra del navegador móvil */
+      --h: 100dvh;
+      /* Evita recortes con la barra del navegador móvil */
     }
 
     html,
@@ -987,7 +1164,15 @@
     }
 
     /* Mejora ajuste de textos largos para que no se salgan del borde */
-    h1, h2, .t, .body, .lbl, .card, .verse, .loc-banner, .poster-date-badge {
+    h1,
+    h2,
+    .t,
+    .body,
+    .lbl,
+    .card,
+    .verse,
+    .loc-banner,
+    .poster-date-badge {
       max-width: 100%;
       overflow-wrap: break-word;
       word-break: break-word;
@@ -1140,12 +1325,30 @@
         gap: .85rem;
       }
 
-      h1 { font-size: 1.65rem; }
-      h2 { font-size: 1.45rem; }
-      .body { font-size: .9rem; }
-      .pic { min-height: 9.5rem; }
-      .card.row { flex-direction: column; text-align: center; }
-      .copy-btn { align-self: center; }
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      h2 {
+        font-size: 1.45rem;
+      }
+
+      .body {
+        font-size: .9rem;
+      }
+
+      .pic {
+        min-height: 9.5rem;
+      }
+
+      .card.row {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .copy-btn {
+        align-self: center;
+      }
     }
 
     /* Tablets y pantallas medianas horizontales */
@@ -1177,7 +1380,10 @@
       display: grid !important;
     }
 
-
+    /* Evita que se corte la cabeza o el rostro en las fotos */
+    .pic img {
+      object-position: center 20%;
+    }
   </style>
 </head>
 
@@ -1216,7 +1422,8 @@
   <!-- Navegación móvil -->
   <nav class="mnav" aria-label="Navegación principal">
     <a href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
-    <a href="javascript:void(0)" class="on" onclick="sw && sw.slideTo(0)"><i class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
+    <a href="javascript:void(0)" class="on" onclick="sw && sw.slideTo(0)"><i
+        class="fa-solid fa-layer-group"></i><span>Avisos</span></a>
     <a href="cronograma.html"><i class="fa-solid fa-calendar-days"></i><span>Ruta</span></a>
     <a href="contactoaviso.html"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
   </nav>
@@ -1228,9 +1435,13 @@
         <h3><i class="fas fa-sliders"></i> Editor de Avisos · IASD San Francisco</h3>
         <div class="ed-actions">
           <button type="button" class="ed-btn" id="btnAddSlide"><i class="fas fa-plus"></i> Nuevo Aviso</button>
-          <button type="button" class="ed-btn" id="btnCopyConfig" title="Copia la configuración para pegarla en el código HTML"><i class="fas fa-code"></i> Copiar Código</button>
-          <button type="button" class="ed-btn danger" id="btnResetSlides"><i class="fas fa-rotate-left"></i> Restaurar</button>
-          <button type="button" class="ed-btn primary" id="btnSaveClose"><i class="fas fa-check"></i> Guardar y Ver</button>
+          <button type="button" class="ed-btn" id="btnCopyConfig"
+            title="Copia la configuración para pegarla en el código HTML"><i class="fas fa-code"></i> Copiar
+            Código</button>
+          <button type="button" class="ed-btn danger" id="btnResetSlides"><i class="fas fa-rotate-left"></i>
+            Restaurar</button>
+          <button type="button" class="ed-btn primary" id="btnSaveClose"><i class="fas fa-check"></i> Guardar y
+            Ver</button>
         </div>
       </div>
       <div class="ed-body">
@@ -1263,7 +1474,7 @@
         body: 'Bienvenidos a nuestra casa de adoración. Desliza para explorar los ministerios, programas y anuncios preparados para esta semana.',
         cardLabel: 'Programa semanal'
       },
-       {
+      {
         id: 'vigilia-2027',
         type: 'evento_destacado',
         visible: true,
@@ -1279,16 +1490,17 @@
         feat1Title: '¡Tendremos 2 Breaks!',
         feat1Icon: 'fas fa-mug-hot',
         feat1Text: 'Momentos de pausa, conversación y refrigerio durante la noche.',
-        feat1Img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=400',
+        feat1Img: 'imagenes/vigilia-break.jpg',
         feat2Title: 'Cerramos con un Rico Desayuno',
         feat2Icon: 'fas fa-utensils',
         feat2Text: 'Al amanecer compartiremos un delicioso desayuno juntos.',
-        feat2Img: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&q=80&w=400',
+        feat2Img: 'imagenes/vigilia-desayuno.jpg',
         tags: 'Alabanza, Oración Intercesora, Mensaje Especial, Testimonios, Comunión',
         location: 'Carrera #131, Limache · Templo IASD San Francisco',
         verse: 'Por la misericordia de Jehová no hemos sido consumidos... Nuevas son cada mañana; grande es tu fidelidad.',
         cite: 'LAMENTACIONES 3:22-23'
       },
+
       {
         id: 'aventureros',
         type: 'split',
@@ -1413,7 +1625,7 @@
         cap2Small: 'Proyecto visualizado',
         cap2Title: 'Nuevas Butacas'
       },
-          
+
 
       {
         id: 'butacas-finanzas',
@@ -1448,7 +1660,7 @@
         rut: '65.002.737-K',
         tesorera: 'Hna. Viviana'
       },
-        {
+      {
         id: 'cena-mas-amor-navidad',
         type: 'split',
         visible: true,
@@ -1495,7 +1707,7 @@
         verse: 'Obedeced a vuestros pastores, y sujetaos a ellos; porque ellos velan por vuestras almas, como quienes han de dar cuenta.',
         cite: 'HEBREOS 13:17'
       },
-      
+
       {
         id: 'cierre',
         type: 'cierre',
