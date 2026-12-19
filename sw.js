@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iasd-limache-v5';
+const CACHE_NAME = 'iasd-limache-v10';
 const urlsToCache = ['./', './index.html', './imagenes/logo.jpg'];
 
 self.addEventListener('install', event => {
