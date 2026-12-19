@@ -475,29 +475,36 @@
             border-radius: 9999px !important;
         }
 
-        @media (max-width: 480px) {
-  header,
-  nav {
-    gap: 8px !important;
+@media (max-width: 480px) {
+  #top-bar nav > div:first-child {
     padding-left: 10px !important;
     padding-right: 10px !important;
+    gap: 8px !important;
   }
 
-  /* Reduce ligeramente el texto del logo para dejar espacio al botón ≡ */
-  header span,
-  header h1,
-  .logo-text {
-    font-size: clamp(11px, 3.2vw, 14px) !important;
-    white-space: normal !important;
-    line-height: 1.15 !important;
+  #top-bar a[href="index.html"] {
+    gap: 8px !important;
+    min-width: 0;
   }
 
-  /* Evita que el botón APP y la hamburguesa se aplasten o se salgan */
-  header button,
-  header a {
+  #top-bar a[href="index.html"] > div:first-child {
+    width: 40px !important;
+    height: 40px !important;
     flex-shrink: 0;
   }
+
+  #top-bar a[href="index.html"] span {
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.1 !important;
+  }
+
+  #menu-button {
+    flex-shrink: 0 !important;
+    padding: 6px !important;
+  }
 }
+
 
     </style>
 </head>
