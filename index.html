@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="css/estilos.css?v=1.2">
     <script src="js/main.js?v=1.2"></script>
     <link
-    
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Open+Sans:wght@400;600&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -475,6 +474,31 @@
         img.rounded-full {
             border-radius: 9999px !important;
         }
+
+        @media (max-width: 480px) {
+  header,
+  nav {
+    gap: 8px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* Reduce ligeramente el texto del logo para dejar espacio al botón ≡ */
+  header span,
+  header h1,
+  .logo-text {
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Evita que el botón APP y la hamburguesa se aplasten o se salgan */
+  header button,
+  header a {
+    flex-shrink: 0;
+  }
+}
+
     </style>
 </head>
 
