@@ -3,7 +3,7 @@ self.addEventListener("fetch", () => {});
 
 self.addEventListener("install", e => {
     e.waitUntil(
-    caches.open("iasd-v1").then(cache => {
+    caches.open("iasd-v5").then(cache => {
         return cache.addAll([
         "/",
         "/index.html",
