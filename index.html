@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
@@ -475,37 +476,35 @@
             border-radius: 9999px !important;
         }
 
-@media (max-width: 480px) {
-  #top-bar nav > div:first-child {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    gap: 8px !important;
-  }
+        @media (max-width: 480px) {
+            #top-bar nav>div:first-child {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+                gap: 8px !important;
+            }
 
-  #top-bar a[href="index.html"] {
-    gap: 8px !important;
-    min-width: 0;
-  }
+            #top-bar a[href="index.html"] {
+                gap: 8px !important;
+                min-width: 0;
+            }
 
-  #top-bar a[href="index.html"] > div:first-child {
-    width: 40px !important;
-    height: 40px !important;
-    flex-shrink: 0;
-  }
+            #top-bar a[href="index.html"]>div:first-child {
+                width: 40px !important;
+                height: 40px !important;
+                flex-shrink: 0;
+            }
 
-  #top-bar a[href="index.html"] span {
-    font-size: 11px !important;
-    letter-spacing: 0.04em !important;
-    line-height: 1.1 !important;
-  }
+            #top-bar a[href="index.html"] span {
+                font-size: 11px !important;
+                letter-spacing: 0.04em !important;
+                line-height: 1.1 !important;
+            }
 
-  #menu-button {
-    flex-shrink: 0 !important;
-    padding: 6px !important;
-  }
-}
-
-
+            #menu-button {
+                flex-shrink: 0 !important;
+                padding: 6px !important;
+            }
+        }
     </style>
 </head>
 
@@ -604,155 +603,163 @@
             <div
                 class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-2.5 flex justify-between items-center gap-4">
 
-                <!-- Logo e Identidad -->
-                <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
-                    <div
-                        class="h-12 w-12 sm:h-14 sm:w-14 bg-white rounded-full overflow-hidden border-[3px] border-[#fec325] shadow-[0_0_18px_rgba(254,195,37,0.45)] flex items-center justify-center transition-transform group-hover:scale-105">
-                        <img src="imagenes/logo.jpg" class="h-full w-full object-cover !rounded-full"
-                            alt="Logo IASD Limache">
-                    </div>
-                    <div class="leading-tight">
-                        <span
-                            class="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-white block">
-                            IASD San Francisco
-                        </span>
-                        <span
-                            class="font-heading font-black text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#fec325] block">
-                            Limache
-                        </span>
-                    </div>
-                </a>
+                <div
+                    class="container mx-auto px-2.5 sm:px-6 lg:px-8 max-w-6xl py-2 sm:py-2.5 flex justify-between items-center gap-2 sm:gap-4 w-full">
 
-                <!-- Enlaces Principales (Escritorio) -->
-                <div class="hidden lg:flex items-center gap-1 xl:gap-2 font-bold text-[11px] uppercase tracking-wider">
-                    <a href="#inicio"
-                        class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
-                        Inicio
+                    <!-- Logo e Identidad -->
+                    <a href="index.html" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                        <div
+                            class="h-10 w-10 sm:h-14 sm:w-14 bg-white rounded-full overflow-hidden border-[2px] sm:border-[3px] border-[#fec325] shadow-[0_0_18px_rgba(254,195,37,0.45)] flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105">
+                            <img src="imagenes/logo.jpg" class="h-full w-full object-cover !rounded-full"
+                                alt="Logo IASD Limache">
+                        </div>
+                        <div class="leading-tight min-w-0">
+                            <span
+                                class="font-heading font-black text-[11px] sm:text-sm uppercase tracking-normal sm:tracking-wider text-white block truncate">
+                                IASD San Francisco
+                            </span>
+                            <span
+                                class="font-heading font-black text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#fec325] block">
+                                Limache
+                            </span>
+                        </div>
                     </a>
-                    <a href="avisos.html"
-                        class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
-                        Avisos
+
+
+                    <!-- Enlaces Principales (Escritorio) -->
+                    <div
+                        class="hidden lg:flex items-center gap-1 xl:gap-2 font-bold text-[11px] uppercase tracking-wider">
+                        <a href="#inicio"
+                            class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
+                            Inicio
+                        </a>
+                        <a href="avisos.html"
+                            class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
+                            Avisos
+                        </a>
+                        <a href="Paginas conectar con app/cronogramaavisos.html"
+                            class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
+                            Cronograma
+                        </a>
+                        <a href="Paginas conectar con app/contactoaviso.html"
+                            class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
+                            Contacto
+                        </a>
+                        <a href="Departamentos/estudios.html"
+                            class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
+                            Estudios
+                        </a>
+                    </div>
+
+                    <!-- Botones de Acción Derecha -->
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <a href="Paginas conectar con app/modalQRAvisos.html"
+                            class="hidden sm:inline-flex items-center gap-1.5 bg-[#fec325] hover:bg-yellow-400 text-[#00305e] px-3.5 py-2 rounded-full text-[11px] font-black uppercase tracking-wider shadow-md transition whitespace-nowrap shimmer-effect">
+                            <i class="fas fa-qrcode"></i> QR Avisos
+                        </a>
+
+                        <button onclick="abrirModalApp()"
+                            class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-black uppercase tracking-wider bg-white/10 hover:bg-white/20 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full border border-white/25 transition whitespace-nowrap shimmer-effect">
+                            <i class="fas fa-mobile-screen-button text-[#fec325]"></i> App
+                        </button>
+
+                        <button id="menu-button"
+                            class="lg:hidden p-1.5 sm:p-2 text-xl hover:text-[#fec325] transition flex-shrink-0"
+                            aria-label="Abrir menú">
+                            <i class="fas fa-bars"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- NIVEL 2: BARRA UNIFORME DE ACCESOS RÁPIDOS (ESCRITORIO Y TABLET) -->
+                <div class="hidden sm:block bg-[#002244]/90 border-t border-white/10">
+                    <div
+                        class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+                        <div class="flex items-center gap-2">
+                            <a href="transmisiones.html"
+                                class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> En Vivo
+                            </a>
+                            <button onclick="abrirHimnario()"
+                                class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
+                                <i class="fas fa-book-open"></i> Himnario
+                            </button>
+                            <button onclick="abrirModalDoxo()"
+                                class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
+                                <i class="fas fa-music"></i> Doxología
+                            </button>
+                            <a href="GTEEN/puesta _de_sol/recepcionsabado.html" target="_blank"
+                                class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
+                                <i class="fas fa-sun"></i> Recepción Sábado
+                            </a>
+                        </div>
+
+                        <div
+                            class="hidden lg:flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-blue-200 whitespace-nowrap">
+                            <a href="#horarios" class="hover:text-[#fec325] transition"><i
+                                    class="far fa-clock mr-1 text-[#fec325]"></i>Horarios</a>
+                            <a href="#ministerios" class="hover:text-[#fec325] transition"><i
+                                    class="fas fa-users mr-1 text-[#fec325]"></i>Ministerios</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENÚ DESPLEGABLE MÓVIL -->
+                <div id="mobile-menu"
+                    class="hidden lg:hidden bg-[#002244] border-t border-white/15 px-6 py-5 flex flex-col gap-3 text-xs font-bold uppercase tracking-wider">
+                    <p class="text-[10px] text-[#fec325] font-black tracking-widest">Navegación</p>
+                    <a href="#inicio" class="py-1 hover:text-[#fec325]">Inicio</a>
+                    <a href="avisos.html" class="py-1 text-[#fec325] flex items-center gap-2">
+                        <i class="fas fa-bell"></i> Avisos Semanales
                     </a>
                     <a href="Paginas conectar con app/cronogramaavisos.html"
-                        class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
-                        Cronograma
+                        class="py-1 flex items-center gap-2 hover:text-[#fec325]">
+                        <i class="fas fa-calendar-days text-[#fec325]"></i> Cronograma de Avisos
                     </a>
                     <a href="Paginas conectar con app/contactoaviso.html"
-                        class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
-                        Contacto
+                        class="py-1 flex items-center gap-2 hover:text-[#fec325]">
+                        <i class="fas fa-envelope-open-text text-[#fec325]"></i> Contacto y Envío de Avisos
                     </a>
-                    <a href="Departamentos/estudios.html"
-                        class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-[#fec325] transition whitespace-nowrap">
-                        Estudios
-                    </a>
-                </div>
-
-                <!-- Botones de Acción Derecha -->
-                <div class="flex items-center gap-2 flex-shrink-0">
                     <a href="Paginas conectar con app/modalQRAvisos.html"
-                        class="hidden sm:inline-flex items-center gap-1.5 bg-[#fec325] hover:bg-yellow-400 text-[#00305e] px-3.5 py-2 rounded-full text-[11px] font-black uppercase tracking-wider shadow-md transition whitespace-nowrap shimmer-effect">
-                        <i class="fas fa-qrcode"></i> QR Avisos
+                        class="py-1 flex items-center gap-2 hover:text-[#fec325]">
+                        <i class="fas fa-qrcode text-[#fec325]"></i> Código QR Avisos
                     </a>
+                    <a href="Departamentos/estudios.html" class="py-1 flex items-center gap-2 hover:text-[#fec325]">
+                        <i class="fas fa-book-bible text-[#fec325]"></i> Estudios Bíblicos
+                    </a>
+                    <a href="#horarios" class="py-1 hover:text-[#fec325]">Horarios y Cultos</a>
+                    <a href="#ministerios" class="py-1 hover:text-[#fec325]">Ministerios</a>
 
-                    <button onclick="abrirModalApp()"
-                        class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider bg-white/10 hover:bg-white/20 px-3 py-2 rounded-full border border-white/25 transition whitespace-nowrap">
-                        <i class="fas fa-mobile-screen-button text-[#fec325]"></i> App
-                    </button>
+                    <div class="w-full h-px bg-white/15 my-1"></div>
+                    <p class="text-[10px] text-blue-300 font-black tracking-widest">Herramientas del Culto</p>
 
-                    <button id="menu-button" class="lg:hidden p-2 text-xl hover:text-[#fec325] transition"
-                        aria-label="Abrir menú">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- NIVEL 2: BARRA UNIFORME DE ACCESOS RÁPIDOS (ESCRITORIO Y TABLET) -->
-            <div class="hidden sm:block bg-[#002244]/90 border-t border-white/10">
-                <div
-                    class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-                    <div class="flex items-center gap-2">
+                    <div class="grid grid-cols-2 gap-2 pt-1">
                         <a href="transmisiones.html"
-                            class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> En Vivo
+                            class="bg-red-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
+                            <i class="fas fa-circle text-[7px] mr-1"></i> En Vivo
                         </a>
                         <button onclick="abrirHimnario()"
-                            class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
-                            <i class="fas fa-book-open"></i> Himnario
+                            class="bg-emerald-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
+                            <i class="fas fa-book-open mr-1"></i> Himnario
                         </button>
                         <button onclick="abrirModalDoxo()"
-                            class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
-                            <i class="fas fa-music"></i> Doxología
+                            class="bg-blue-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
+                            <i class="fas fa-music mr-1"></i> Doxología
                         </button>
-                        <a href="GTEEN/puesta _de_sol/recepcionsabado.html" target="_blank"
-                            class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-white/20 whitespace-nowrap transition">
-                            <i class="fas fa-sun"></i> Recepción Sábado
+                        <a href="GTEEN/puesta _de_sol/recepcionsabado.html"
+                            class="bg-amber-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
+                            <i class="fas fa-sun mr-1"></i> Puesta de Sol
                         </a>
                     </div>
-
-                    <div
-                        class="hidden lg:flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-blue-200 whitespace-nowrap">
-                        <a href="#horarios" class="hover:text-[#fec325] transition"><i
-                                class="far fa-clock mr-1 text-[#fec325]"></i>Horarios</a>
-                        <a href="#ministerios" class="hover:text-[#fec325] transition"><i
-                                class="fas fa-users mr-1 text-[#fec325]"></i>Ministerios</a>
-                    </div>
                 </div>
-            </div>
-
-            <!-- MENÚ DESPLEGABLE MÓVIL -->
-            <div id="mobile-menu"
-                class="hidden lg:hidden bg-[#002244] border-t border-white/15 px-6 py-5 flex flex-col gap-3 text-xs font-bold uppercase tracking-wider">
-                <p class="text-[10px] text-[#fec325] font-black tracking-widest">Navegación</p>
-                <a href="#inicio" class="py-1 hover:text-[#fec325]">Inicio</a>
-                <a href="avisos.html" class="py-1 text-[#fec325] flex items-center gap-2">
-                    <i class="fas fa-bell"></i> Avisos Semanales
-                </a>
-                <a href="Paginas conectar con app/cronogramaavisos.html"
-                    class="py-1 flex items-center gap-2 hover:text-[#fec325]">
-                    <i class="fas fa-calendar-days text-[#fec325]"></i> Cronograma de Avisos
-                </a>
-                <a href="Paginas conectar con app/contactoaviso.html"
-                    class="py-1 flex items-center gap-2 hover:text-[#fec325]">
-                    <i class="fas fa-envelope-open-text text-[#fec325]"></i> Contacto y Envío de Avisos
-                </a>
-                <a href="Paginas conectar con app/modalQRAvisos.html"
-                    class="py-1 flex items-center gap-2 hover:text-[#fec325]">
-                    <i class="fas fa-qrcode text-[#fec325]"></i> Código QR Avisos
-                </a>
-                <a href="Departamentos/estudios.html" class="py-1 flex items-center gap-2 hover:text-[#fec325]">
-                    <i class="fas fa-book-bible text-[#fec325]"></i> Estudios Bíblicos
-                </a>
-                <a href="#horarios" class="py-1 hover:text-[#fec325]">Horarios y Cultos</a>
-                <a href="#ministerios" class="py-1 hover:text-[#fec325]">Ministerios</a>
-
-                <div class="w-full h-px bg-white/15 my-1"></div>
-                <p class="text-[10px] text-blue-300 font-black tracking-widest">Herramientas del Culto</p>
-
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                    <a href="transmisiones.html"
-                        class="bg-red-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
-                        <i class="fas fa-circle text-[7px] mr-1"></i> En Vivo
-                    </a>
-                    <button onclick="abrirHimnario()"
-                        class="bg-emerald-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
-                        <i class="fas fa-book-open mr-1"></i> Himnario
-                    </button>
-                    <button onclick="abrirModalDoxo()"
-                        class="bg-blue-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
-                        <i class="fas fa-music mr-1"></i> Doxología
-                    </button>
-                    <a href="GTEEN/puesta _de_sol/recepcionsabado.html"
-                        class="bg-amber-600 text-white py-2 px-3 rounded-xl text-center text-[10px] font-black">
-                        <i class="fas fa-sun mr-1"></i> Puesta de Sol
-                    </a>
-                </div>
-            </div>
         </nav>
     </div>
 
     <!-- HERO PRINCIPAL -->
     <header id="inicio" class="hero-bg min-h-[88vh] flex items-center justify-center text-center px-4 py-14">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-white flex flex-col items-center">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-2.5 flex justify-between items-center gap-4">
+
             <h1
                 class="font-heading text-4xl sm:text-5xl md:text-7xl font-black mb-8 sm:mb-10 leading-tight animate__animated animate__fadeIn break-words max-w-4xl mx-auto">
                 UNA FAMILIA DE ESPERANZA
@@ -1242,8 +1249,8 @@
                         © Derechos Reservados 2026
                     </p>
                     <p class="text-xs text-slate-400">
-                        Creado por <span class="font-bold text-adventist-gold">MG Servicios</span> 
-                        
+                        Creado por <span class="font-bold text-adventist-gold">MG Servicios</span>
+
                     </p>
                 </div>
             </div>
